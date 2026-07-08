@@ -1,0 +1,17 @@
+/* Tech Blueprint — pages Logiciels/Dev (monospace, grille blueprint, ambiance HUD). */
+
+.theme-blueprint {
+  --theme-bg-gradient: #0a0e14;
+  --theme-text: #93c5fd;
+  --theme-text-muted: #60a5fa;
+  --theme-accent: #3b82f6;
+  --theme-font-mono: 'Consolas', 'Monaco', monospace;
+}
+
+.theme-blueprint {
+  font-family: var(--theme-font-mono);
+  background-image:
+    linear-gradient(#1e40af22 1px, transparent 1px),
+    linear-gradient(90deg, #1e40af22 1px, transparent 1px);
+  background-size: 20px 20px;
+}

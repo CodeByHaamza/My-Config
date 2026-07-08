@@ -1,0 +1,24 @@
+/* RGB Gamer — pages Composants internes (dégradés RGB animés, énergie). */
+
+.theme-rgb-gamer {
+  --theme-bg-gradient: #0a0a0f;
+  --theme-text: #e2e8f0;
+  --theme-text-muted: #94a3b8;
+  --theme-accent: #ff0080;
+  --theme-accent-gradient: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+}
+
+.theme-rgb-gamer .theme-accent-text {
+  background: var(--theme-accent-gradient);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: theme-rgb-move 3s linear infinite;
+}
+
+@keyframes theme-rgb-move {
+  to {
+    background-position: 300% center;
+  }
+}

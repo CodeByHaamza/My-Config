@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIG Showcase — Dossier Projet</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #06070a; color: #e2e8f0; }
+
+.proj-header {
+  text-align: center; padding: 30px 20px 18px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #06070a 100%);
+  border-bottom: 1px solid #1e293b;
+}
+.proj-header h1 {
+  font-size: 1.8rem; font-weight: 800;
+  background: linear-gradient(90deg, #f43f5e, #a855f7, #3b82f6);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.proj-header p { color: #94a3b8; font-size: 0.85rem; margin-top: 6px; }
+
+.proj-nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; gap: 0; background: #0a0c12; border-bottom: 1px solid #1e293b;
+}
+.proj-nav button {
+  flex: 1; padding: 15px 10px; cursor: pointer; border: none;
+  background: #0a0c12; color: #64748b; font-size: 0.85rem; font-weight: 700;
+  border-bottom: 3px solid transparent; transition: all 0.2s;
+}
+.proj-nav button:hover { color: #cbd5e1; background: #12151d; }
+.proj-nav button.active { color: #fff; border-bottom-color: #a855f7; background: #12151d; }
+
+.proj-panel { display: none; }
+.proj-panel.active { display: block; }
+
+/* ===== scoped styles ===== */
+.proj-archi * { box-sizing: border-box; margin: 0; padding: 0; }
+.proj-archi {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #08090d; color: #e2e8f0; line-height: 1.5;
+    background-image: radial-gradient(circle at 20% 0%, #1e1b4b22 0%, transparent 40%),
+                      radial-gradient(circle at 80% 100%, #7f1d1d22 0%, transparent 40%);
+  }
+.proj-archi .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 80px; }
+.proj-archi header { text-align: center; margin-bottom: 40px; }
+.proj-archi header h1 {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(90deg, #f43f5e, #a855f7, #3b82f6);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+.proj-archi header p { color: #94a3b8; font-size: 0.9rem; }
+.proj-archi .rig-tag {
+    display: inline-block; margin-top: 10px; padding: 5px 14px;
+    background: #1e293b; border: 1px solid #f43f5e44; border-radius: 20px;
+    font-size: 0.72rem; color: #fda4af; font-weight: 600;
+  }
+.proj-archi h2.sec {
+    font-size: 1.2rem; font-weight: 700; color: #f1f5f9;
+    margin: 40px 0 18px; padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b; display: flex; align-items: center; gap: 10px;
+  }
+.proj-archi h2.sec span { font-size: 1.4rem; }
+.proj-archi /* flow blocks */
+  .flow { display: flex; flex-direction: column; gap: 0; align-items: center; }
+.proj-archi .node {
+    width: 100%; max-width: 620px; background: #12151d;
+    border: 1px solid #334155; border-radius: 12px; padding: 16px 20px;
+    text-align: center; position: relative;
+  }
+.proj-archi .node.accent-r { border-color: #f43f5e; box-shadow: 0 0 20px #f43f5e22; }
+.proj-archi .node.accent-p { border-color: #a855f7; box-shadow: 0 0 20px #a855f722; }
+.proj-archi .node.accent-b { border-color: #3b82f6; box-shadow: 0 0 20px #3b82f622; }
+.proj-archi .node-title { font-weight: 700; color: #f8fafc; font-size: 0.95rem; margin-bottom: 4px; }
+.proj-archi .node-sub { font-size: 0.76rem; color: #94a3b8; }
+.proj-archi .arrow { color: #475569; font-size: 1.4rem; padding: 6px 0; }
+.proj-archi /* tree */
+  .tree {
+    background: #0d1017; border: 1px solid #1e293b; border-radius: 12px;
+    padding: 20px 24px; font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.82rem; color: #cbd5e1; overflow-x: auto;
+  }
+.proj-archi .tree .dir { color: #60a5fa; font-weight: 600; }
+.proj-archi .tree .file { color: #cbd5e1; }
+.proj-archi .tree .comp { color: #f472b6; }
+.proj-archi .tree .asset { color: #fbbf24; }
+.proj-archi .tree .cmt { color: #64748b; font-style: italic; }
+.proj-archi /* cards grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.proj-archi .card {
+    background: #12151d; border: 1px solid #334155; border-radius: 12px; padding: 16px 18px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+.proj-archi .card:hover { transform: translateY(-3px); border-color: #a855f7; }
+.proj-archi .card-icon { font-size: 1.6rem; margin-bottom: 8px; }
+.proj-archi .card-name { font-weight: 700; color: #f8fafc; font-size: 0.9rem; margin-bottom: 4px; }
+.proj-archi .card-model { font-size: 0.72rem; color: #a855f7; margin-bottom: 8px; font-weight: 600; }
+.proj-archi .card-fx { font-size: 0.76rem; color: #94a3b8; }
+.proj-archi .card-tech {
+    display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 4px;
+    font-size: 0.66rem; font-weight: 700;
+  }
+.proj-archi .t3d { background: #4c1d95; color: #c4b5fd; }
+.proj-archi .tcss { background: #1e3a5f; color: #93c5fd; }
+.proj-archi /* menu structure */
+  .menu-box { background: #0d1017; border: 1px solid #1e293b; border-radius: 12px; padding: 20px 24px; }
+.proj-archi .menu-cat { margin-bottom: 16px; }
+.proj-archi .menu-cat:last-child { margin-bottom: 0; }
+.proj-archi .menu-cat-title { font-weight: 700; color: #f43f5e; font-size: 0.9rem; margin-bottom: 6px; }
+.proj-archi .menu-items { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 14px; }
+.proj-archi .menu-item { font-size: 0.74rem; padding: 3px 10px; background: #1e293b; border-radius: 6px; color: #cbd5e1; }
+.proj-archi .stack-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.proj-archi .stack-card {
+    background: #12151d; border: 1px solid #334155; border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+.proj-archi .stack-card .st-name { font-weight: 700; color: #f8fafc; font-size: 0.85rem; }
+.proj-archi .stack-card .st-role { font-size: 0.7rem; color: #94a3b8; margin-top: 4px; }
+.proj-archi .tip {
+    background: #1a1206; border-left: 3px solid #f59e0b; border-radius: 6px;
+    padding: 12px 16px; font-size: 0.8rem; color: #fcd34d; margin-top: 16px;
+  }
+.proj-archi .tip strong { color: #fef3c7; }
+.proj-archi .warn {
+    background: #1a0808; border-left: 3px solid #ef4444; border-radius: 6px;
+    padding: 12px 16px; font-size: 0.8rem; color: #fca5a5; margin-top: 12px;
+  }
+.proj-archi .warn strong { color: #fecaca; }
+
+
+.proj-idees * { box-sizing: border-box; margin: 0; padding: 0; }
+.proj-idees {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #08090d; color: #e2e8f0; line-height: 1.55;
+    background-image: radial-gradient(circle at 15% 0%, #1e1b4b22 0%, transparent 45%),
+                      radial-gradient(circle at 85% 100%, #7f1d1d22 0%, transparent 45%);
+  }
+.proj-idees .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+.proj-idees header { text-align: center; margin-bottom: 36px; }
+.proj-idees header h1 {
+    font-size: 1.9rem; font-weight: 800;
+    background: linear-gradient(90deg, #f43f5e, #a855f7, #3b82f6);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+.proj-idees header p { color: #94a3b8; font-size: 0.9rem; }
+.proj-idees .cat-title {
+    font-size: 1.15rem; font-weight: 800; color: #f1f5f9;
+    margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #1e293b;
+    display: flex; align-items: center; gap: 10px;
+  }
+.proj-idees .comp {
+    background: #12151d; border: 1px solid #334155; border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+.proj-idees .comp:hover { border-color: #a855f7; transform: translateX(3px); }
+.proj-idees .comp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.proj-idees .comp-icon { font-size: 1.8rem; }
+.proj-idees .comp-name { font-size: 1.1rem; font-weight: 700; color: #f8fafc; }
+.proj-idees .comp-model { font-size: 0.75rem; color: #a855f7; font-weight: 600; margin-bottom: 12px; }
+.proj-idees .idea-hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #12151d 100%);
+    border-left: 3px solid #a855f7; border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 12px;
+  }
+.proj-idees .idea-hero .label { font-size: 0.68rem; color: #c4b5fd; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 4px; }
+.proj-idees .idea-hero .text { font-size: 0.92rem; color: #f1f5f9; font-weight: 600; }
+.proj-idees .ideas-list { display: flex; flex-direction: column; gap: 7px; }
+.proj-idees .idea {
+    display: flex; gap: 8px; font-size: 0.83rem; color: #cbd5e1;
+    padding: 6px 0; align-items: flex-start;
+  }
+.proj-idees .idea .bullet { color: #f43f5e; font-weight: 700; flex-shrink: 0; }
+.proj-idees .idea strong { color: #f8fafc; }
+.proj-idees .tech-line { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+.proj-idees .tech {
+    font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+  }
+.proj-idees .t3d { background: #4c1d95; color: #c4b5fd; }
+.proj-idees .tcss { background: #1e3a5f; color: #93c5fd; }
+.proj-idees .tchart { background: #064e3b; color: #6ee7b7; }
+.proj-idees .tjs { background: #422006; color: #fcd34d; }
+.proj-idees .software-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.proj-idees .soft {
+    background: #12151d; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+.proj-idees .soft:hover { border-color: #3b82f6; }
+.proj-idees .soft-name { font-weight: 700; color: #f8fafc; font-size: 0.88rem; margin-bottom: 4px; }
+.proj-idees .soft-idea { font-size: 0.76rem; color: #94a3b8; }
+.proj-idees .note {
+    background: #1a1206; border-left: 3px solid #f59e0b; border-radius: 6px;
+    padding: 12px 16px; font-size: 0.8rem; color: #fcd34d; margin: 20px 0;
+  }
+.proj-idees .note strong { color: #fef3c7; }
+
+
+.proj-dirs * { box-sizing: border-box; margin: 0; padding: 0; }
+.proj-dirs { font-family: 'Segoe UI', system-ui, sans-serif; background: #06070a; color: #e2e8f0; line-height: 1.5; }
+.proj-dirs .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+.proj-dirs header { text-align: center; margin-bottom: 32px; }
+.proj-dirs header h1 { font-size: 1.8rem; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+.proj-dirs header p { color: #94a3b8; font-size: 0.9rem; }
+.proj-dirs .intro {
+    background: #12151d; border: 1px solid #334155; border-radius: 10px;
+    padding: 14px 18px; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 28px;
+  }
+.proj-dirs .dir {
+    border-radius: 16px; overflow: hidden; margin-bottom: 24px;
+    border: 1px solid #334155;
+  }
+.proj-dirs .dir-preview {
+    padding: 36px 28px; position: relative; min-height: 200px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+.proj-dirs .dir-label {
+    position: absolute; top: 14px; right: 16px; font-size: 0.68rem;
+    padding: 4px 10px; border-radius: 20px; font-weight: 700;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+  }
+.proj-dirs .dir-info { background: #0d1017; padding: 16px 20px; }
+.proj-dirs .dir-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+.proj-dirs .dir-desc { font-size: 0.83rem; color: #94a3b8; margin-bottom: 10px; }
+.proj-dirs .dir-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-dirs .dir-tag { font-size: 0.68rem; padding: 3px 9px; border-radius: 5px; background: #1e293b; color: #cbd5e1; }
+.proj-dirs .verdict { font-size: 0.76rem; color: #fcd34d; margin-top: 10px; }
+.proj-dirs /* ===== Dir 1: Cyber Neon ===== */
+  .d1 {
+    background: linear-gradient(135deg, #0a0118 0%, #1a0533 100%);
+  }
+.proj-dirs .d1::before {
+    content:''; position:absolute; inset:0;
+    background-image: linear-gradient(#ff00ff11 1px, transparent 1px), linear-gradient(90deg, #00ffff11 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+.proj-dirs .d1 .big { position:relative; font-size: 2.4rem; font-weight: 900; letter-spacing: 2px;
+    color: #fff; text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 3px 3px 0 #00ffff; }
+.proj-dirs .d1 .sub { position:relative; color:#00ffff; font-size:0.85rem; letter-spacing:3px; margin-top:8px; text-transform:uppercase; }
+.proj-dirs .d1 .chip { position:relative; margin-top:16px; display:inline-block; width:fit-content; padding:8px 18px;
+    border:1px solid #ff00ff; color:#ff00ff; border-radius:4px; font-size:0.75rem; font-weight:700;
+    box-shadow:0 0 12px #ff00ff44; }
+.proj-dirs /* ===== Dir 2: Premium Dark ===== */
+  .d2 { background: linear-gradient(160deg, #0f0f11 0%, #1a1a1f 100%); }
+.proj-dirs .d2 .big { font-size: 2.2rem; font-weight: 300; letter-spacing: 4px; color: #f5f5f5; }
+.proj-dirs .d2 .big b { font-weight: 800; }
+.proj-dirs .d2 .sub { color: #a1a1aa; font-size: 0.82rem; letter-spacing: 2px; margin-top: 10px; }
+.proj-dirs .d2 .accent { display:inline-block; width:40px; height:2px; background:#d4af37; margin:14px 0; }
+.proj-dirs .d2 .chip { display:inline-block; width:fit-content; padding:8px 20px; border:1px solid #d4af37;
+    color:#d4af37; border-radius:2px; font-size:0.72rem; letter-spacing:1px; font-weight:600; }
+.proj-dirs /* ===== Dir 3: RGB Gamer ===== */
+  .d3 { background: #0a0a0f; }
+.proj-dirs .d3 .big {
+    font-size: 2.4rem; font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: proj-dirs_rgbmove 3s linear infinite;
+  }
+@keyframes proj-dirs_rgbmove { to { background-position: 300% center; } }
+.proj-dirs .d3 .sub { color: #64748b; font-size: 0.85rem; letter-spacing: 2px; margin-top: 8px; text-transform: uppercase; }
+.proj-dirs .d3 .chip { margin-top:16px; display:inline-block; width:fit-content; padding:8px 18px; border-radius:6px;
+    background: linear-gradient(90deg, #ff0080, #ff8c00); color:#fff; font-size:0.75rem; font-weight:700; }
+.proj-dirs .d3 .glowbar { height:4px; width:100%; margin-top:16px; border-radius:2px;
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0); animation: proj-dirs_rgbmove 3s linear infinite; background-size:300%; }
+.proj-dirs /* ===== Dir 4: Tech Blueprint ===== */
+  .d4 { background: #0a0e14; }
+.proj-dirs .d4::before { content:''; position:absolute; inset:0;
+    background-image: linear-gradient(#1e40af22 1px, transparent 1px), linear-gradient(90deg, #1e40af22 1px, transparent 1px);
+    background-size: 20px 20px; }
+.proj-dirs .d4 .big { position:relative; font-size: 2.2rem; font-weight: 700; color: #60a5fa; font-family:'Consolas',monospace; }
+.proj-dirs .d4 .sub { position:relative; color:#3b82f6; font-size:0.8rem; margin-top:8px; font-family:'Consolas',monospace; }
+.proj-dirs .d4 .chip { position:relative; margin-top:16px; display:inline-block; width:fit-content; padding:7px 16px;
+    border:1px dashed #3b82f6; color:#93c5fd; border-radius:4px; font-size:0.72rem; font-family:'Consolas',monospace; }
+
+</style>
+</head>
+<body>
+
+<div class="proj-header">
+  <h1>⚡ RIG Showcase — Dossier Projet</h1>
+  <p>Projet portfolio · React + Three.js · tout le projet en un doc</p>
+</div>
+
+<div class="proj-nav">
+  <button class="active" onclick="showPanel('p-archi', this)">🏗️ Architecture</button>
+  <button onclick="showPanel('p-idees', this)">💡 Idées composants</button>
+  <button onclick="showPanel('p-dirs', this)">🎨 Directions artistiques</button>
+</div>
+
+<div id="p-archi" class="proj-panel active proj-archi">
+
+<div class="wrap">
+
+  <header>
+    <h1>⚡ RIG SHOWCASE — Architecture</h1>
+    <p>Vitrine web interactive · React + Three.js · portfolio signature</p>
+    <div class="rig-tag">Ryzen 9 9950X3D · RTX 5080 · 32 Go DDR5 · Dual-Mode UHD</div>
+  </header>
+
+  <!-- ARBORESCENCE MENU -->
+  <h2 class="sec"><span>🗂️</span> Structure du menu (3 univers)</h2>
+  <div class="menu-box">
+    <div class="menu-cat">
+      <div class="menu-cat-title">⚙️ COMPOSANTS INTERNES</div>
+      <div class="menu-items">
+        <span class="menu-item">CPU · Ryzen 9 9950X3D</span>
+        <span class="menu-item">GPU · RTX 5080</span>
+        <span class="menu-item">RAM · Trident Z5 RGB</span>
+        <span class="menu-item">Watercooling · ROG Ryuo IV</span>
+        <span class="menu-item">Stockage · SSD/HDD</span>
+        <span class="menu-item">Carte mère · B850 AORUS</span>
+        <span class="menu-item">Alim · ROG Strix 1000P</span>
+        <span class="menu-item">Boîtier · Shadow Base 800</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">🖱️ PÉRIPHÉRIQUES</div>
+      <div class="menu-items">
+        <span class="menu-item">Écran · Iiyama Red Eagle</span>
+        <span class="menu-item">Clavier · ROG Azoth 96 HE</span>
+        <span class="menu-item">Souris · G502X Plus</span>
+        <span class="menu-item">Manette · Xbox V2</span>
+        <span class="menu-item">Tapis · G-Lab Barium</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">🎮 JEUX (librairie Steam)</div>
+      <div class="menu-items">
+        <span class="menu-item" style="border:1px solid #f43f5e88;">⭐ Cyberpunk 2077</span>
+        <span class="menu-item" style="border:1px solid #f43f5e88;">⭐ Red Dead 2</span>
+        <span class="menu-item" style="border:1px solid #f43f5e88;">⭐ RE Village</span>
+        <span class="menu-item">Devil May Cry 5</span>
+        <span class="menu-item">DOOM</span>
+        <span class="menu-item">The Witcher 3</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">💿 LOGICIELS</div>
+      <div class="menu-items">
+        <span class="menu-item">Windows 11 Famille</span>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:16px;">⭐ = les <strong>3 jeux de la v1</strong> (ambiances les plus contrastées : néon / western / horreur). Les autres viennent après.</div>
+
+  <!-- FLUX GENERAL -->
+  <h2 class="sec"><span>🔀</span> Flux général de l'app</h2>
+  <div class="flow">
+    <div class="node accent-r">
+      <div class="node-title">🏠 Landing / Hero</div>
+      <div class="node-sub">Intro 3D immersive (PC entier qui tourne) + navigation vers les 3 univers</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node accent-p">
+      <div class="node-title">🧭 Router (React Router)</div>
+      <div class="node-sub">Gère la navigation entre les pages, transitions animées entre univers</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node accent-b">
+      <div class="node-title">📄 Page dynamique par item</div>
+      <div class="node-sub">Chaque page charge : specs (data) + scène 3D ou effet CSS + animations propres au sujet</div>
+    </div>
+  </div>
+
+  <!-- ARBORESCENCE FICHIERS -->
+  <h2 class="sec"><span>📁</span> Arborescence du projet</h2>
+  <div class="tree">
+<span class="dir">rig-showcase/</span>
+├── <span class="dir">public/</span>
+│   └── <span class="dir">assets/</span>
+│       ├── <span class="dir">models/</span>        <span class="cmt"># modèles 3D (.glb/.gltf)</span>
+│       │   ├── <span class="asset">gpu_rtx5080.glb</span>
+│       │   ├── <span class="asset">cpu_ryzen9.glb</span>
+│       │   └── <span class="asset">ram_tridentz5.glb</span>
+│       ├── <span class="dir">textures/</span>
+│       └── <span class="dir">images/</span>
+│           ├── <span class="asset">cyberpunk_bg_layer1.png</span>
+│           ├── <span class="asset">rdr2_sunset_layer.png</span>
+│           └── <span class="asset">re_village_fog.png</span>
+├── <span class="dir">src/</span>
+│   ├── <span class="dir">components/</span>     <span class="cmt"># réutilisables (PascalCase)</span>
+│   │   ├── <span class="comp">Navbar.jsx</span>
+│   │   ├── <span class="comp">SpecCard.jsx</span>
+│   │   ├── <span class="comp">FpsChart.jsx</span>
+│   │   ├── <span class="comp">Model3D.jsx</span>   <span class="cmt"># wrapper Three.js générique</span>
+│   │   └── <span class="comp">UniverseTransition.jsx</span> <span class="cmt"># transitions par univers</span>
+│   ├── <span class="dir">themes/</span>          <span class="cmt"># 1 thème par univers</span>
+│   │   ├── <span class="file">premium.css</span>
+│   │   ├── <span class="file">rgbGamer.css</span>
+│   │   └── <span class="file">blueprint.css</span>
+│   ├── <span class="dir">pages/</span>
+│   │   ├── <span class="dir">components/</span>
+│   │   │   ├── <span class="comp">GpuPage.jsx</span>
+│   │   │   ├── <span class="comp">CpuPage.jsx</span>
+│   │   │   └── <span class="comp">StoragePage.jsx</span>
+│   │   ├── <span class="dir">peripherals/</span>
+│   │   │   ├── <span class="comp">MousePage.jsx</span>
+│   │   │   └── <span class="comp">KeyboardPage.jsx</span>
+│   │   ├── <span class="dir">games/</span>
+│   │   │   ├── <span class="comp">Cyberpunk2077Page.jsx</span>
+│   │   │   ├── <span class="comp">RedDead2Page.jsx</span>
+│   │   │   └── <span class="comp">REVillagePage.jsx</span>
+│   │   └── <span class="dir">software/</span>
+│   │       └── <span class="comp">Windows11Page.jsx</span>
+│   ├── <span class="dir">data/</span>
+│   │   └── <span class="file">specs.js</span>       <span class="cmt"># toutes les specs (source unique)</span>
+│   ├── <span class="dir">hooks/</span>
+│   │   ├── <span class="file">useParallax.js</span>
+│   │   └── <span class="file">useIsMobile.js</span>  <span class="cmt"># desktop riche / mobile léger</span>
+│   ├── <span class="file">App.jsx</span>
+│   └── <span class="file">main.jsx</span>
+└── <span class="file">package.json</span>
+  </div>
+  <div class="tip">💡 <strong>Nommage :</strong> composants React en <strong>PascalCase</strong> (GpuPage.jsx), assets/médias en <strong>snake_case</strong> (gpu_rtx5080.glb). Deux conventions selon le type de fichier — c'est le standard.</div>
+
+  <!-- QUOI POUR QUOI -->
+  <h2 class="sec"><span>🎨</span> Quelle techno pour quel effet</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <div class="card-name">GPU · RTX 5080</div>
+      <div class="card-model">16 Go GDDR7</div>
+      <div class="card-fx">Modèle 3D rotatif + comparatif RTX On/Off (slider) + graphique FPS par jeu</div>
+      <span class="card-tech t3d">Three.js</span> <span class="card-tech tcss">Chart</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-name">CPU · Ryzen 9 9950X3D</div>
+      <div class="card-model">16 cœurs · 4.3 GHz</div>
+      <div class="card-fx">Animation de "traitement de données" (particules/flux), les 16 cœurs qui s'illuminent</div>
+      <span class="card-tech t3d">Three.js</span> <span class="card-tech tcss">CSS</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <div class="card-name">Stockage · SSD/HDD</div>
+      <div class="card-model">Gen5 11700 Mo/s · 8 To</div>
+      <div class="card-fx">Barres 3D pour illustrer les To, comparatif vitesse SSD vs HDD animé</div>
+      <span class="card-tech t3d">Three.js</span> <span class="card-tech tcss">CSS</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <div class="card-name">RAM · Trident Z5 RGB</div>
+      <div class="card-model">32 Go · 6000 MHz</div>
+      <div class="card-fx">Barrettes 3D avec RGB animé qui pulse en boucle</div>
+      <span class="card-tech t3d">Three.js</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🖱️</div>
+      <div class="card-name">Souris · G502X Plus</div>
+      <div class="card-model">25600 DPI</div>
+      <div class="card-fx">Tracés lumineux simulant les mouvements du capteur, RGB LIGHTSYNC</div>
+      <span class="card-tech tcss">CSS/Canvas</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">⌨️</div>
+      <div class="card-name">Clavier · ROG Azoth 96 HE</div>
+      <div class="card-model">Analogique · écran OLED</div>
+      <div class="card-fx">Touches qui s'illuminent au survol, effet RGB par vague</div>
+      <span class="card-tech tcss">CSS</span>
+    </div>
+    <div class="card" style="border-color:#f43f5e88;">
+      <div class="card-icon">🌆</div>
+      <div class="card-name">Cyberpunk 2077 ⭐</div>
+      <div class="card-model">Ambiance néon</div>
+      <div class="card-fx">Night City : néons, effet glitch/scanline, texte qui "type", RGB agressif, parallaxe building</div>
+      <span class="card-tech tcss">CSS Glitch</span> <span class="card-tech t3d">Canvas</span>
+    </div>
+    <div class="card" style="border-color:#f43f5e88;">
+      <div class="card-icon">🤠</div>
+      <div class="card-name">Red Dead 2 ⭐</div>
+      <div class="card-model">Ambiance western</div>
+      <div class="card-fx">Contemplatif : coucher de soleil, couches de paysage en parallaxe lente au scroll, tons sépia chauds</div>
+      <span class="card-tech tcss">CSS Parallax</span>
+    </div>
+    <div class="card" style="border-color:#f43f5e88;">
+      <div class="card-icon">🧛</div>
+      <div class="card-name">RE Village ⭐</div>
+      <div class="card-model">Ambiance horreur</div>
+      <div class="card-fx">Sombre & brumeux : château en fond, brouillard animé, jumpscare léger au survol, vignette sombre</div>
+      <span class="card-tech tcss">CSS/JS</span>
+    </div>
+    <div class="card" style="opacity:0.6;">
+      <div class="card-icon">⚔️🔥🐺</div>
+      <div class="card-name">DMC5 · DOOM · Witcher 3</div>
+      <div class="card-model">Après la v1</div>
+      <div class="card-fx">DMC5 : rank stylé S/SS/SSS · DOOM : rythme rapide orange/enfer · Witcher : fantasy tons chauds</div>
+      <span class="card-tech tcss">v2+</span>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <h2 class="sec"><span>🧰</span> Stack technique</h2>
+  <div class="stack-row">
+    <div class="stack-card"><div class="st-name">React + Vite</div><div class="st-role">Structure, menus, composants réutilisables</div></div>
+    <div class="stack-card"><div class="st-name">React Three Fiber</div><div class="st-role">Three.js en React (bien plus simple)</div></div>
+    <div class="stack-card"><div class="st-name">@react-three/drei</div><div class="st-role">Helpers 3D (OrbitControls, loaders...)</div></div>
+    <div class="stack-card"><div class="st-name">Framer Motion</div><div class="st-role">Animations & transitions fluides</div></div>
+    <div class="stack-card"><div class="st-name">Tailwind CSS</div><div class="st-role">Styling rapide, RGB, parallaxe</div></div>
+    <div class="stack-card"><div class="st-name">Recharts</div><div class="st-role">Graphiques FPS / vitesses</div></div>
+    <div class="stack-card"><div class="st-name">Vercel</div><div class="st-role">Déploiement gratuit</div></div>
+    <div class="stack-card"><div class="st-name">Claude Code</div><div class="st-role">Copilote dev (logique + 3D)</div></div>
+  </div>
+  <div class="tip">💡 <strong>Point clé :</strong> utilise <strong>React Three Fiber</strong> plutôt que Three.js brut. C'est Three.js "à la React" — beaucoup plus lisible et maintenable, et ça t'évite un enfer de code impératif.</div>
+  <div class="warn">⚠️ <strong>Piège assets 3D :</strong> l'IA "image 2D → 3D" donne des résultats moyens sur du matos précis. Plan B : modèles gratuits sur <strong>Sketchfab</strong> (licence CC), ou assume un rendu stylisé. Ne bloque pas ton projet sur la génération 3D.</div>
+
+  <!-- STYLE PAR UNIVERS -->
+  <h2 class="sec"><span>🎨</span> Un style par univers (identité visuelle)</h2>
+  <div class="menu-box">
+    <div class="menu-cat">
+      <div class="menu-cat-title" style="color:#a855f7;">🏠 LANDING / HUB — Premium Dark</div>
+      <div class="menu-items">
+        <span class="menu-item">Socle neutre élégant</span><span class="menu-item">Accent doré</span><span class="menu-item">Accueille & distribue</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title" style="color:#ff0080;">⚙️ COMPOSANTS — RGB Gamer</div>
+      <div class="menu-items">
+        <span class="menu-item">Dégradés RGB animés</span><span class="menu-item">Énergie</span><span class="menu-item">Colle au matos RGB</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title" style="color:#d4af37;">🖱️ PÉRIPHÉRIQUES — Premium + accents RGB</div>
+      <div class="menu-items">
+        <span class="menu-item">Met les objets en valeur</span><span class="menu-item">Sobre + touches RGB</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title" style="color:#60a5fa;">💻 LOGICIELS / DEV — Tech Blueprint</div>
+      <div class="menu-items">
+        <span class="menu-item">Monospace</span><span class="menu-item">Grille blueprint</span><span class="menu-item">Ambiance HUD/ingé</span>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title" style="color:#f43f5e;">🎮 JEUX — Ambiance propre à chaque jeu</div>
+      <div class="menu-items">
+        <span class="menu-item">Cyberpunk = néon</span><span class="menu-item">RDR2 = western</span><span class="menu-item">RE Village = horreur</span>
+      </div>
+    </div>
+  </div>
+  <div class="tip">🎯 <strong>Le fil rouge (crucial) :</strong> même <strong>structure</strong> de page partout (hero → specs → nav), même <strong>typo de base</strong>, même <strong>système de grille</strong>. Seuls changent couleurs, ambiance et effets. L'unité vient de la structure, pas des couleurs — comme un jeu vidéo où chaque monde a son ambiance mais le menu reste cohérent.</div>
+
+  <!-- TRANSITIONS -->
+  <h2 class="sec"><span>✨</span> Transitions entre univers</h2>
+  <div class="flow">
+    <div class="node accent-p">
+      <div class="node-title">Tu quittes un univers</div>
+      <div class="node-sub">Ex : depuis le Hub, tu cliques sur "Composants"</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node accent-r">
+      <div class="node-title">⚡ Transition stylisée</div>
+      <div class="node-sub">Effet qui marque le changement de monde : fondu + glitch (vers RGB), ou effet "boot/scan" (vers Blueprint), ou fondu au noir (vers un jeu)</div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node accent-b">
+      <div class="node-title">Nouvel univers révélé</div>
+      <div class="node-sub">La nouvelle ambiance s'installe — le changement est intentionnel et stylé, pas brutal</div>
+    </div>
+  </div>
+  <div class="tip">💡 <strong>Techniquement :</strong> gère ça avec <strong>Framer Motion</strong> (AnimatePresence pour les transitions de route). Chaque univers a sa "signature de transition". Un même composant <code style="color:#f472b6;">&lt;UniverseTransition type="rgb|blueprint|game" /&gt;</code> réutilisable.</div>
+
+  <!-- MOBILE -->
+  <h2 class="sec"><span>📱</span> Desktop riche + Mobile simplifié</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <div class="card-name">Desktop</div>
+      <div class="card-fx">Toute la 3D, parallaxe, effets lourds, transitions complètes. L'expérience "waouh" complète.</div>
+      <span class="card-tech t3d">Three.js full</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <div class="card-name">Mobile</div>
+      <div class="card-fx">3D remplacée par images/vidéos légères, effets CSS simples, garde l'ambiance mais allège. Détecte via un hook <code style="color:#f472b6;">useIsMobile()</code>.</div>
+      <span class="card-tech tcss">CSS léger</span>
+    </div>
+  </div>
+  <div class="warn">⚠️ <strong>Décide tôt :</strong> code le <code style="color:#f472b6;">useIsMobile()</code> dès la v0. Charger conditionnellement la 3D évite un gros refactor plus tard. Le mobile ne doit JAMAIS charger les modèles 3D lourds.</div>
+
+  <!-- ORDRE (existant, on garde) -->
+  <h2 class="sec"><span>🚀</span> Ordre de construction (commence petit !)</h2>
+  <div class="tree" style="font-family: 'Segoe UI', sans-serif; font-size: 0.85rem;">
+<strong style="color:#f43f5e;">v0 — Le squelette (semaine 1)</strong>
+   Setup React + Vite + Tailwind · Navbar · routing · useIsMobile()
+   · 1 page vide par catégorie · système de thèmes en place
+
+<strong style="color:#a855f7;">v1 — LA page qui claque (semaines 2-3)</strong>
+   Page GPU complète (thème RGB Gamer) : specs + modèle 3D rotatif + slider RTX On/Off
+   → si l'effet waouh est là, tu continues. Sinon tu ajustes.
+
+<strong style="color:#3b82f6;">v2 — Les autres composants (semaines 4-6)</strong>
+   CPU, RAM, Stockage en réutilisant les composants de la page GPU
+
+<strong style="color:#34d399;">v3 — Périphériques + 3 premiers jeux (après)</strong>
+   Souris, clavier, puis ambiances Cyberpunk / Red Dead 2 / RE Village
+   (les 3 contrastes forts : néon / western / horreur)
+
+<strong style="color:#f472b6;">v3.5 — Jeux restants + section Logiciels</strong>
+   DMC5, DOOM, Witcher 3 · page Windows 11 (sobre, à part)
+
+<strong style="color:#fbbf24;">v4 — Polish + déploiement</strong>
+   Transitions stylisées entre univers · version mobile simplifiée
+   · optimisation perf · déploiement Vercel
+  </div>
+  <div class="tip">💡 <strong>La règle d'or :</strong> déploie dès la v1. Un site en ligne avec 1 page parfaite &gt; un projet local avec 10 pages à moitié faites. Chaque version est montrable en entretien.</div>
+
+</div>
+
+</div>
+
+<div id="p-idees" class="proj-panel proj-idees">
+
+<div class="wrap">
+
+  <header>
+    <h1>💡 Idées créatives par composant</h1>
+    <p>Une expérience unique pour chaque page — RIG Showcase</p>
+  </header>
+
+  <div class="note">💡 <strong>Le principe :</strong> chaque page a UNE idée signature (le "hero effect") + des affichages secondaires. L'idée signature doit refléter la <em>nature</em> du composant. Un GPU = puissance graphique → on montre du graphisme. Un SSD = vitesse → on montre de la vitesse.</div>
+
+  <!-- ========== COMPOSANTS ========== -->
+  <div class="cat-title"><span>⚙️</span> Composants internes</div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🎮</span><span class="comp-name">GPU — RTX 5080</span></div>
+    <div class="comp-model">Gigabyte GAMING OC · 16 Go GDDR7</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Comparateur temps réel RTX ON/OFF avec slider glissant sur une scène 3D</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Slider "avant/après"</strong> : glisse pour révéler ray tracing on/off sur la même image (reflets, ombres)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Graphique FPS interactif</strong> : choisis un jeu → barres animées comparant 1080p/1440p/4K + DLSS on/off</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Modèle 3D du GPU</strong> qui tourne, ventilos qui s'animent, mode 0dB illustré</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Compteur DLSS</strong> : jauge montrant les FPS gagnés en activant DLSS 4</span></div>
+    </div>
+    <div class="tech-line"><span class="tech t3d">Three.js</span><span class="tech tchart">Recharts</span><span class="tech tcss">Slider CSS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🧠</span><span class="comp-name">CPU — Ryzen 9 9950X3D</span></div>
+    <div class="comp-model">16 cœurs · 32 threads · 4.3 GHz · 128 Mo cache</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Visualiseur des 16 cœurs en temps réel : ils s'illuminent selon une "charge" simulée</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Grille des 16 cœurs</strong> qui pulsent/s'allument comme un vrai moniteur d'activité (façon Task Manager stylisé)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Animation flux de données</strong> : des particules qui traversent le CPU, illustrant le traitement</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Le cache 3D V-Cache mis en scène</strong> : montre la couche empilée (c'est LA techno phare du X3D)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Mini-benchmark animé</strong> : "rendu d'une image" qui va vite avec 16 cœurs vs lent avec 1</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tcss">CSS Grid</span><span class="tech t3d">Particules</span><span class="tech tjs">JS anim</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">💾</span><span class="comp-name">SSD M.2 — Corsair MP700 Pro / Samsung 990</span></div>
+    <div class="comp-model">PCIe 5.0 · jusqu'à 11 700 Mo/s</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Course de vitesse animée : SSD Gen5 vs SSD Gen4 vs HDD — barres qui se remplissent en temps réel</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>"Temps de chargement" simulé</strong> : un jeu qui se lance en 2s sur SSD vs 30s sur HDD (barres de progression côte à côte)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Compteur de débit</strong> qui monte à 11 700 Mo/s avec effet vitesse (traînées, flou de mouvement)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Visualisation "combien de Go/s"</strong> : illustré par des fichiers qui défilent à toute vitesse</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tchart">Barres animées</span><span class="tech tcss">CSS</span><span class="tech tjs">Compteur JS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🗄️</span><span class="comp-name">Stockage — Seagate IronWolf 8 To</span></div>
+    <div class="comp-model">HDD 3.5" · 7200 tpm · 8 To</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Visualiseur d'échelle : "8 To = combien de jeux / photos / films ?" en barres 3D</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Barres 3D des To</strong> : empilement visuel montrant l'ampleur de 8 To</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Convertisseur fun</strong> : "8 To = ~130 jeux AAA, ou 2M de photos, ou 2000 films"</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Plateau du disque animé</strong> qui tourne à 7200 tpm avec la tête de lecture</span></div>
+    </div>
+    <div class="tech-line"><span class="tech t3d">Barres 3D</span><span class="tech tcss">CSS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">💡</span><span class="comp-name">RAM — G.Skill Trident Z5 Neo RGB</span></div>
+    <div class="comp-model">32 Go · DDR5 · 6000 MHz · CAS 28</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Barrettes 3D avec RGB personnalisable : le visiteur change les couleurs en direct</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Sélecteur RGB interactif</strong> : le visiteur choisit l'effet (vague, arc-en-ciel, statique) et les barrettes réagissent</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Jauge de remplissage</strong> : "32 Go = X onglets Chrome + jeu + Discord sans ralentir" 😄</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Comparatif fréquence</strong> : animation montrant 6000 MHz vs standard</span></div>
+    </div>
+    <div class="tech-line"><span class="tech t3d">Three.js</span><span class="tech tcss">Color picker</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">❄️</span><span class="comp-name">Watercooling — ASUS ROG Ryuo IV 360mm</span></div>
+    <div class="comp-model">AIO · écran AMOLED · ARGB</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Circuit de liquide animé : le fluide circule dans les tuyaux, la température baisse en direct</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Flux de liquide animé</strong> : on suit le liquide chaud → radiateur → refroidi → retour</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Thermomètre interactif</strong> : "sous charge" → la temp monte, le watercooling la fait redescendre</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Écran AMOLED reproduit</strong> : affiche une fausse temp CPU en direct comme le vrai produit</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tcss">SVG anim</span><span class="tech tjs">JS</span><span class="tech t3d">Optionnel 3D</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🔌</span><span class="comp-name">Carte mère — Gigabyte B850 AORUS ELITE</span></div>
+    <div class="comp-model">ATX · AM5 · PCIe 5.0 · WiFi 7</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Carte mère interactive : survole chaque zone pour voir ce qui s'y connecte (hotspots)</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Points chauds cliquables</strong> : survole le socket AM5, les slots RAM, le M.2... → infobulle explicative</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>"Où va chaque composant"</strong> : anime les autres pièces qui viennent se clipser à leur place</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Badge WiFi 7 / PCIe 5.0</strong> animés pour les specs modernes</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tcss">Hotspots CSS</span><span class="tech tjs">JS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">⚡</span><span class="comp-name">Alimentation — ASUS ROG Strix 1000P</span></div>
+    <div class="comp-model">1000W · 80+ Platinum · ATX 3.1</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Répartiteur de puissance : montre les 1000W distribués entre chaque composant en direct</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Diagramme de distribution</strong> : "GPU consomme X W, CPU Y W..." avec le total sous les 1000W</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Jauge d'efficacité 80+ Platinum</strong> illustrée</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Câbles modulaires animés</strong> qui se branchent</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tchart">Diagramme</span><span class="tech tcss">CSS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">📦</span><span class="comp-name">Boîtier — be quiet! Shadow Base 800 FX</span></div>
+    <div class="comp-model">Grand Tour · fenêtre · E-ATX</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Vue éclatée : le boîtier s'ouvre et montre TOUS les composants montés à l'intérieur</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Build complet en 3D</strong> : le boîtier avec toutes tes pièces dedans — clique sur une pièce → va sur sa page</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Vue éclatée animée</strong> : les composants s'écartent puis se remontent</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Flux d'air (airflow)</strong> : flèches montrant l'air frais qui entre / chaud qui sort</span></div>
+    </div>
+    <div class="tech-line"><span class="tech t3d">Three.js</span><span class="tech tcss">CSS</span></div>
+    <div class="note" style="margin:10px 0 0;">🎯 <strong>Cette page = le hub central</strong> : c'est le point de départ visuel du site, chaque composant y est cliquable.</div>
+  </div>
+
+  <!-- ========== PÉRIPHÉRIQUES ========== -->
+  <div class="cat-title"><span>🖱️</span> Périphériques</div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🖥️</span><span class="comp-name">Écran — Iiyama Red Eagle 27"</span></div>
+    <div class="comp-model">Dual-Mode UHD 144Hz / FHD 288Hz</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Démo du "Dual Mode" : bascule entre 4K/144Hz (beau) et FHD/288Hz (rapide) — l'affichage change</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Comparateur de fluidité</strong> : anime un objet à 60Hz vs 144Hz vs 288Hz (on VOIT la différence)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Simulateur de résolution</strong> : montre la netteté 4K vs FHD sur une même image</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>2 écrans côte à côte</strong> (tu en as 2 !) en setup dual-monitor</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tjs">Anim JS</span><span class="tech tcss">CSS</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🖱️</span><span class="comp-name">Souris — Logitech G502X Plus</span></div>
+    <div class="comp-model">25 600 DPI · LIGHTFORCE · RGB</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Ton curseur laisse une traînée lumineuse RGB — la page réagit à TES mouvements de souris</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Trail de curseur RGB</strong> : bouge la souris, une traînée LIGHTSYNC te suit (effet capteur)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Démo DPI</strong> : slider 400 → 25600 DPI montrant la sensibilité du mouvement</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>13 boutons cliquables</strong> : survole → chaque bouton s'illumine avec sa fonction</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tjs">Canvas trail</span><span class="tech tcss">CSS RGB</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">⌨️</span><span class="comp-name">Clavier — ASUS ROG Azoth 96 HE</span></div>
+    <div class="comp-model">Analogique · switchs magnétiques · OLED</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Clavier virtuel jouable : tape sur ton vrai clavier → les touches s'illuminent à l'écran avec RGB</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Clavier réactif</strong> : appuie sur une touche réelle → elle s'allume à l'écran (effet vague RGB)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Démo "Speed Tap"</strong> : illustre la techno analogique magnétique (actuation ajustable)</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Écran OLED reproduit</strong> affichant une petite anim</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tjs">Keyboard events</span><span class="tech tcss">CSS RGB</span></div>
+  </div>
+
+  <div class="comp">
+    <div class="comp-head"><span class="comp-icon">🎮</span><span class="comp-name">Manette — Xbox Wireless V2 + Tapis G-Lab</span></div>
+    <div class="comp-model">Bluetooth · jack 3.5mm</div>
+    <div class="idea-hero">
+      <div class="label">Idée signature</div>
+      <div class="text">Manette 3D testable : connecte une vraie manette → les boutons s'animent à l'écran (Gamepad API)</div>
+    </div>
+    <div class="ideas-list">
+      <div class="idea"><span class="bullet">▸</span><span><strong>Gamepad API</strong> : branche une manette → teste les boutons/sticks en direct sur le modèle</span></div>
+      <div class="idea"><span class="bullet">▸</span><span><strong>Tapis XXL</strong> : montre les dimensions 900x400 en overlay sur un bureau</span></div>
+    </div>
+    <div class="tech-line"><span class="tech tjs">Gamepad API</span><span class="tech t3d">3D</span></div>
+  </div>
+
+  <!-- ========== LOGICIELS ========== -->
+  <div class="cat-title"><span>💿</span> Logiciels (extensible à l'infini)</div>
+  <div class="note" style="margin-top:0;">💡 Section parfaite pour montrer ta polyvalence dev/créa. Chaque logiciel = une petite carte avec une anim thématique. Facile à enrichir au fil du temps.</div>
+  <div class="software-grid">
+    <div class="soft"><div class="soft-name">🪟 Windows 11</div><div class="soft-idea">Bureau animé, effet acrylic/blur signature de W11</div></div>
+    <div class="soft"><div class="soft-name">💙 VS Code</div><div class="soft-idea">Éditeur avec du code qui "se tape" tout seul, coloration syntaxique</div></div>
+    <div class="soft"><div class="soft-name">🎮 Unity</div><div class="soft-idea">Scène 3D qui se construit, logo qui tourne, "Play" interactif</div></div>
+    <div class="soft"><div class="soft-name">🧡 Blender</div><div class="soft-idea">Modèle 3D en wireframe → rendu final, viewport reproduit</div></div>
+    <div class="soft"><div class="soft-name">🎨 Photoshop / GIMP</div><div class="soft-idea">Calques animés, avant/après retouche</div></div>
+    <div class="soft"><div class="soft-name">🐧 WSL / Terminal</div><div class="soft-idea">Terminal animé avec des commandes qui défilent</div></div>
+    <div class="soft"><div class="soft-name">🎬 DaVinci / Premiere</div><div class="soft-idea">Timeline vidéo animée, montage</div></div>
+    <div class="soft"><div class="soft-name">🎧 Discord / OBS</div><div class="soft-idea">Setup streaming, waveform audio animée</div></div>
+  </div>
+
+  <div class="note">🎯 <strong>Fil rouge pour toutes les pages :</strong> garde une cohérence — même structure (hero effect en haut, specs en dessous, retour au boîtier-hub), mais une <em>personnalité visuelle</em> par composant. C'est ça qui impressionne : la variété maîtrisée dans un cadre cohérent.</div>
+
+</div>
+
+</div>
+
+<div id="p-dirs" class="proj-panel proj-dirs">
+
+<div class="wrap">
+  <header>
+    <h1>🎨 4 Directions Artistiques</h1>
+    <p>Aperçus réels — choisis le style de ton RIG Showcase</p>
+  </header>
+
+  <div class="intro">
+    💡 Chaque direction change l'<strong>ambiance globale</strong> (couleurs, typo, effets). Les pages jeux gardent leur ambiance propre par-dessus. Tu peux aussi <strong>mixer</strong> : un socle premium + des accents néon sur les composants gaming.
+  </div>
+
+  <!-- DIR 1 -->
+  <div class="dir">
+    <div class="dir-preview d1">
+      <span class="dir-label" style="color:#ff00ff;">A</span>
+      <div class="big">RIG SHOWCASE</div>
+      <div class="sub">Ryzen 9 · RTX 5080</div>
+      <div class="chip">EXPLORER LE BUILD ▸</div>
+    </div>
+    <div class="dir-info">
+      <div class="dir-name" style="color:#ff5edb;">🌆 Cyber Neon</div>
+      <div class="dir-desc">Inspiré Cyberpunk / Blade Runner. Grille lumineuse, néons rose/cyan, glow partout, esthétique synthwave.</div>
+      <div class="dir-tags">
+        <span class="dir-tag">Glow & néons</span><span class="dir-tag">Grille cyber</span><span class="dir-tag">Rose/Cyan</span><span class="dir-tag">Glitch</span>
+      </div>
+      <div class="verdict">✅ Max effet "waouh" · ⚠️ peut vite faire "too much" si mal dosé</div>
+    </div>
+  </div>
+
+  <!-- DIR 2 -->
+  <div class="dir">
+    <div class="dir-preview d2">
+      <span class="dir-label" style="color:#d4af37;">B</span>
+      <div class="big">RIG <b>SHOWCASE</b></div>
+      <div class="accent"></div>
+      <div class="sub">HIGH-END BUILD · 2026</div>
+      <div class="chip" style="margin-top:14px;">DÉCOUVRIR</div>
+    </div>
+    <div class="dir-info">
+      <div class="dir-name" style="color:#d4af37;">💎 Premium Dark</div>
+      <div class="dir-desc">Élégant, minimal, luxueux. Fond sombre profond, typo fine, un seul accent doré. Style Apple / produit haut de gamme.</div>
+      <div class="dir-tags">
+        <span class="dir-tag">Minimal</span><span class="dir-tag">Accent doré</span><span class="dir-tag">Typo fine</span><span class="dir-tag">Espaces</span>
+      </div>
+      <div class="verdict">✅ Classe, mature, met la 3D en valeur · ⚠️ moins "gaming"</div>
+    </div>
+  </div>
+
+  <!-- DIR 3 -->
+  <div class="dir">
+    <div class="dir-preview d3">
+      <span class="dir-label" style="color:#ff0080;">C</span>
+      <div class="big">RIG SHOWCASE</div>
+      <div class="sub">Powered by RTX 5080</div>
+      <div class="chip">▸ ENTER THE BUILD</div>
+      <div class="glowbar"></div>
+    </div>
+    <div class="dir-info">
+      <div class="dir-name" style="color:#ff0080;">🌈 RGB Gamer</div>
+      <div class="dir-desc">L'esthétique gaming pure. Dégradés RGB animés, barres lumineuses, énergie. Colle à l'univers RGB de ton matos (RAM, clavier, souris).</div>
+      <div class="dir-tags">
+        <span class="dir-tag">RGB animé</span><span class="dir-tag">Énergique</span><span class="dir-tag">Dégradés</span><span class="dir-tag">Gaming</span>
+      </div>
+      <div class="verdict">✅ Cohérent avec ton matériel RGB · ⚠️ risque "cliché gamer" si trop chargé</div>
+    </div>
+  </div>
+
+  <!-- DIR 4 -->
+  <div class="dir">
+    <div class="dir-preview d4">
+      <span class="dir-label" style="color:#60a5fa;">D</span>
+      <div class="big">&gt; RIG_SHOWCASE</div>
+      <div class="sub">// initializing build...</div>
+      <div class="chip">[ RUN DIAGNOSTIC ]</div>
+    </div>
+    <div class="dir-info">
+      <div class="dir-name" style="color:#60a5fa;">📐 Tech Blueprint</div>
+      <div class="dir-desc">Style "plan technique / interface machine". Grille blueprint, typo monospace, ambiance HUD/diagnostic. Très "ingénieur".</div>
+      <div class="dir-tags">
+        <span class="dir-tag">Monospace</span><span class="dir-tag">Blueprint</span><span class="dir-tag">HUD/Tech</span><span class="dir-tag">Bleu</span>
+      </div>
+      <div class="verdict">✅ Original, "dev/ingé", se démarque · ⚠️ moins spectaculaire visuellement</div>
+    </div>
+  </div>
+
+  <div class="intro" style="margin-top:8px;">
+    🎯 <strong>Mon conseil :</strong> pour un portfolio qui impressionne sans tomber dans le cliché, un <strong>mix B + C</strong> marche fort : socle <em>Premium Dark</em> (classe, met la 3D en valeur) avec des <em>accents RGB</em> ciblés sur les composants gaming. Tu gardes le prestige tout en assumant l'ADN gaming. Mais le choix t'appartient !
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.proj-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.proj-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

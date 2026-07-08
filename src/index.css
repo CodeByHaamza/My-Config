@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import './themes/premium.css';
+@import './themes/rgbGamer.css';
+@import './themes/blueprint.css';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #06070a;
+  color: #e2e8f0;
+}

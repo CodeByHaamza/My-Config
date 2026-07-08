@@ -1,0 +1,15 @@
+/* Premium Dark — Landing/Hub (socle neutre, accent doré) et Périphériques (variante + accents RGB). */
+
+.theme-premium {
+  --theme-bg-gradient: linear-gradient(160deg, #0f0f11 0%, #1a1a1f 100%);
+  --theme-text: #f5f5f5;
+  --theme-text-muted: #a1a1aa;
+  --theme-accent: #d4af37;
+}
+
+.theme-peripherals {
+  --theme-bg-gradient: linear-gradient(160deg, #0f0f11 0%, #1a1a1f 100%);
+  --theme-text: #f5f5f5;
+  --theme-text-muted: #a1a1aa;
+  --theme-accent: #ff0080;
+}

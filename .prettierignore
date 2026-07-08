@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+
+# vendored skill + verbatim source doc — not ours to reformat
+.claude/
+docs/brief-rig-showcase.html
