@@ -8,8 +8,10 @@ import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
 import { ramHero, ramSpecs } from '../../data/ram.js';
 
-// La scène 3D (three.js) n'est chargée que sur desktop, et en lazy.
-const RamSticks3D = lazy(() => import('../../components/RamSticks3D.jsx'));
+// La scène 3D (three.js) n'est chargée que sur desktop, et en lazy. Le hero
+// affiche le modèle réel Trident Z (RamModel3D) ; le customiseur RGB plus bas
+// utilise les barrettes stylisées maison recolorables (dans RgbCustomizer).
+const RamModel3D = lazy(() => import('../../components/RamModel3D.jsx'));
 
 function HeroFallback() {
   return (
@@ -121,13 +123,13 @@ export default function RamPage() {
               <MobileHeroVisual />
             ) : (
               <Suspense fallback={<HeroFallback />}>
-                <RamSticks3D effect="rainbow" />
+                <RamModel3D />
               </Suspense>
             )}
           </div>
           {!isMobile && (
             <p className="mt-2 text-center text-xs" style={{ color: 'var(--theme-text-muted)' }}>
-              Barrettes stylisées — glisser pour tourner, RGB personnalisable plus bas
+              Modèle G.Skill Trident Z RGB — glisser pour tourner, RGB personnalisable plus bas
             </p>
           )}
         </header>

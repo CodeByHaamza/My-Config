@@ -7,14 +7,13 @@ personnel non monétisé.
 
 ## Modèles 3D
 
-| Modèle                  | Fichier                                       | Auteur / Source                  | Licence / Note                                                                                                         |
-| ----------------------- | --------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| NVIDIA GeForce RTX 3090 | `public/assets/models/gpu_rtx3090.glb`        | Sketchfab                        | Utilisé comme approximation de la RTX 5080 (non publiée). Vérifier la licence Sketchfab d'origine avant réutilisation. |
-| AMD Ryzen 9 9950X3D     | `public/assets/models/cpu_ryzen9_9950x3d.glb` | lime.ball.animations (Sketchfab) | Match exact du CPU. Vérifier la licence Sketchfab d'origine.                                                           |
+| Modèle                  | Fichier                                       | Auteur / Source                  | Licence / Note                                                                                                                                                                                                                             |
+| ----------------------- | --------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| NVIDIA GeForce RTX 3090 | `public/assets/models/gpu_rtx3090.glb`        | Sketchfab                        | Approximation de la RTX 5080 (non publiée). Vérifier la licence Sketchfab d'origine avant réutilisation.                                                                                                                                   |
+| AMD Ryzen 9 9950X3D     | `public/assets/models/cpu_ryzen9_9950x3d.glb` | lime.ball.animations (Sketchfab) | Match exact du CPU. Vérifier la licence Sketchfab d'origine.                                                                                                                                                                               |
+| G.Skill Trident Z RGB   | `public/assets/models/ram_trident_z.glb`      | Sketchfab                        | ⚠️ **CC BY-NC-ND** — approximation DDR4 de notre Trident Z5 DDR5. Affiché **tel quel** (converti .fbx → .glb, sans re-couleur) dans le hero RAM ; non commercial + attribution. Le customiseur RGB utilise des barrettes stylisées maison. |
 
-> Modèles non intégrés (dans `3D/`, hors dépôt) : carte mère B550 AORUS (`.blend`),
-> RAM G.Skill Trident Z DDR4 — ⚠️ **CC BY-NC-ND** (non commercial, pas de dérivé),
-> écartée au profit de barrettes stylisées maison.
+> Modèles non intégrés (dans `3D/`, hors dépôt) : carte mère B550 AORUS (`.blend`).
 
 ## Images — comparatifs Ray Tracing
 
