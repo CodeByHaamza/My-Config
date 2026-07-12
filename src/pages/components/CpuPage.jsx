@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
 import SpecCard from '../../components/SpecCard.jsx';
 import CpuCoresDemo from '../../components/CpuCoresDemo.jsx';
+import RenderRace from '../../components/RenderRace.jsx';
+import CpuBenchChart from '../../components/CpuBenchChart.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
 import { cpuHero, cpuSpecs } from '../../data/cpu.js';
@@ -158,12 +160,83 @@ export default function CpuPage() {
           </Reveal>
         </section>
 
+        {/* ── Course de rendu ── */}
+        <section className="mt-20" aria-labelledby="cpu-race-title">
+          <Reveal>
+            <SectionHeading
+              id="cpu-race-title"
+              kicker="02 · Puissance"
+              title="16 cœurs vs 1 cœur"
+            />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              La même image à « rendre », tuile par tuile.
+              <br />
+              Lance la course : les 16 cœurs peignent 16 tuiles à la fois, un seul cœur doit tout
+              faire à la suite.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <RenderRace />
+            </div>
+          </Reveal>
+          <Reveal delay={200} className="mt-4">
+            <div className="rounded-xl border border-teal-400/20 bg-teal-400/5 p-4 text-sm leading-relaxed sm:p-5">
+              <p className="font-bold text-teal-300">En clair</p>
+              <div className="mt-2 space-y-2" style={{ color: 'var(--theme-text-muted)' }}>
+                <p>
+                  C&apos;est tout l&apos;intérêt d&apos;avoir beaucoup de cœurs : un export vidéo,
+                  un rendu 3D ou une compilation se découpent en morceaux traités en parallèle.
+                </p>
+                <p>
+                  Un jeu, lui, ne sait pas s&apos;éclater sur 16 cœurs — c&apos;est pour ça que la
+                  vitesse d&apos;un seul cœur et le 3D V-Cache comptent autant en gaming
+                  qu&apos;avoir beaucoup de cœurs.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ── Comparatif ── */}
+        <section className="mt-20" aria-labelledby="cpu-bench-title">
+          <Reveal>
+            <SectionHeading id="cpu-bench-title" kicker="03 · Comparatif" title="Face aux autres" />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              Où se situe le 9950X3D parmi les meilleurs processeurs ?
+              <br />
+              La réponse dépend de ce qu&apos;on lui demande — change de test pour voir.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <CpuBenchChart />
+            </div>
+          </Reveal>
+          <Reveal delay={200} className="mt-4">
+            <div className="rounded-xl border border-teal-400/20 bg-teal-400/5 p-4 text-sm leading-relaxed sm:p-5">
+              <p className="font-bold text-teal-300">En clair</p>
+              <p className="mt-2" style={{ color: 'var(--theme-text-muted)' }}>
+                Le 9950X3D est le meilleur <strong>polyvalent</strong> : presque aussi bon en jeu
+                que le champion du gaming, tout en écrasant tout le monde en création. C&apos;est le
+                couteau suisse haut de gamme — parfait quand on joue <em>et</em> qu&apos;on crée.
+              </p>
+            </div>
+          </Reveal>
+        </section>
+
         {/* ── Specs ── */}
         <section className="mt-20" aria-labelledby="cpu-specs-title">
           <Reveal>
             <SectionHeading
               id="cpu-specs-title"
-              kicker="02 · Fiche technique"
+              kicker="04 · Fiche technique"
               title="Caractéristiques"
             />
           </Reveal>

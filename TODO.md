@@ -37,12 +37,13 @@ Page hub : le **Boîtier**, vue éclatée cliquable qui distribue vers toutes le
 ### 🧠 CPU — Ryzen 9 9950X3D _(page v2, faite)_
 
 - Idée signature : visualiseur des **16 cœurs en temps réel** qui s'illuminent selon une charge simulée
-- [x] Grille des 16 cœurs qui pulsent (façon Task Manager stylisé) — `CpuCoresDemo.jsx`, 3 scénarios (Repos/Gaming/Rendu 3D), charge moyenne live
+- [x] Grille des 16 cœurs qui pulsent (façon Task Manager stylisé) — `CpuCoresDemo.jsx`, 3 scénarios (Repos/Gaming/Rendu 3D), charge moyenne + **jauges température & fréquence live** qui réagissent au scénario
 - [x] Modèle 3D officiel du 9950X3D (`CpuModel3D.jsx`, .glb réel + animation d'entrée)
 - [x] Hero punchline vulgarisée + specs à tooltips (cœurs, boost, 3D V-Cache, TDP, socket…)
+- [x] **Mini-benchmark animé : course de rendu 16 cœurs vs 1 cœur** (`RenderRace.jsx`, rendu tuile par tuile, ~16× plus rapide)
+- [x] **Benchmark comparatif** (`CpuBenchChart.jsx`) : le 9950X3D face aux autres CPU, 3 tests (jeu / création / mono-cœur), le meilleur polyvalent
 - [ ] Animation flux de données (particules qui traversent le CPU) — _optionnel, non fait_
-- [ ] Cache 3D V-Cache mis en scène (couche empilée) — _expliqué en texte, pas encore en 3D_
-- [ ] Mini-benchmark animé : rendu d'image rapide (16 cœurs) vs lent (1 cœur) — _optionnel_
+- [ ] Cache 3D V-Cache mis en scène en 3D (couche empilée) — _expliqué en texte + tooltip, schéma 3D non fait_
 
 ### 💾 SSD M.2 — Samsung 990 EVO Plus (×2, 4 To)
 

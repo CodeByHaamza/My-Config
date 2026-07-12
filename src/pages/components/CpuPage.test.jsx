@@ -44,6 +44,29 @@ describe('CpuPage', () => {
     expect(within(coresSection).getByText(/les 16 cœurs foncent/i)).toBeInTheDocument();
   });
 
+  it('lance la course de rendu 16 vs 1 cœur', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const raceSection = screen.getByRole('region', { name: '16 cœurs vs 1 cœur' });
+    expect(within(raceSection).getByText('16 cœurs')).toBeInTheDocument();
+    expect(within(raceSection).getByText('1 seul cœur')).toBeInTheDocument();
+    // Sous jsdom, prefers-reduced-motion est faux mais le bouton doit exister
+    expect(
+      within(raceSection).getByRole('button', { name: /Lancer le rendu/ }),
+    ).toBeInTheDocument();
+    await user.click(within(raceSection).getByRole('button', { name: /Lancer le rendu/ }));
+  });
+
+  it('compare le CPU aux autres et bascule de test', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const benchSection = screen.getByRole('region', { name: 'Face aux autres' });
+    // Le CPU du build apparaît dans le comparatif
+    expect(within(benchSection).getAllByText(/Ryzen 9 9950X3D/).length).toBeGreaterThan(0);
+    await user.click(within(benchSection).getByRole('button', { name: 'Création (multi-cœur)' }));
+    expect(within(benchSection).getByText(/les 16 cœurs prennent le large/i)).toBeInTheDocument();
+  });
+
   it('vulgarise les termes techniques avec des tooltips', () => {
     renderPage();
     const tooltips = screen.getAllByRole('tooltip');
