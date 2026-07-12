@@ -30,6 +30,7 @@ const COMPONENTS = [
     model: 'G.Skill Trident Z5 Neo RGB',
     spec: '32 Go DDR5 · 6000 MHz CL28',
     price: '600 €',
+    to: '/composants/ram',
     icon: (
       <path d="M3 8h18v8H3zM6 16v2M10 16v2M14 16v2M18 16v2M6 8V6M12 8V6M18 8V6M6 11h2v3H6zM11 11h2v3h-2zM16 11h2v3h-2z" />
     ),

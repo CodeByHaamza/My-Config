@@ -32,9 +32,14 @@ export default [
     },
   },
   {
-    // Les scènes React Three Fiber posent des props three.js (args, position,
-    // metalness...) que le plugin react prend pour des attributs DOM inconnus.
-    files: ['src/components/*Model3D.jsx'],
-    rules: { 'react/no-unknown-property': 'off' },
+    // Scènes React Three Fiber : elles posent des props three.js (args,
+    // position, metalness...) prises pour des attributs DOM inconnus, et
+    // mutent impérativement des objets three.js dans useFrame (color, scale…),
+    // ce que les règles d'immutabilité du React Compiler signalent à tort.
+    files: ['src/components/*Model3D.jsx', 'src/components/RamSticks3D.jsx'],
+    rules: {
+      'react/no-unknown-property': 'off',
+      'react-hooks/immutability': 'off',
+    },
   },
 ];

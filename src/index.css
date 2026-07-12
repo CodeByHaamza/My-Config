@@ -128,6 +128,17 @@ body {
   animation: pop-in 0.2s ease-out both;
 }
 
+/* Respiration RGB (aperçu mobile du customiseur) */
+@keyframes ram-breathe {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Au chargement (heros) — à échelonner via animation-delay */
 @keyframes hero-in {
   from {

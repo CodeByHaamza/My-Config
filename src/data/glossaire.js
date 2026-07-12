@@ -95,4 +95,28 @@ export const GLOSSAIRE = {
     label: 'SMT',
     tip: 'Simultaneous Multi-Threading : chaque cœur physique jongle avec 2 files de travail en parallèle, comme un cuisinier qui surveille 2 casseroles.',
   },
+  capaciteRam: {
+    label: 'Capacité (Go)',
+    tip: "La quantité de mémoire vive. Plus il y en a, plus on peut garder d'applis et d'onglets ouverts en même temps sans ralentir. 32 Go, c'est confortable pour jouer tout en streamant ou en créant.",
+  },
+  ddr5: {
+    label: 'DDR5',
+    tip: "La 5e génération de mémoire vive (Double Data Rate). Plus rapide et plus efficace que la DDR4 : elle échange davantage de données à chaque cycle. C'est le standard actuel sur les plateformes récentes (AM5, Intel 12e gen+).",
+  },
+  frequenceRam: {
+    label: 'Fréquence (MHz)',
+    tip: 'La vitesse à laquelle la mémoire discute avec le processeur. 6000 MHz est le sweet spot des Ryzen : au-delà, le gain se réduit. Une RAM rapide aide surtout… en jeu, en tandem avec le 3D V-Cache.',
+  },
+  cas: {
+    label: 'Latence CAS',
+    tip: 'Le temps de réaction de la mémoire (en cycles) avant de répondre à une demande. Plus le chiffre est bas, plus elle est réactive. CAS 28 à 6000 MHz est un très bon équilibre vitesse/réactivité.',
+  },
+  expo: {
+    label: 'AMD EXPO',
+    tip: "Un profil d'overclocking pré-réglé et garanti par le fabricant. Sans lui, la RAM tournerait à une vitesse de base (~4800 MHz). On l'active en un clic dans le BIOS pour débloquer les 6000 MHz annoncés.",
+  },
+  dualChannel: {
+    label: 'Dual-channel',
+    tip: "Utiliser 2 barrettes plutôt qu'une seule ouvre deux « voies » vers le processeur : la bande passante double, comme passer d'une à deux files sur l'autoroute. C'est pour ça qu'on achète la RAM par paires.",
+  },
 };

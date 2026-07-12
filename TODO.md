@@ -59,12 +59,13 @@ Page hub : le **Boîtier**, vue éclatée cliquable qui distribue vers toutes le
 - [ ] Convertisseur fun : "8 To = ~130 jeux AAA, ou 2M de photos, ou 2000 films"
 - [ ] Plateau du disque animé qui tourne à 7200 tpm avec la tête de lecture
 
-### 💡 RAM — G.Skill Trident Z5 Neo RGB (32 Go)
+### 💡 RAM — G.Skill Trident Z5 Neo RGB (32 Go) _(page v2, faite)_
 
 - Idée signature : barrettes 3D RGB personnalisables, le visiteur change les couleurs en direct
-- [ ] Sélecteur RGB interactif (vague, arc-en-ciel, statique)
-- [ ] Jauge de remplissage fun : "32 Go = X onglets Chrome + jeu + Discord sans ramer"
-- [ ] Comparatif fréquence 6000 MHz vs standard
+- [x] **Barrettes 3D stylisées maison** (`RamSticks3D.jsx`, primitives R3F) — choix assumé plutôt que le modèle DDR4 téléchargé (`3D/ram-ddr4-…`) : licence **CC BY-NC-ND** (pas de dérivé) + il fallait un bandeau recolorable en direct, impossible avec un `.glb` figé
+- [x] Sélecteur RGB interactif (`RgbCustomizer.jsx`) : arc-en-ciel / vague / respiration / statique + choix de couleur, aperçu 3D live
+- [x] Jauge de remplissage fun (`MemoryFillGauge.jsx`) : « 32 Go = quelles applis en même temps ? », saturation possible
+- [ ] Comparatif fréquence 6000 MHz vs standard — _expliqué en texte/tooltip (EXPO), viz dédiée non faite_
 
 ### ❄️ Watercooling — ROG Ryuo IV 360mm
 
