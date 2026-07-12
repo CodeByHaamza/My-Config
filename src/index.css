@@ -215,7 +215,60 @@ body {
 }
 
 .glitch-splash {
-  animation: glitch-splash 0.75s ease forwards;
+  animation: glitch-splash 0.85s ease forwards;
+}
+
+/* Le texte se « matérialise » en buggant (entrée), reste stable, puis se
+   désintègre en buggant (sortie) — saccades, décalages et sauts d'opacité. */
+@keyframes glitch-materialize {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px) skewX(12deg) scale(1.06);
+  }
+  5% {
+    opacity: 1;
+    transform: translateX(14px) skewX(-9deg);
+  }
+  9% {
+    opacity: 0.15;
+    transform: translateX(-10px) skewX(5deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(6px) skewX(-4deg);
+  }
+  19% {
+    opacity: 0.5;
+    transform: translateX(-4px);
+  }
+  25% {
+    opacity: 1;
+    transform: none;
+  }
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+  72% {
+    opacity: 0.25;
+    transform: translateX(12px) skewX(-7deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-12px) skewX(6deg);
+  }
+  85% {
+    opacity: 0.35;
+    transform: translateX(7px) skewX(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(18px) skewX(9deg) scale(0.95);
+  }
+}
+
+.glitch-materialize {
+  animation: glitch-materialize 0.85s steps(2, end) both;
 }
 
 /* Ouverture des menus déroulants (GameSelect) */

@@ -34,13 +34,15 @@ export default function GlitchTransition() {
       aria-hidden="true"
       className="glitch-splash pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-[#0a0c12]"
     >
-      <GlitchText
-        className="font-display px-6 text-center text-5xl font-black tracking-widest uppercase sm:text-7xl"
-        color1="#ff0080"
-        color2="#40e0d0"
-      >
-        {labelFor(pathname)}
-      </GlitchText>
+      <div className="glitch-materialize">
+        <GlitchText
+          className="font-display px-6 text-center text-5xl font-black tracking-widest uppercase sm:text-7xl"
+          color1="#ff0080"
+          color2="#40e0d0"
+        >
+          {labelFor(pathname)}
+        </GlitchText>
+      </div>
     </div>
   );
 }
