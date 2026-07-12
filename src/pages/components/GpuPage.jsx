@@ -7,7 +7,17 @@ import RtxCompareSlider from '../../components/RtxCompareSlider.jsx';
 import FpsVideos from '../../components/FpsVideos.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import HeroTags from '../../components/HeroTags.jsx';
+import SectionNav from '../../components/SectionNav.jsx';
+import PageNav from '../../components/PageNav.jsx';
+import { useMouseParallax } from '../../hooks/useMouseParallax.js';
 import { gpuHero, gpuSpecs } from '../../data/gpu.js';
+
+const SECTIONS = [
+  { id: 'specs', label: 'Caractéristiques' },
+  { id: 'rtx', label: 'Ray tracing' },
+  { id: 'fps', label: 'FPS en jeu' },
+];
 
 // La scène 3D (three.js) n'est chargée que sur desktop, et en lazy pour ne pas
 // alourdir le bundle initial des autres pages.
@@ -57,11 +67,20 @@ function SectionHeading({ id, kicker, title }) {
 
 export default function GpuPage() {
   const isMobile = useIsMobile();
+  useMouseParallax();
 
   return (
     <div className="relative overflow-hidden">
-      <div className="glow-orb glow-orb-pink -top-20 right-[10%] h-96 w-96" aria-hidden="true" />
-      <div className="glow-orb glow-orb-cyan top-[30rem] -left-32 h-80 w-80" aria-hidden="true" />
+      <div
+        className="glow-orb parallax-orb glow-orb-pink -top-20 right-[10%] h-96 w-96"
+        aria-hidden="true"
+      />
+      <div
+        className="glow-orb parallax-orb-strong glow-orb-cyan top-[30rem] -left-32 h-80 w-80"
+        aria-hidden="true"
+      />
+
+      <SectionNav sections={SECTIONS} />
 
       <div className="relative mx-auto max-w-5xl px-6 py-12">
         {/* ── Hero ── */}
@@ -81,6 +100,9 @@ export default function GpuPage() {
           >
             {gpuHero.name}
           </h1>
+          <div className="hero-in" style={{ animationDelay: '150ms' }}>
+            <HeroTags acronym={gpuHero.acronym} term={gpuHero.term} price={gpuHero.price} />
+          </div>
           <p
             className="hero-in mt-3 text-xl font-bold text-white"
             style={{ animationDelay: '200ms' }}
@@ -125,7 +147,7 @@ export default function GpuPage() {
         </header>
 
         {/* ── Specs ── */}
-        <section className="mt-20" aria-labelledby="gpu-specs-title">
+        <section id="specs" className="mt-20 scroll-mt-24" aria-labelledby="gpu-specs-title">
           <Reveal>
             <SectionHeading
               id="gpu-specs-title"
@@ -143,7 +165,7 @@ export default function GpuPage() {
         </section>
 
         {/* ── Comparateur RTX ── */}
-        <section className="mt-20" aria-labelledby="gpu-rtx-title">
+        <section id="rtx" className="mt-20 scroll-mt-24" aria-labelledby="gpu-rtx-title">
           <Reveal>
             <SectionHeading
               id="gpu-rtx-title"
@@ -189,7 +211,7 @@ export default function GpuPage() {
         </section>
 
         {/* ── Benchmarks ── */}
-        <section className="mt-20" aria-labelledby="gpu-fps-title">
+        <section id="fps" className="mt-20 scroll-mt-24" aria-labelledby="gpu-fps-title">
           <Reveal>
             <SectionHeading id="gpu-fps-title" kicker="03 · Performances" title="FPS en jeu" />
             <p
@@ -248,18 +270,8 @@ export default function GpuPage() {
           </Reveal>
         </section>
 
-        {/* ── Navigation ── */}
-        <nav className="mt-20 flex items-center justify-between border-t border-white/10 pt-6">
-          <Link
-            to="/composants"
-            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
-          >
-            ← Tous les composants
-          </Link>
-          <span className="text-sm" style={{ color: 'var(--theme-text-muted)' }}>
-            Prochaine page : CPU (v2)
-          </span>
-        </nav>
+        {/* ── Navigation entre composants ── */}
+        <PageNav current="gpu" />
       </div>
     </div>
   );

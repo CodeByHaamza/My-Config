@@ -6,9 +6,47 @@ export const cpuHero = {
   name: 'Ryzen 9 9950X3D',
   variant: 'AMD · Zen 5 « Granite Ridge »',
   tagline: '16 cœurs / 32 threads · jusqu’à 5.7 GHz · 128 Mo de 3D V-Cache',
+  acronym: 'CPU',
+  term: 'cpuAcronym',
+  price: '700 €',
   punchline:
     "En clair : c'est le cerveau du PC — il réfléchit pour tout le monde, et il pense à 16 choses en même temps.",
 };
+
+// Coupe stylisée du processeur X3D, de haut en bas. La couche 3D V-Cache est
+// la techno signature : du cache empilé en plus, collé au die des cœurs.
+export const vcacheLayers = [
+  {
+    id: 'ihs',
+    label: 'Capot (IHS)',
+    highlight: false,
+    desc: 'La plaque métallique qui protège la puce et évacue la chaleur vers le watercooling.',
+  },
+  {
+    id: 'cores',
+    label: 'Die des cœurs',
+    highlight: false,
+    desc: "La galette de silicium où vivent les 16 cœurs — c'est là que les calculs se font.",
+  },
+  {
+    id: 'vcache',
+    label: '3D V-Cache (+64 Mo)',
+    highlight: true,
+    desc: 'La couche de cache supplémentaire empilée en 3D, la signature des X3D. Elle triple le cache disponible et donne aux jeux un accès quasi instantané aux données.',
+  },
+  {
+    id: 'l3',
+    label: 'Cache L3 de base (32 Mo)',
+    highlight: false,
+    desc: 'Le cache « normal » intégré au die. Avec le V-Cache par-dessus, on atteint 128 Mo au total.',
+  },
+  {
+    id: 'substrate',
+    label: 'Substrat',
+    highlight: false,
+    desc: 'La base du processeur, avec les contacts qui se clipsent sur le socket AM5 de la carte mère.',
+  },
+];
 
 export const cpuSpecs = [
   {

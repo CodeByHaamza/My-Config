@@ -4,9 +4,21 @@ import { useIsMobile } from '../../hooks/useIsMobile.js';
 import SpecCard from '../../components/SpecCard.jsx';
 import RgbCustomizer from '../../components/RgbCustomizer.jsx';
 import MemoryFillGauge from '../../components/MemoryFillGauge.jsx';
+import RamSpeedCompare from '../../components/RamSpeedCompare.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import HeroTags from '../../components/HeroTags.jsx';
+import SectionNav from '../../components/SectionNav.jsx';
+import PageNav from '../../components/PageNav.jsx';
+import { useMouseParallax } from '../../hooks/useMouseParallax.js';
 import { ramHero, ramSpecs } from '../../data/ram.js';
+
+const SECTIONS = [
+  { id: 'rgb', label: 'Personnalise le RGB' },
+  { id: 'fill', label: 'Capacité 32 Go' },
+  { id: 'speed', label: 'Vitesse' },
+  { id: 'specs', label: 'Caractéristiques' },
+];
 
 // La scène 3D (three.js) n'est chargée que sur desktop, et en lazy. Le hero
 // affiche le modèle réel Trident Z (RamModel3D) ; le customiseur RGB plus bas
@@ -68,11 +80,20 @@ function SectionHeading({ id, kicker, title }) {
 
 export default function RamPage() {
   const isMobile = useIsMobile();
+  useMouseParallax();
 
   return (
     <div className="relative overflow-hidden">
-      <div className="glow-orb glow-orb-pink -top-20 right-[10%] h-96 w-96" aria-hidden="true" />
-      <div className="glow-orb glow-orb-violet top-[30rem] -left-32 h-80 w-80" aria-hidden="true" />
+      <div
+        className="glow-orb parallax-orb glow-orb-pink -top-20 right-[10%] h-96 w-96"
+        aria-hidden="true"
+      />
+      <div
+        className="glow-orb parallax-orb-strong glow-orb-violet top-[30rem] -left-32 h-80 w-80"
+        aria-hidden="true"
+      />
+
+      <SectionNav sections={SECTIONS} />
 
       <div className="relative mx-auto max-w-5xl px-6 py-12">
         {/* ── Hero ── */}
@@ -92,6 +113,9 @@ export default function RamPage() {
           >
             {ramHero.name}
           </h1>
+          <div className="hero-in" style={{ animationDelay: '150ms' }}>
+            <HeroTags acronym={ramHero.acronym} term={ramHero.term} price={ramHero.price} />
+          </div>
           <p
             className="hero-in mt-3 text-xl font-bold text-white"
             style={{ animationDelay: '200ms' }}
@@ -135,7 +159,7 @@ export default function RamPage() {
         </header>
 
         {/* ── Signature : customiseur RGB ── */}
-        <section className="mt-20" aria-labelledby="ram-rgb-title">
+        <section id="rgb" className="mt-20 scroll-mt-24" aria-labelledby="ram-rgb-title">
           <Reveal>
             <SectionHeading
               id="ram-rgb-title"
@@ -159,7 +183,7 @@ export default function RamPage() {
         </section>
 
         {/* ── Jauge : que tient-on dans 32 Go ? ── */}
-        <section className="mt-20" aria-labelledby="ram-fill-title">
+        <section id="fill" className="mt-20 scroll-mt-24" aria-labelledby="ram-fill-title">
           <Reveal>
             <SectionHeading
               id="ram-fill-title"
@@ -199,12 +223,38 @@ export default function RamPage() {
           </Reveal>
         </section>
 
+        {/* ── Vitesse : bande passante ── */}
+        <section id="speed" className="mt-20 scroll-mt-24" aria-labelledby="ram-speed-title">
+          <Reveal>
+            <SectionHeading
+              id="ram-speed-title"
+              kicker="03 · Vitesse"
+              title="6000 MHz, ça change quoi ?"
+            />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              La <TermTip term="frequenceRam">fréquence</TermTip> détermine la{' '}
+              <TermTip term="bandePassante">bande passante</TermTip> — combien de données passent
+              par seconde.
+              <br />
+              Comparons notre kit à une DDR5 de base et à l&apos;ancienne DDR4.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <RamSpeedCompare />
+            </div>
+          </Reveal>
+        </section>
+
         {/* ── Specs ── */}
-        <section className="mt-20" aria-labelledby="ram-specs-title">
+        <section id="specs" className="mt-20 scroll-mt-24" aria-labelledby="ram-specs-title">
           <Reveal>
             <SectionHeading
               id="ram-specs-title"
-              kicker="03 · Fiche technique"
+              kicker="04 · Fiche technique"
               title="Caractéristiques"
             />
           </Reveal>
@@ -217,21 +267,8 @@ export default function RamPage() {
           </div>
         </section>
 
-        {/* ── Navigation ── */}
-        <nav className="mt-20 flex items-center justify-between border-t border-white/10 pt-6">
-          <Link
-            to="/composants"
-            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
-          >
-            ← Tous les composants
-          </Link>
-          <Link
-            to="/composants/cpu"
-            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
-          >
-            Processeur →
-          </Link>
-        </nav>
+        {/* ── Navigation entre composants ── */}
+        <PageNav current="ram" />
       </div>
     </div>
   );

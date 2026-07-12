@@ -1,0 +1,40 @@
+// Ordre des pages composant (source unique) — utilisé par la navigation
+// précédent/suivant en bas de page. Même séquence que le déroulant de la
+// navbar. Seules les pages réellement construites y figurent (les autres
+// arrivent au fil des versions).
+// `iconPath` : le tracé SVG (mêmes icônes que la page hub des composants).
+export const BUILT_COMPONENTS = [
+  {
+    id: 'gpu',
+    route: '/composants/gpu',
+    name: 'Carte graphique',
+    acronym: 'GPU',
+    iconPath:
+      'M3 7h18v10H7l-4 0zM3 7v12M8 17v2h3v-2M14 17v2h3v-2M10 10.5a2 2 0 1 0 0 3 2 2 0 0 0 0-3ZM16.5 10.5a2 2 0 1 0 0 3 2 2 0 0 0 0-3Z',
+  },
+  {
+    id: 'cpu',
+    route: '/composants/cpu',
+    name: 'Processeur',
+    acronym: 'CPU',
+    iconPath: 'M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M5 5h14v14H5zM9 9h6v6H9z',
+  },
+  {
+    id: 'ram',
+    route: '/composants/ram',
+    name: 'Mémoire',
+    acronym: 'RAM',
+    iconPath:
+      'M3 8h18v8H3zM6 16v2M10 16v2M14 16v2M18 16v2M6 8V6M12 8V6M18 8V6M6 11h2v3H6zM11 11h2v3h-2zM16 11h2v3h-2z',
+  },
+];
+
+// Voisins d'un composant dans la séquence. `prev`/`next` valent null aux
+// extrémités (la nav renvoie alors vers le hub).
+export function getNeighbors(id) {
+  const index = BUILT_COMPONENTS.findIndex((c) => c.id === id);
+  return {
+    prev: index > 0 ? BUILT_COMPONENTS[index - 1] : null,
+    next: index < BUILT_COMPONENTS.length - 1 ? BUILT_COMPONENTS[index + 1] : null,
+  };
+}

@@ -8,6 +8,9 @@ export const gpuHero = {
   name: 'GeForce RTX 5080',
   variant: 'Gigabyte GAMING OC',
   tagline: '16 Go GDDR7 · Architecture Blackwell · DLSS 4.5',
+  acronym: 'GPU',
+  term: 'gpuAcronym',
+  price: '1 480 €',
   punchline:
     "En clair : c'est l'artiste du PC — elle dessine chaque image que tu vois à l'écran, jusqu'à des centaines de fois par seconde.",
 };

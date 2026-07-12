@@ -119,4 +119,21 @@ export const GLOSSAIRE = {
     label: 'Dual-channel',
     tip: "Utiliser 2 barrettes plutôt qu'une seule ouvre deux « voies » vers le processeur : la bande passante double, comme passer d'une à deux files sur l'autoroute. C'est pour ça qu'on achète la RAM par paires.",
   },
+  bandePassante: {
+    label: 'Bande passante',
+    tip: "La quantité de données que la mémoire peut transférer par seconde. Plus la fréquence (MHz) est élevée, plus l'autoroute est rapide — donc plus le processeur est nourri vite.",
+  },
+  // Acronymes des composants (affichés dans les heros avec ce tooltip).
+  gpuAcronym: {
+    label: 'GPU',
+    tip: 'GPU (Graphics Processing Unit) = le processeur graphique. La puce spécialisée qui calcule et dessine toutes les images du jeu, des milliers de fois par seconde.',
+  },
+  cpuAcronym: {
+    label: 'CPU',
+    tip: 'CPU (Central Processing Unit) = le processeur central. Le « cerveau » qui exécute les calculs généraux du PC et coordonne tout le reste.',
+  },
+  ramAcronym: {
+    label: 'RAM',
+    tip: "RAM (Random Access Memory) = la mémoire vive. L'espace de travail temporaire et ultra-rapide où le PC garde tout ce qu'il utilise en ce moment.",
+  },
 };

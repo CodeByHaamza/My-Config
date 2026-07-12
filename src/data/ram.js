@@ -5,9 +5,20 @@ export const ramHero = {
   name: 'Trident Z5 Neo RGB',
   variant: 'G.Skill · 2 × 16 Go DDR5',
   tagline: '32 Go · 6000 MHz · CAS 28 · AMD EXPO',
+  acronym: 'RAM',
+  term: 'ramAcronym',
+  price: '600 €',
   punchline:
     "En clair : c'est la mémoire à court terme du PC — tout ce qu'il garde sous la main pour l'utiliser tout de suite, sans aller le rechercher.",
 };
+
+// Comparateur de bande passante (Go/s, dual-channel) — DDR4 vs DDR5 de base
+// vs notre kit à 6000 MHz. Chiffres réels : fréquence × 8 octets × 2 canaux.
+export const ramSpeeds = [
+  { id: 'ddr4', label: 'DDR4-3200', sub: 'génération précédente', bw: 51 },
+  { id: 'ddr5base', label: 'DDR5-4800', sub: 'DDR5 de base, sans EXPO', bw: 77 },
+  { id: 'ours', label: 'DDR5-6000', sub: 'notre kit, EXPO activé', bw: 96, isMine: true },
+];
 
 export const ramSpecs = [
   {

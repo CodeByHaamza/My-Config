@@ -5,9 +5,22 @@ import SpecCard from '../../components/SpecCard.jsx';
 import CpuCoresDemo from '../../components/CpuCoresDemo.jsx';
 import RenderRace from '../../components/RenderRace.jsx';
 import CpuBenchChart from '../../components/CpuBenchChart.jsx';
+import CpuVCacheDiagram from '../../components/CpuVCacheDiagram.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import HeroTags from '../../components/HeroTags.jsx';
+import SectionNav from '../../components/SectionNav.jsx';
+import PageNav from '../../components/PageNav.jsx';
+import { useMouseParallax } from '../../hooks/useMouseParallax.js';
 import { cpuHero, cpuSpecs } from '../../data/cpu.js';
+
+const SECTIONS = [
+  { id: 'cores', label: 'Les 16 cœurs' },
+  { id: 'vcache', label: '3D V-Cache' },
+  { id: 'race', label: '16 vs 1 cœur' },
+  { id: 'bench', label: 'Comparatif' },
+  { id: 'specs', label: 'Caractéristiques' },
+];
 
 // La scène 3D (three.js) n'est chargée que sur desktop, et en lazy.
 const CpuModel3D = lazy(() => import('../../components/CpuModel3D.jsx'));
@@ -53,11 +66,20 @@ function SectionHeading({ id, kicker, title }) {
 
 export default function CpuPage() {
   const isMobile = useIsMobile();
+  useMouseParallax();
 
   return (
     <div className="relative overflow-hidden">
-      <div className="glow-orb glow-orb-pink -top-20 right-[10%] h-96 w-96" aria-hidden="true" />
-      <div className="glow-orb glow-orb-cyan top-[30rem] -left-32 h-80 w-80" aria-hidden="true" />
+      <div
+        className="glow-orb parallax-orb glow-orb-pink -top-20 right-[10%] h-96 w-96"
+        aria-hidden="true"
+      />
+      <div
+        className="glow-orb parallax-orb-strong glow-orb-cyan top-[30rem] -left-32 h-80 w-80"
+        aria-hidden="true"
+      />
+
+      <SectionNav sections={SECTIONS} />
 
       <div className="relative mx-auto max-w-5xl px-6 py-12">
         {/* ── Hero ── */}
@@ -77,6 +99,9 @@ export default function CpuPage() {
           >
             {cpuHero.name}
           </h1>
+          <div className="hero-in" style={{ animationDelay: '150ms' }}>
+            <HeroTags acronym={cpuHero.acronym} term={cpuHero.term} price={cpuHero.price} />
+          </div>
           <p
             className="hero-in mt-3 text-xl font-bold text-white"
             style={{ animationDelay: '200ms' }}
@@ -120,7 +145,7 @@ export default function CpuPage() {
         </header>
 
         {/* ── Démo : les 16 cœurs ── */}
-        <section className="mt-20" aria-labelledby="cpu-cores-title">
+        <section id="cores" className="mt-20 scroll-mt-24" aria-labelledby="cpu-cores-title">
           <Reveal>
             <SectionHeading
               id="cpu-cores-title"
@@ -160,12 +185,37 @@ export default function CpuPage() {
           </Reveal>
         </section>
 
+        {/* ── Signature : 3D V-Cache ── */}
+        <section id="vcache" className="mt-20 scroll-mt-24" aria-labelledby="cpu-vcache-title">
+          <Reveal>
+            <SectionHeading
+              id="cpu-vcache-title"
+              kicker="02 · Signature"
+              title="Le 3D V-Cache, en coupe"
+            />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              La techno qui rend ce processeur si fort en jeu : une couche de{' '}
+              <TermTip term="cache3d">cache</TermTip> empilée en plus, directement sur la puce.
+              <br />
+              Survole chaque couche pour comprendre l&apos;empilement.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <CpuVCacheDiagram />
+            </div>
+          </Reveal>
+        </section>
+
         {/* ── Course de rendu ── */}
-        <section className="mt-20" aria-labelledby="cpu-race-title">
+        <section id="race" className="mt-20 scroll-mt-24" aria-labelledby="cpu-race-title">
           <Reveal>
             <SectionHeading
               id="cpu-race-title"
-              kicker="02 · Puissance"
+              kicker="03 · Puissance"
               title="16 cœurs vs 1 cœur"
             />
             <p
@@ -202,9 +252,9 @@ export default function CpuPage() {
         </section>
 
         {/* ── Comparatif ── */}
-        <section className="mt-20" aria-labelledby="cpu-bench-title">
+        <section id="bench" className="mt-20 scroll-mt-24" aria-labelledby="cpu-bench-title">
           <Reveal>
-            <SectionHeading id="cpu-bench-title" kicker="03 · Comparatif" title="Face aux autres" />
+            <SectionHeading id="cpu-bench-title" kicker="04 · Comparatif" title="Face aux autres" />
             <p
               className="mt-3 max-w-2xl leading-relaxed"
               style={{ color: 'var(--theme-text-muted)' }}
@@ -232,11 +282,11 @@ export default function CpuPage() {
         </section>
 
         {/* ── Specs ── */}
-        <section className="mt-20" aria-labelledby="cpu-specs-title">
+        <section id="specs" className="mt-20 scroll-mt-24" aria-labelledby="cpu-specs-title">
           <Reveal>
             <SectionHeading
               id="cpu-specs-title"
-              kicker="04 · Fiche technique"
+              kicker="05 · Fiche technique"
               title="Caractéristiques"
             />
           </Reveal>
@@ -249,21 +299,8 @@ export default function CpuPage() {
           </div>
         </section>
 
-        {/* ── Navigation ── */}
-        <nav className="mt-20 flex items-center justify-between border-t border-white/10 pt-6">
-          <Link
-            to="/composants"
-            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
-          >
-            ← Tous les composants
-          </Link>
-          <Link
-            to="/composants/gpu"
-            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
-          >
-            Carte graphique →
-          </Link>
-        </nav>
+        {/* ── Navigation entre composants ── */}
+        <PageNav current="cpu" />
       </div>
     </div>
   );

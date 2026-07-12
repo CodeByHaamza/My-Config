@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 
 // Cliquer sur le label d'un univers ouvre sa page hub ; le survol (ou le
@@ -9,9 +10,9 @@ const LINKS = [
     to: '/composants',
     label: 'Composants',
     items: [
-      { to: '/composants/gpu', label: 'Carte graphique · RTX 5080' },
-      { to: '/composants/cpu', label: 'Processeur · Ryzen 9 9950X3D' },
-      { to: '/composants/ram', label: 'Mémoire · Trident Z5 32 Go' },
+      { to: '/composants/gpu', acronym: 'GPU', label: 'Carte graphique · RTX 5080' },
+      { to: '/composants/cpu', acronym: 'CPU', label: 'Processeur · Ryzen 9 9950X3D' },
+      { to: '/composants/ram', acronym: 'RAM', label: 'Mémoire · Trident Z5 32 Go' },
       { label: 'Watercooling · ROG Ryuo IV' },
       { label: 'Stockage · SSD & HDD' },
       { label: 'Carte mère · B850 AORUS' },
@@ -70,18 +71,28 @@ function BoltIcon() {
   );
 }
 
-function Dropdown({ items }) {
+function Dropdown({ items, open, onNavigate }) {
   return (
-    <div className="invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+    <div
+      className={`absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 transition-all duration-200 ease-out ${
+        open ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'
+      }`}
+    >
       <ul className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0f16]/95 p-1.5 shadow-[0_16px_50px_rgba(0,0,0,0.6)] backdrop-blur-lg">
-        {items.map(({ to, label, img }) => (
+        {items.map(({ to, label, img, acronym }) => (
           <li key={label}>
             {to ? (
               <Link
                 to={to}
+                onClick={onNavigate}
                 className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-100 transition-colors duration-150 hover:bg-pink-500/15 hover:text-pink-300"
               >
                 <span className="flex items-center gap-2.5">
+                  {acronym && (
+                    <span className="w-9 shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-center font-mono text-[11px] font-bold tracking-wider text-pink-300">
+                      {acronym}
+                    </span>
+                  )}
                   {img && (
                     <img
                       src={img}
@@ -120,6 +131,10 @@ function Dropdown({ items }) {
 }
 
 export default function Navbar() {
+  // Déroulant ouvert (par `to`). Fermé au clic sur un lien, à la sortie de la
+  // souris et à la perte de focus — donc aussi lors d'une navigation.
+  const [openMenu, setOpenMenu] = useState(null);
+
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0c12]/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -131,10 +146,22 @@ export default function Navbar() {
         </NavLink>
         <div className="flex items-center gap-1">
           {LINKS.map(({ to, label, end, items }) => (
-            <div key={to} className="group relative">
+            <div
+              key={to}
+              className="relative"
+              onMouseEnter={() => items && setOpenMenu(to)}
+              onMouseLeave={() => items && setOpenMenu(null)}
+              onBlur={(event) => {
+                if (items && !event.currentTarget.contains(event.relatedTarget)) {
+                  setOpenMenu(null);
+                }
+              }}
+            >
               <NavLink
                 to={to}
                 end={end}
+                onFocus={() => items && setOpenMenu(to)}
+                onClick={() => setOpenMenu(null)}
                 className={({ isActive }) =>
                   `relative block rounded px-3 py-1.5 text-sm font-semibold transition-colors duration-200 ${
                     isActive
@@ -150,7 +177,13 @@ export default function Navbar() {
                   </span>
                 )}
               </NavLink>
-              {items && <Dropdown items={items} />}
+              {items && (
+                <Dropdown
+                  items={items}
+                  open={openMenu === to}
+                  onNavigate={() => setOpenMenu(null)}
+                />
+              )}
             </div>
           ))}
         </div>
