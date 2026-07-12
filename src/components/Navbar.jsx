@@ -10,7 +10,7 @@ const LINKS = [
     label: 'Composants',
     items: [
       { to: '/composants/gpu', label: 'Carte graphique · RTX 5080' },
-      { label: 'Processeur · Ryzen 9 9950X3D' },
+      { to: '/composants/cpu', label: 'Processeur · Ryzen 9 9950X3D' },
       { label: 'Mémoire · Trident Z5 32 Go' },
       { label: 'Watercooling · ROG Ryuo IV' },
       { label: 'Stockage · SSD & HDD' },

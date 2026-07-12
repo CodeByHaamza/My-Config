@@ -1,0 +1,197 @@
+import { Suspense, lazy } from 'react';
+import { Link } from 'react-router-dom';
+import { useIsMobile } from '../../hooks/useIsMobile.js';
+import SpecCard from '../../components/SpecCard.jsx';
+import CpuCoresDemo from '../../components/CpuCoresDemo.jsx';
+import TermTip from '../../components/TermTip.jsx';
+import Reveal from '../../components/Reveal.jsx';
+import { cpuHero, cpuSpecs } from '../../data/cpu.js';
+
+// La scène 3D (three.js) n'est chargée que sur desktop, et en lazy.
+const CpuModel3D = lazy(() => import('../../components/CpuModel3D.jsx'));
+
+function HeroFallback() {
+  return (
+    <div
+      className="flex h-full w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.02]"
+      aria-hidden="true"
+    >
+      <p className="text-sm text-slate-400">Chargement du modèle 3D…</p>
+    </div>
+  );
+}
+
+// Fallback mobile : visuel CSS léger, aucun chargement three.js.
+function MobileHeroVisual() {
+  return (
+    <div
+      className="relative flex h-56 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]"
+      role="img"
+      aria-label="Illustration stylisée du processeur AMD Ryzen 9 9950X3D"
+    >
+      <div className="grid grid-cols-4 gap-1.5 rounded-lg border border-slate-700 bg-[#171a21] p-4 shadow-[0_0_40px_rgba(255,0,128,0.25)]">
+        {Array.from({ length: 16 }, (_, i) => (
+          <span key={i} className="h-3 w-3 rounded-sm bg-pink-500/70" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SectionHeading({ id, kicker, title }) {
+  return (
+    <header>
+      <p className="text-xs font-bold tracking-[0.25em] text-pink-400 uppercase">{kicker}</p>
+      <h2 id={id} className="font-display mt-2 text-2xl font-bold text-white uppercase sm:text-3xl">
+        {title}
+      </h2>
+    </header>
+  );
+}
+
+export default function CpuPage() {
+  const isMobile = useIsMobile();
+
+  return (
+    <div className="relative overflow-hidden">
+      <div className="glow-orb glow-orb-pink -top-20 right-[10%] h-96 w-96" aria-hidden="true" />
+      <div className="glow-orb glow-orb-cyan top-[30rem] -left-32 h-80 w-80" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-5xl px-6 py-12">
+        {/* ── Hero ── */}
+        <header className="text-center">
+          <p
+            className="hero-in text-sm"
+            style={{ color: 'var(--theme-text-muted)', animationDelay: '0ms' }}
+          >
+            <Link to="/composants" className="hover:underline">
+              Composants
+            </Link>{' '}
+            / Processeur
+          </p>
+          <h1
+            className="theme-accent-text font-display hero-in mt-4 text-5xl font-black uppercase drop-shadow-[0_0_30px_rgba(255,0,128,0.35)] sm:text-6xl"
+            style={{ animationDelay: '100ms' }}
+          >
+            {cpuHero.name}
+          </h1>
+          <p
+            className="hero-in mt-3 text-xl font-bold text-white"
+            style={{ animationDelay: '200ms' }}
+          >
+            {cpuHero.variant}
+          </p>
+          <p
+            className="hero-in mt-2 text-lg"
+            style={{ color: 'var(--theme-text-muted)', animationDelay: '300ms' }}
+          >
+            {cpuHero.tagline}
+          </p>
+          <p
+            className="hero-in mx-auto mt-5 max-w-xl rounded-full border border-teal-400/25 bg-teal-400/5 px-5 py-2.5 text-sm leading-relaxed text-teal-200"
+            style={{ animationDelay: '380ms' }}
+          >
+            {cpuHero.punchline}
+          </p>
+
+          <div
+            className="hero-in relative mt-8 h-[24rem] sm:h-[30rem]"
+            style={{ animationDelay: '400ms' }}
+          >
+            <div
+              className="absolute inset-x-[15%] top-1/2 h-1/2 -translate-y-1/2 rounded-full bg-pink-500/15 blur-3xl"
+              aria-hidden="true"
+            />
+            {isMobile ? (
+              <MobileHeroVisual />
+            ) : (
+              <Suspense fallback={<HeroFallback />}>
+                <CpuModel3D />
+              </Suspense>
+            )}
+          </div>
+          {!isMobile && (
+            <p className="mt-2 text-center text-xs" style={{ color: 'var(--theme-text-muted)' }}>
+              Modèle 3D officiel du Ryzen 9 9950X3D — glisser pour le faire tourner
+            </p>
+          )}
+        </header>
+
+        {/* ── Démo : les 16 cœurs ── */}
+        <section className="mt-20" aria-labelledby="cpu-cores-title">
+          <Reveal>
+            <SectionHeading
+              id="cpu-cores-title"
+              kicker="01 · Démo"
+              title="Les 16 cœurs en direct"
+            />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              Chaque case est un <TermTip term="coeurs">cœur</TermTip> — un mini-cerveau qui
+              travaille seul.
+              <br />
+              Choisis un scénario et regarde comment la charge se répartit sur les 16.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <CpuCoresDemo />
+            </div>
+          </Reveal>
+          <Reveal delay={200} className="mt-4">
+            <div className="rounded-xl border border-teal-400/20 bg-teal-400/5 p-4 text-sm leading-relaxed sm:p-5">
+              <p className="font-bold text-teal-300">En clair</p>
+              <div className="mt-2 space-y-2" style={{ color: 'var(--theme-text-muted)' }}>
+                <p>
+                  Un jeu n&apos;a besoin que de quelques cœurs, mais très rapides — et surtout du{' '}
+                  <TermTip term="cache3d">3D V-Cache</TermTip>, ce cache géant collé au processeur
+                  qui accélère énormément les jeux.
+                </p>
+                <p>
+                  Un export vidéo ou un rendu 3D, lui, occupe les 16 cœurs à fond : c&apos;est là
+                  qu&apos;un gros processeur fait la différence, en divisant le temps de calcul.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ── Specs ── */}
+        <section className="mt-20" aria-labelledby="cpu-specs-title">
+          <Reveal>
+            <SectionHeading
+              id="cpu-specs-title"
+              kicker="02 · Fiche technique"
+              title="Caractéristiques"
+            />
+          </Reveal>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {cpuSpecs.map((spec, index) => (
+              <Reveal key={spec.label} delay={(index % 3) * 100} className="h-full">
+                <SpecCard {...spec} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Navigation ── */}
+        <nav className="mt-20 flex items-center justify-between border-t border-white/10 pt-6">
+          <Link
+            to="/composants"
+            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
+          >
+            ← Tous les composants
+          </Link>
+          <Link
+            to="/composants/gpu"
+            className="cursor-pointer rounded px-3 py-2 text-sm font-semibold text-slate-300 transition-colors duration-200 hover:text-white"
+          >
+            Carte graphique →
+          </Link>
+        </nav>
+      </div>
+    </div>
+  );
+}

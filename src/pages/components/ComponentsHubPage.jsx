@@ -20,6 +20,7 @@ const COMPONENTS = [
     model: 'AMD Ryzen 9 9950X3D',
     spec: '16 cœurs · 5.7 GHz · 3D V-Cache',
     price: '700 €',
+    to: '/composants/cpu',
     icon: (
       <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M5 5h14v14H5zM9 9h6v6H9z" />
     ),

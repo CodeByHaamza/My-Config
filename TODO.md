@@ -34,13 +34,15 @@ Page hub : le **Boîtier**, vue éclatée cliquable qui distribue vers toutes le
 - [x] Modèle 3D du GPU qui tourne, ventilos animés (`GpuModel3D.jsx`, rendu stylisé) — reste : illustrer le mode 0dB
 - [ ] Compteur/jauge DLSS (FPS gagnés)
 
-### 🧠 CPU — Ryzen 9 9950X3D
+### 🧠 CPU — Ryzen 9 9950X3D _(page v2, faite)_
 
 - Idée signature : visualiseur des **16 cœurs en temps réel** qui s'illuminent selon une charge simulée
-- [ ] Grille des 16 cœurs qui pulsent (façon Task Manager stylisé)
-- [ ] Animation flux de données (particules qui traversent le CPU)
-- [ ] Cache 3D V-Cache mis en scène (couche empilée, techno phare du X3D)
-- [ ] Mini-benchmark animé : rendu d'image rapide (16 cœurs) vs lent (1 cœur)
+- [x] Grille des 16 cœurs qui pulsent (façon Task Manager stylisé) — `CpuCoresDemo.jsx`, 3 scénarios (Repos/Gaming/Rendu 3D), charge moyenne live
+- [x] Modèle 3D officiel du 9950X3D (`CpuModel3D.jsx`, .glb réel + animation d'entrée)
+- [x] Hero punchline vulgarisée + specs à tooltips (cœurs, boost, 3D V-Cache, TDP, socket…)
+- [ ] Animation flux de données (particules qui traversent le CPU) — _optionnel, non fait_
+- [ ] Cache 3D V-Cache mis en scène (couche empilée) — _expliqué en texte, pas encore en 3D_
+- [ ] Mini-benchmark animé : rendu d'image rapide (16 cœurs) vs lent (1 cœur) — _optionnel_
 
 ### 💾 SSD M.2 — Samsung 990 EVO Plus (×2, 4 To)
 

@@ -67,4 +67,32 @@ export const GLOSSAIRE = {
     label: 'Mode 0dB',
     tip: "Les ventilateurs s'arrêtent complètement quand la carte ne chauffe pas (bureau, vidéo) : silence total hors jeu.",
   },
+  coeurs: {
+    label: 'Cœurs & threads',
+    tip: "Un cœur = un « mini-cerveau » capable de travailler seul. 16 cœurs = 16 tâches menées vraiment en parallèle. Le SMT permet à chaque cœur d'en gérer 2 à la fois : d'où 32 threads.",
+  },
+  boost: {
+    label: 'Fréquence boost',
+    tip: "La vitesse de calcul, en milliards de cycles par seconde (GHz). Le processeur accélère automatiquement jusqu'à 5.7 GHz quand un ou deux cœurs ont besoin d'un coup de fouet, tant que la température le permet.",
+  },
+  cache3d: {
+    label: '3D V-Cache',
+    tip: "Un cache = la mémoire ultra-rapide posée directement sur le processeur, pour éviter d'aller chercher les données plus loin. AMD en empile une couche supplémentaire en 3D : 128 Mo au total — les jeux adorent, c'est la techno signature des X3D.",
+  },
+  architecture: {
+    label: 'Architecture Zen 5',
+    tip: "Le « plan de construction » interne du processeur. Chaque génération (Zen 4, Zen 5…) fait plus de travail par cycle et consomme moins. Gravé en 4 nanomètres : des transistors 20 000 fois plus fins qu'un cheveu.",
+  },
+  tdp: {
+    label: 'TDP',
+    tip: 'La puissance thermique à évacuer, en watts. 170 W = il faut un bon refroidissement (ici, un watercooling 360 mm) pour que le CPU tienne ses vitesses sans dépasser 95 °C.',
+  },
+  socket: {
+    label: 'Socket AM5',
+    tip: 'La « prise » de la carte mère où se clipse le processeur. AM5 est la plateforme AMD actuelle : DDR5, PCIe 5.0, et compatible avec les futurs Ryzen — on pourra changer de CPU sans changer de carte mère.',
+  },
+  smt: {
+    label: 'SMT',
+    tip: 'Simultaneous Multi-Threading : chaque cœur physique jongle avec 2 files de travail en parallèle, comme un cuisinier qui surveille 2 casseroles.',
+  },
 };

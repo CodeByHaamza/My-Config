@@ -114,7 +114,7 @@ Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur l
 
 - [x] **v0** — Setup React + Vite + Tailwind, Navbar, routing, `useIsMobile()`, pages vides, CI/CD, tests
 - [ ] **v1** — Page GPU complète (thème RGB Gamer) : specs + modèle 3D rotatif + slider RTX On/Off
-- [ ] **v2** — CPU, RAM, Stockage en réutilisant les composants de la page GPU
+- [ ] **v2** — CPU _(fait : visualiseur 16 cœurs)_, RAM, Stockage en réutilisant les composants de la page GPU
 - [ ] **v3** — Périphériques + 3 premiers jeux (Cyberpunk 2077, Red Dead 2, RE Village)
 - [ ] **v3.5** — Jeux restants (DMC5, DOOM, Witcher 3) + section Logiciels
 - [ ] **v4** — Transitions stylisées, version mobile allégée, optimisation perf

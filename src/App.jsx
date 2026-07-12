@@ -10,6 +10,7 @@ import ProfilePage from './pages/ProfilePage.jsx';
 // Code splitting par route : les pages lourdes (Recharts, three.js) ne
 // pénalisent pas le bundle initial des autres univers.
 const GpuPage = lazy(() => import('./pages/components/GpuPage.jsx'));
+const CpuPage = lazy(() => import('./pages/components/CpuPage.jsx'));
 
 export default function App() {
   return (
@@ -38,6 +39,16 @@ export default function App() {
             <ThemedPage theme="rgb-gamer">
               <Suspense fallback={null}>
                 <GpuPage />
+              </Suspense>
+            </ThemedPage>
+          }
+        />
+        <Route
+          path="/composants/cpu"
+          element={
+            <ThemedPage theme="rgb-gamer">
+              <Suspense fallback={null}>
+                <CpuPage />
               </Suspense>
             </ThemedPage>
           }
