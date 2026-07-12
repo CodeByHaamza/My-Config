@@ -55,11 +55,13 @@ export default function CpuModel3D() {
       aria-label="Modèle 3D du processeur AMD Ryzen 9 9950X3D, rotatif"
     >
       <Canvas camera={{ position: [0, 1.2, 3.6], fov: 45 }} dpr={[1, 2]}>
-        <ambientLight intensity={1.4} />
-        <directionalLight position={[2, 8, 4]} intensity={2.6} />
-        <directionalLight position={[-4, 3, -2]} intensity={0.9} />
-        <pointLight position={[-4, 3, 4]} intensity={55} color="#ff0080" />
-        <pointLight position={[4, 2, 4]} intensity={55} color="#40e0d0" />
+        <ambientLight intensity={2.1} />
+        <hemisphereLight intensity={1.2} color="#ffffff" groundColor="#334155" />
+        <directionalLight position={[2, 8, 4]} intensity={3.4} />
+        <directionalLight position={[-4, 3, -2]} intensity={1.6} />
+        <directionalLight position={[0, 2, 6]} intensity={1.4} />
+        <pointLight position={[-4, 3, 4]} intensity={60} color="#ff0080" />
+        <pointLight position={[4, 2, 4]} intensity={60} color="#40e0d0" />
         <CpuMesh reducedMotion={reducedMotion} />
         <OrbitControls
           enableZoom={false}
