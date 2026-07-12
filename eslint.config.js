@@ -5,7 +5,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist', 'node_modules'] },
+  // img/ et 3D/ contiennent des assets bruts téléchargés (pages NVIDIA
+  // sauvegardées avec leur JS minifié, zips de modèles) — pas notre code.
+  { ignores: ['dist', 'node_modules', 'img', '3D', 'public'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -28,5 +30,11 @@ export default [
       'react/prop-types': 'off',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
+  },
+  {
+    // Les scènes React Three Fiber posent des props three.js (args, position,
+    // metalness...) que le plugin react prend pour des attributs DOM inconnus.
+    files: ['src/components/*Model3D.jsx'],
+    rules: { 'react/no-unknown-property': 'off' },
   },
 ];

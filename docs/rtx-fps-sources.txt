@@ -1,0 +1,116 @@
+🔴 Les Classiques (Ancien format HTML direct)
+Control (L'un des meilleurs exemples de Ray Tracing)
+
+https://images.nvidia.com/geforce-com/international/comparisons/control-ray-tracing/control-ray-tracing-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/control-ray-tracing/control-ray-tracing-interactive-comparison-002-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/control-ray-tracing/control-ray-tracing-interactive-comparison-003-on-vs-off.html
+
+Minecraft with RTX
+
+https://images.nvidia.com/geforce-com/international/comparisons/minecraft-with-rtx/minecraft-with-rtx-beta-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/minecraft-with-rtx/minecraft-with-rtx-beta-interactive-comparison-002-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/minecraft-with-rtx/minecraft-with-rtx-beta-interactive-comparison-003-on-vs-off.html
+
+Metro Exodus
+
+https://images.nvidia.com/geforce-com/international/comparisons/metro-exodus/metro-exodus-ray-tracing-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/metro-exodus/metro-exodus-ray-tracing-interactive-comparison-002-on-vs-off.html
+
+Shadow of the Tomb Raider (Ombres Ray Tracées)
+
+https://images.nvidia.com/geforce-com/international/comparisons/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-ray-traced-shadows-interactive-comparison-001-ultra-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/shadow-of-the-tomb-raider/shadow-of-the-tomb-raider-ray-traced-shadows-interactive-comparison-002-ultra-vs-off.html
+
+Quake II RTX (Path Tracing)
+
+https://images.nvidia.com/geforce-com/international/comparisons/quake-ii-rtx/quake-ii-rtx-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/quake-ii-rtx/quake-ii-rtx-interactive-comparison-002-on-vs-off.html
+
+Wolfenstein: Youngblood
+
+https://images.nvidia.com/geforce-com/international/comparisons/wolfenstein-youngblood/wolfenstein-youngblood-ray-tracing-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/wolfenstein-youngblood/wolfenstein-youngblood-ray-tracing-interactive-comparison-002-on-vs-off.html
+
+Justice (Tech Demo / Reflets)
+
+https://images.nvidia.com/geforce-com/international/comparisons/justice/justice-ray-tracing-interactive-comparison-001-on-vs-off.html
+
+https://images.nvidia.com/geforce-com/international/comparisons/justice/justice-ray-tracing-interactive-comparison-002-on-vs-off.html
+
+🟢 Les Récents (Nouveau format Nvidia)
+Cyberpunk 2077 (Path Tracing / Overdrive)
+
+https://www.nvidia.com/en-us/geforce/comparisons/cyberpunk-2077-ray-tracing-overdrive-comparison-004/
+
+https://www.nvidia.com/en-us/geforce/comparisons/cyberpunk-2077-ray-tracing-overdrive-comparison-005/
+
+https://www.nvidia.com/en-us/geforce/comparisons/cyberpunk-2077-ray-tracing-overdrive-comparison-001/
+
+https://www.nvidia.com/en-us/geforce/comparisons/cyberpunk-2077-ray-tracing-overdrive-comparison-002/
+
+Black Myth: Wukong (Full Ray Tracing)
+
+https://www.nvidia.com/en-us/geforce/comparisons/black-myth-wukong-full-ray-tracing-dlss-3-comparison-001/
+
+https://www.nvidia.com/en-us/geforce/comparisons/black-myth-wukong-full-ray-tracing-dlss-3-comparison-002/
+
+https://www.nvidia.com/en-us/geforce/comparisons/black-myth-wukong-full-ray-tracing-dlss-3-comparison-003/
+
+https://www.nvidia.com/en-us/geforce/comparisons/black-myth-wukong-full-ray-tracing-dlss-3-comparison-004/
+
+Alan Wake 2 (Path Tracing)
+
+https://www.nvidia.com/en-us/geforce/comparisons/alan-wake-2-full-ray-tracing-diner-comparison-rtx/
+
+https://www.nvidia.com/en-us/geforce/comparisons/alan-wake-2-full-ray-tracing-forest-comparison-rtx/
+
+https://www.nvidia.com/en-us/geforce/comparisons/alan-wake-2-full-ray-tracing-street-comparison-rtx/
+
+Portal with RTX (Path Tracing)
+
+https://www.nvidia.com/en-us/geforce/comparisons/portal-with-rtx-ray-tracing-01/
+
+https://www.nvidia.com/en-us/geforce/comparisons/portal-with-rtx-ray-tracing-02/
+
+https://www.nvidia.com/en-us/geforce/comparisons/portal-with-rtx-ray-tracing-06/
+
+Dying Light 2: Stay Human
+
+https://www.nvidia.com/en-us/geforce/comparisons/dying-light-2-nvidia-dlss-ray-tracing-flashlight-comparison-01/
+
+https://www.nvidia.com/en-us/geforce/comparisons/dying-light-2-nvidia-dlss-ray-tracing-global-illumination-comparison-01/
+
+Diablo IV (Ray Tracing Update)
+
+https://www.nvidia.com/en-us/geforce/comparisons/diablo-iv-ray-tracing-comparison-001/
+
+https://www.nvidia.com/en-us/geforce/comparisons/diablo-iv-ray-tracing-comparison-002/
+
+Ghostwire: Tokyo
+
+https://www.nvidia.com/en-us/geforce/comparisons/ghostwire-tokyo-ray-tracing-comparison-001/
+
+https://www.nvidia.com/en-us/geforce/comparisons/ghostwire-tokyo-ray-tracing-comparison-002/
+
+Returnal (PC)
+
+https://www.nvidia.com/en-us/geforce/comparisons/returnal-pc-ray-tracing-comparison-001/
+
+Avec tout ça, tu as une base de données massive pour garnir ta page web !
+
+
+comparatif fps - > <iframe width="560" height="315" src="https://www.youtube.com/embed/d6iNRbJbnpM?si=z76iJtBhz2pLfN8v" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+- > <iframe width="560" height="315" src="https://www.youtube.com/embed/N35qSMIZJc0?si=lSCqJPXixbfG-xyC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+https://youtu.be/yb29HUFseqw / <iframe width="560" height="315" src="https://www.youtube.com/embed/yb29HUFseqw?si=PQfj-LKt4SbHhGIm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ESLdzYs8Bj4?si=XF0J7-3-c8R1K00N" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ho10tht7WMA?si=57Vkpwq7BhQImFlr" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+fait en sorte qu'on doit selectionner le jeu même pour les fps ( y'en a un c mixte c juste avce des time code ) 

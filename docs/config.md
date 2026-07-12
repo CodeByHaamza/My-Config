@@ -2,7 +2,7 @@
 
 Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ **modèles 3D disponibles** pour chaque pièce sur le site. Source de vérité pour `data/config.json` et, à terme, `src/data/specs.js`.
 
-**Total du build : 6 116,82 €** · Dernière mise à jour : 08/07/2026
+**Total du build : 6 116,82 €** · Dernière mise à jour : 11/07/2026
 
 ---
 
@@ -13,6 +13,24 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 | **Ma référence** | AMD Ryzen 9 9950X3D (4.3 GHz)                                                                                                                                             |
 | **Prix**         | 699,99 € · Qté 1                                                                                                                                                          |
 | **Modèle 3D**    | ✅ **Match exact** — [AMD Ryzen 9 9950X3D 3D model](https://sketchfab.com/3d-models/amd-ryzen-9-9950x3d-3d-model-7354f6f9fbb2443abd58bdedeba46754) (lime.ball.animations) |
+| **Téléchargé**   | ✅ `3D/amd-ryzen-9-9950x3d-3d-model.zip` (contient `source/9950x3d.glb`, 6,8 Mo — prêt pour `public/assets/models/cpu_ryzen9_9950x3d.glb`)                                |
+
+**Fiche technique**
+
+| Spec              | Valeur                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| Architecture      | Zen 5 (« Granite Ridge »), TSMC 4nm FinFET                     |
+| Cœurs / Threads   | 16 / 32 (SMT)                                                  |
+| Fréquence         | 4.3 GHz base · jusqu'à 5.7 GHz boost                           |
+| Cache             | L1 1280 Ko · L2 16 Mo · **L3 128 Mo** (3D V-Cache 2e gén.)     |
+| TDP               | 170 W · Tjmax 95 °C                                            |
+| Socket / Chipsets | AM5 · X870E/X870/B850/B840/B650(E)/X670(E)/A620                |
+| Mémoire           | DDR5 dual-channel, jusqu'à 256 Go, DDR5-5600 (2×1R) · AMD EXPO |
+| PCIe              | PCIe 5.0 · 28 voies (24 utilisables)                           |
+| iGPU              | AMD Radeon Graphics (2 cœurs, 2200 MHz)                        |
+| Overclocking      | Débridé · Precision Boost 2 / PBO / Curve Optimizer            |
+| Refroidissement   | Non inclus — watercooling recommandé                           |
+| Lancement         | 12/03/2025 · Réf. boîte 100-100000719WOF                       |
 
 ---
 
@@ -23,26 +41,63 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 | **Ma référence** | GIGABYTE B850 AORUS ELITE WIFI7                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Prix**         | 239,99 € · Qté 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Modèle 3D**    | 🔶 Approximatif — [Asus Strix B550-F Gaming (réaliste)](https://sketchfab.com/3d-models/asus-strix-b-550-f-gaming-motherboard-realistic-3eba5f45bed74fbeb2647de38047000f) · [Simplified ATX-Based Motherboard](https://sketchfab.com/3d-models/simplified-atx-based-motherboard-695987501da04bcea736de685c923f89) (formes simples, bon pour hotspots cliquables) · [MotherBoard + Components avec RAM RGB](https://sketchfab.com/3d-models/motherboard-components-3bc94057328243d4b341a55f59160f8a) |
+| **Téléchargé**   | 🔶 `3D/b550-aorus-elite-v2-model.zip` (fichier `.blend` — à convertir en `.glb` via Blender avant usage web) · photo produit `public/assets/images/gigabyte_b850_aorus_elite_wifi7.webp`                                                                                                                                                                                                                                                                                                            |
+
+**Fiche technique**
+
+| Spec              | Valeur                                 |
+| ----------------- | -------------------------------------- |
+| Chipset / Socket  | AMD B850 · AM5                         |
+| Réf. constructeur | B850 A ELITE WF7 (GTIN 04719331866105) |
+| Réseau            | WiFi 7                                 |
+| Poids             | 2,13 kg                                |
+| Garantie          | 3 ans                                  |
 
 ---
 
 ### 🎮 Carte graphique
 
-|                  |                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ma référence** | Gigabyte GeForce RTX 5080 GAMING OC                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Prix**         | 1 479,99 € · Qté 1                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **Modèle 3D**    | 🔶 Approximatif (pas de 5080 publié) — [NVIDIA RTX 5090 Founders Edition](https://sketchfab.com/3d-models/nvidia-rtx-5090-founders-edition-free-download-29f1a4fc0b714bcc837d7f78ddd28e9b) · [RTX 5090 ROG ASTRAL](https://sketchfab.com/3d-models/rtx-5090-rog-astral-7d6fc3376ecc4fe095f8fa0b7605766d) · [tag `rtx`](https://sketchfab.com/tags/rtx) — même génération, silhouette proche, à re-skin en Gaming OC |
+|                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ma référence** | Gigabyte GeForce RTX 5080 GAMING OC                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Prix**         | 1 479,99 € · Qté 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| **Modèle 3D**    | 🔶 Approximatif (pas de 5080 publié) — **retenu : RTX 3090** (seul modèle au rendu convaincant) · autres pistes : [Nvidia GeForce RTX 5090 Graphics Card](https://sketchfab.com/3d-models/nvidia-geforce-rtx-5090-graphics-card-2ee6c67b9f0b49258d4da2659319b253) (Gelato) · [NVIDIA RTX 5090 Founders Edition](https://sketchfab.com/3d-models/nvidia-rtx-5090-founders-edition-free-download-29f1a4fc0b714bcc837d7f78ddd28e9b) · [RTX 5090 ROG ASTRAL](https://sketchfab.com/3d-models/rtx-5090-rog-astral-7d6fc3376ecc4fe095f8fa0b7605766d) |
+| **Téléchargé**   | ✅ `3D/nvidia_geforce_rtx_3090.glb` (8,3 Mo) — **en production** : copié vers `public/assets/models/gpu_rtx3090.glb`, chargé par `GpuModel3D.jsx` · aussi `3D/nvidia-geforce-rtx-3090.zip` (source FBX + textures)                                                                                                                                                                                                                                                                                                                             |
+
+**Fiche technique**
+
+| Spec            | Valeur                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| GPU             | NVIDIA GeForce RTX 5080 · architecture Blackwell                                                                                     |
+| Mémoire         | 16 Go GDDR7 · bus 256-bit                                                                                                            |
+| Fréquence cœur  | 2730 MHz (référence : 2617 MHz)                                                                                                      |
+| Technos         | DLSS 4.5 (Multi Frame Generation) · Reflex · ray tracing 4e gén. · Tensor Cores 5e gén. (FP4)                                        |
+| Refroidissement | WINDFORCE : ventilateurs Hawk (rotation alternée), gel thermoconducteur server-grade, vapor chamber, caloducs cuivre, screen cooling |
+| RGB             | RGB Halo (triple anneau) · sync GIGABYTE CONTROL CENTER                                                                              |
+| BIOS            | Dual BIOS (Performance / Silent) · indicateur d'alimentation                                                                         |
+| Structure       | Backplate métal renforcée · plaque latérale coulissante · support VGA anti-sag fourni                                                |
+| Garantie        | 3 ans + 1 an offert (enregistrement en ligne sous 30 jours)                                                                          |
 
 ---
 
 ### 💡 Mémoire (RAM)
 
-|                  |                                                                                                                                                                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ma référence** | DDR5 G.Skill Trident Z5 Neo Noir RGB — 32 Go (2×16 Go) 6000 MHz CAS 28                                                                                                                                                                                                                |
-| **Prix**         | 599,99 € · Qté 1                                                                                                                                                                                                                                                                      |
-| **Modèle 3D**    | 🔶 Approximatif — [\[RAM DDR4\] G.Skill Trident Z RGB](https://sketchfab.com/3d-models/ram-ddr4-gskill-trident-z-rgb-07e3eb8b4cca46ada63641bbd7c5a236) (même gamme Trident Z, mais DDR4 pas DDR5) ⚠️ licence **CC BY-NC-ND** — non commercial, pas de dérivé : à vérifier avant usage |
+|                  |                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ma référence** | DDR5 G.Skill Trident Z5 Neo Noir RGB — 32 Go (2×16 Go) 6000 MHz CAS 28                                                                                                                                                                                                                                                                                                                   |
+| **Prix**         | 599,99 € · Qté 1                                                                                                                                                                                                                                                                                                                                                                         |
+| **Modèle 3D**    | 🔶 Bon match gamme — [G.Skill Trident Z5](https://sketchfab.com/3d-models/gskill-trident-z5-138a902bd95b4aa08462182f51e0fe1a) (digitalrazor3d) — **même gamme Z5**, meilleure piste que le DDR4 · fallback : [\[RAM DDR4\] G.Skill Trident Z RGB](https://sketchfab.com/3d-models/ram-ddr4-gskill-trident-z-rgb-07e3eb8b4cca46ada63641bbd7c5a236) ⚠️ licence **CC BY-NC-ND** restrictive |
+| **Téléchargé**   | ⚠️ `3D/ram-ddr4-gskill-trident-z-rgb.zip` = le modèle **DDR4 CC BY-NC-ND** (pas de dérivé, non commercial) — vérifier la licence avant usage, préférer le Trident Z5 ci-dessus                                                                                                                                                                                                           |
+
+**Fiche technique**
+
+| Spec         | Valeur                              |
+| ------------ | ----------------------------------- |
+| Réf. G.Skill | F5-6000J2836G16GX2-TZ5NR            |
+| Type         | DDR5 · 2 × 16 Go (32 Go) · PC-48000 |
+| Fréquence    | 6000 MHz · CAS 28-36-36-96 · 1.4 V  |
+| Optimisation | AMD EXPO · RGB · Noir               |
+| Garantie     | À vie                               |
 
 ---
 
@@ -53,6 +108,19 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 | **Ma référence** | Asus ROG Ryuo IV SLC ARGB Noir — 360 mm                                                                                                                                                                                                                                                                                                             |
 | **Prix**         | 379,99 € · Qté 1                                                                                                                                                                                                                                                                                                                                    |
 | **Modèle 3D**    | 🔶 Approximatif — [NZXT Kraken z73 AiO](https://sketchfab.com/3d-models/nzxt-kraken-z73-aio-cpu-liquid-cooler-22f06ed7cf93498f8324e642f056e4d0) (a un écran comme le Ryuo IV, bon point de départ pour l'idée "écran AMOLED reproduit") · [Liquid CPU Cooling](https://sketchfab.com/3d-models/liquid-cpu-cooling-7a0014c1141a4c25bc69912075526ee5) |
+
+**Fiche technique**
+
+| Spec          | Valeur                                                                              |
+| ------------- | ----------------------------------------------------------------------------------- |
+| Réf. ASUS     | 90RC0151-B0EAY0                                                                     |
+| Écran         | **AMOLED incurvé 6,67" 2K** coulissant · vidéos 3D / infos système via ASUS InfoHub |
+| Pompe         | 1800 – 3200 RPM · plaque froide cuivre                                              |
+| Radiateur     | Aluminium · 394 × 140 × 32 mm · tubes FEP gainés 200 mm                             |
+| Ventilateurs  | 3 × ROG MF-12C ARGB 120 mm · 800 – 2650 RPM · 71,44 CFM · 5,45 mmH₂O · 39,6 dBA max |
+| Compatibilité | AMD AM5/AM4 · Intel LGA 1700/1851                                                   |
+| Connectique   | PWM 4 broches · ARGB 3 broches 5V · USB interne · Aura Sync                         |
+| Garantie      | 6 ans (module de refroidissement) · 2 ans (écran)                                   |
 
 ---
 
@@ -171,6 +239,15 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 - ✅ **Match exact/quasi exact** — même marque et référence trouvée sur Sketchfab
 - 🔶 **Approximatif** — même famille de produit, à adapter (texture, logo, génération)
 - ❌ **À chercher** — pas encore de recherche ciblée effectuée, ou rien de pertinent trouvé
+
+## Assets téléchargés localement (`3D/`, non versionné)
+
+| Fichier                                                     | Contenu                                     | Statut                                                                |
+| ----------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `3D/amd-ryzen-9-9950x3d-3d-model.zip`                       | `source/9950x3d.glb` + textures (14 Mo)     | ✅ Prêt — extraire vers `public/assets/models/cpu_ryzen9_9950x3d.glb` |
+| `3D/b550-aorus-elite-v2-model.zip`                          | `source/mainboard.blend` + textures (15 Mo) | 🔶 `.blend` → conversion `.glb` via Blender nécessaire                |
+| `3D/ram-ddr4-gskill-trident-z-rgb.zip`                      | Modèle DDR4 Trident Z (1,9 Mo)              | ⚠️ Licence CC BY-NC-ND — préférer le Trident Z5 (digitalrazor3d)      |
+| `public/assets/images/gigabyte_b850_aorus_elite_wifi7.webp` | Photo produit carte mère                    | ✅ Utilisable en fallback mobile / image de secours                   |
 
 ## Notes
 

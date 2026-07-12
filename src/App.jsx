@@ -1,8 +1,15 @@
+import { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ThemedPage from './components/ThemedPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import ComponentsHubPage from './pages/components/ComponentsHubPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+
+// Code splitting par route : les pages lourdes (Recharts, three.js) ne
+// pénalisent pas le bundle initial des autres univers.
+const GpuPage = lazy(() => import('./pages/components/GpuPage.jsx'));
 
 export default function App() {
   return (
@@ -21,10 +28,17 @@ export default function App() {
           path="/composants"
           element={
             <ThemedPage theme="rgb-gamer">
-              <PlaceholderPage
-                title="⚙️ Composants internes"
-                subtitle="CPU, GPU, RAM, watercooling, stockage, carte mère, alim, boîtier — thème RGB Gamer."
-              />
+              <ComponentsHubPage />
+            </ThemedPage>
+          }
+        />
+        <Route
+          path="/composants/gpu"
+          element={
+            <ThemedPage theme="rgb-gamer">
+              <Suspense fallback={null}>
+                <GpuPage />
+              </Suspense>
             </ThemedPage>
           }
         />
@@ -47,6 +61,14 @@ export default function App() {
                 title="🎮 Jeux"
                 subtitle="Cyberpunk 2077, Red Dead 2, RE Village — une ambiance propre à chaque jeu (pas un thème partagé, à coder en v3)."
               />
+            </ThemedPage>
+          }
+        />
+        <Route
+          path="/profil"
+          element={
+            <ThemedPage theme="premium">
+              <ProfilePage />
             </ThemedPage>
           }
         />

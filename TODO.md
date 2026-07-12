@@ -9,14 +9,14 @@ Suivi de tâches vivant pour **My Config**. Le README garde la roadmap haut nive
 ## 🔴 Décisions bloquantes
 
 - [x] **Direction artistique finale** — pas un choix unique : chaque univers a sa DA, déjà actée dans le brief. Landing/Hub = Premium Dark, Composants = RGB Gamer, Périphériques = Premium + accents RGB, Logiciels/Dev = Tech Blueprint, Jeux = ambiance propre par jeu. Implémenté dans `src/themes/*.css` + `ThemedPage` (voir CLAUDE.md).
-- [ ] **Fallback GPU** — pas de modèle RTX 5080 exact trouvé (voir `docs/3d-models.md`). Choisir : (a) partir d'un modèle RTX 5090 générique re-skinné, ou (b) assumer un rendu stylisé non photoréaliste. Bloque la page hero de la v1.
+- [x] **Fallback GPU** — décision finale : **modèle réel RTX 3090** (`public/assets/models/gpu_rtx3090.glb`, chargé par `GpuModel3D.jsx` via `useGLTF`) — seul modèle Sketchfab de la famille RTX au rendu convaincant. Le rendu stylisé en primitives (option b) a servi d'intérim puis a été remplacé.
 
 ## 🎯 Avant de coder la v1
 
-- [ ] Mockup statique (HTML/Tailwind, sans 3D) de la structure hero → specs → nav pour la page GPU
+- [x] ~~Mockup statique~~ — sauté : structure hero → specs → nav codée directement dans `GpuPage.jsx`
 - [ ] Finir la recherche 3D pour les pièces encore marquées ❌ dans `docs/3d-models.md` : souris G502X, clavier ROG Azoth, écran Iiyama, disque dur Seagate IronWolf, tapis G-Lab
-- [ ] Télécharger + vérifier les `.glb` retenus (poids, échelle, orientation) dans un viewer avant intégration
-- [ ] Installer les deps 3D (`three`, `@react-three/fiber`, `@react-three/drei`, `recharts`) une fois prêt à coder
+- [ ] Télécharger + vérifier les `.glb` retenus (poids, échelle, orientation) dans un viewer avant intégration — **fait pour le CPU** (`3D/amd-ryzen-9-9950x3d-3d-model.zip`, à extraire vers `public/assets/models/`) ; carte mère en `.blend` à convertir ; RAM DDR4 en licence CC BY-NC-ND à écarter (préférer le Trident Z5, voir `docs/config.md`)
+- [x] Installer les deps 3D (`three`, `@react-three/fiber`, `@react-three/drei`, `recharts`)
 
 ---
 
@@ -24,12 +24,14 @@ Suivi de tâches vivant pour **My Config**. Le README garde la roadmap haut nive
 
 Page hub : le **Boîtier**, vue éclatée cliquable qui distribue vers toutes les pages ci-dessous.
 
+**Règle éditoriale (actée)** : chaque page composant ouvre sur une **phrase de vulgarisation animée** dans le hero (pattern posé sur la page GPU : `gpuHero.punchline` + classe `hero-in`). Exemples à décliner : CPU → « le cerveau qui calcule tout », RAM → « la mémoire à court terme », SSD → « la bibliothèque express », alim → « le cœur qui distribue l'énergie », etc.
+
 ### 🎮 GPU — RTX 5080 _(page hero de la v1, à faire en premier)_
 
 - Idée signature : comparateur temps réel **RTX ON/OFF** avec slider glissant sur une scène 3D
-- [ ] Slider "avant/après" ray tracing (reflets, ombres)
-- [ ] Graphique FPS interactif (Recharts) : 1080p/1440p/4K + DLSS on/off
-- [ ] Modèle 3D du GPU qui tourne, ventilos animés, mode 0dB illustré
+- [x] Slider "avant/après" ray tracing (reflets, ombres) — scène urbaine stylisée CSS (`RtxCompareSlider.jsx`)
+- [x] Graphique FPS interactif (Recharts) : 1080p/1440p/4K + DLSS on/off, sélecteur de jeu (`FpsChart.jsx`) — valeurs indicatives à affiner avec de vrais benchs
+- [x] Modèle 3D du GPU qui tourne, ventilos animés (`GpuModel3D.jsx`, rendu stylisé) — reste : illustrer le mode 0dB
 - [ ] Compteur/jauge DLSS (FPS gagnés)
 
 ### 🧠 CPU — Ryzen 9 9950X3D

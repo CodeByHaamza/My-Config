@@ -20,3 +20,10 @@ npm-debug.log*
 
 # OS
 .DS_Store
+
+# sources 3D brutes (zips Sketchfab ~45 Mo, re-téléchargeables — les .glb
+# retenus sont versionnés dans public/assets/models/)
+3D/
+
+# caches python des skills
+__pycache__/

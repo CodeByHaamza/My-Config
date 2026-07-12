@@ -1,30 +1,185 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 
+// Cliquer sur le label d'un univers ouvre sa page hub ; le survol (ou le
+// focus clavier) déroule la liste de ses sous-pages. Les entrées sans route
+// sont affichées en « bientôt » non cliquable.
 const LINKS = [
   { to: '/', label: 'Accueil', end: true },
-  { to: '/composants', label: 'Composants' },
-  { to: '/peripheriques', label: 'Périphériques' },
-  { to: '/jeux', label: 'Jeux' },
-  { to: '/logiciels', label: 'Logiciels' },
+  {
+    to: '/composants',
+    label: 'Composants',
+    items: [
+      { to: '/composants/gpu', label: 'Carte graphique · RTX 5080' },
+      { label: 'Processeur · Ryzen 9 9950X3D' },
+      { label: 'Mémoire · Trident Z5 32 Go' },
+      { label: 'Watercooling · ROG Ryuo IV' },
+      { label: 'Stockage · SSD & HDD' },
+      { label: 'Carte mère · B850 AORUS' },
+      { label: 'Alimentation · ROG Strix 1000P' },
+      { label: 'Boîtier · Shadow Base 800' },
+    ],
+  },
+  {
+    to: '/peripheriques',
+    label: 'Périphériques',
+    items: [
+      { label: 'Écrans · Iiyama Red Eagle ×2' },
+      { label: 'Clavier · ROG Azoth 96 HE' },
+      { label: 'Souris · G502X Plus' },
+      { label: 'Manette · Xbox Wireless V2' },
+    ],
+  },
+  {
+    to: '/jeux',
+    label: 'Jeux',
+    items: [
+      { label: 'Cyberpunk 2077', img: '/assets/images/covers/cyberpunk2077.jpg' },
+      { label: 'Red Dead Redemption 2', img: '/assets/images/covers/rdr2.jpg' },
+      { label: 'Resident Evil Village', img: '/assets/images/covers/re_village.jpg' },
+    ],
+  },
+  {
+    to: '/logiciels',
+    label: 'Logiciels',
+    items: [
+      { label: 'Windows 11' },
+      { label: 'VS Code' },
+      { label: 'Unity' },
+      { label: 'Blender' },
+    ],
+  },
 ];
+
+function BoltIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+      <path
+        d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"
+        fill="url(#bolt-gradient)"
+        stroke="url(#bolt-gradient)"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <defs>
+        <linearGradient id="bolt-gradient" x1="4" y1="2" x2="19" y2="22">
+          <stop stopColor="#ff0080" />
+          <stop offset="1" stopColor="#40e0d0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+function Dropdown({ items }) {
+  return (
+    <div className="invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+      <ul className="overflow-hidden rounded-xl border border-white/10 bg-[#0d0f16]/95 p-1.5 shadow-[0_16px_50px_rgba(0,0,0,0.6)] backdrop-blur-lg">
+        {items.map(({ to, label, img }) => (
+          <li key={label}>
+            {to ? (
+              <Link
+                to={to}
+                className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-100 transition-colors duration-150 hover:bg-pink-500/15 hover:text-pink-300"
+              >
+                <span className="flex items-center gap-2.5">
+                  {img && (
+                    <img
+                      src={img}
+                      alt=""
+                      loading="lazy"
+                      className="h-7 w-12 rounded border border-white/10 object-cover"
+                    />
+                  )}
+                  {label}
+                </span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <span className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-400">
+                <span className="flex items-center gap-2.5">
+                  {img && (
+                    <img
+                      src={img}
+                      alt=""
+                      loading="lazy"
+                      className="h-7 w-12 rounded border border-white/10 object-cover opacity-80"
+                    />
+                  )}
+                  {label}
+                </span>
+                <span className="shrink-0 rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                  Bientôt
+                </span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 flex gap-1 border-b border-slate-800 bg-[#0a0c12] px-4 py-3">
-      {LINKS.map(({ to, label, end }) => (
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0c12]/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <NavLink to="/" className="flex items-center gap-2" aria-label="My Config — accueil">
+          <BoltIcon />
+          <span className="font-display bg-gradient-to-r from-pink-500 via-orange-400 to-teal-400 bg-clip-text text-sm font-bold tracking-widest text-transparent uppercase">
+            My Config
+          </span>
+        </NavLink>
+        <div className="flex items-center gap-1">
+          {LINKS.map(({ to, label, end, items }) => (
+            <div key={to} className="group relative">
+              <NavLink
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  `relative block rounded px-3 py-1.5 text-sm font-semibold transition-colors duration-200 ${
+                    isActive
+                      ? 'text-white after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-pink-500 after:to-teal-400'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                  }`
+                }
+              >
+                {label}
+                {items && (
+                  <span aria-hidden="true" className="ml-1 inline-block text-[10px]">
+                    ▾
+                  </span>
+                )}
+              </NavLink>
+              {items && <Dropdown items={items} />}
+            </div>
+          ))}
+        </div>
+
         <NavLink
-          key={to}
-          to={to}
-          end={end}
+          to="/profil"
           className={({ isActive }) =>
-            `rounded px-3 py-1.5 text-sm font-semibold transition-colors ${
-              isActive ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-100'
+            `flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 ${
+              isActive
+                ? 'border-pink-500/60 bg-pink-500/15 text-pink-200'
+                : 'border-white/15 bg-white/5 text-slate-200 hover:border-pink-500/50 hover:text-white'
             }`
           }
         >
-          {label}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5" />
+          </svg>
+          Profil
         </NavLink>
-      ))}
+      </div>
     </nav>
   );
 }

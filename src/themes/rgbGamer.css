@@ -1,9 +1,12 @@
 /* RGB Gamer — pages Composants internes (dégradés RGB animés, énergie). */
 
 .theme-rgb-gamer {
-  --theme-bg-gradient: #0a0a0f;
-  --theme-text: #e2e8f0;
-  --theme-text-muted: #94a3b8;
+  --theme-bg-gradient:
+    radial-gradient(1100px 520px at 85% -8%, rgba(255, 0, 128, 0.14), transparent 65%),
+    radial-gradient(900px 480px at -5% 30%, rgba(64, 224, 208, 0.1), transparent 60%),
+    radial-gradient(800px 500px at 50% 115%, rgba(138, 43, 226, 0.12), transparent 60%), #0a0a0f;
+  --theme-text: #f1f5f9;
+  --theme-text-muted: #a6b3c5;
   --theme-accent: #ff0080;
   --theme-accent-gradient: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
 }

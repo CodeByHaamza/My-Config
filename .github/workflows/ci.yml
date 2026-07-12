@@ -1,8 +1,10 @@
 name: CI
 
+# CI sur main et develop ; le déploiement Vercel (deploy.yml) ne part que
+# depuis main — develop sert de branche d'intégration sans mise en prod.
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 jobs:
