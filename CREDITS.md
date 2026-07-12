@@ -1,0 +1,64 @@
+# 🙏 Crédits & attributions
+
+My Config (RIG Showcase) réutilise des assets tiers (modèles 3D, images,
+polices). Ce fichier recense leur origine et leur licence. **Vérifier chaque
+licence avant toute exploitation commerciale.** Ce projet est un portfolio
+personnel non monétisé.
+
+## Modèles 3D
+
+| Modèle                  | Fichier                                       | Auteur / Source                  | Licence / Note                                                                                                         |
+| ----------------------- | --------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| NVIDIA GeForce RTX 3090 | `public/assets/models/gpu_rtx3090.glb`        | Sketchfab                        | Utilisé comme approximation de la RTX 5080 (non publiée). Vérifier la licence Sketchfab d'origine avant réutilisation. |
+| AMD Ryzen 9 9950X3D     | `public/assets/models/cpu_ryzen9_9950x3d.glb` | lime.ball.animations (Sketchfab) | Match exact du CPU. Vérifier la licence Sketchfab d'origine.                                                           |
+
+> Modèles non intégrés (dans `3D/`, hors dépôt) : carte mère B550 AORUS (`.blend`),
+> RAM G.Skill Trident Z DDR4 — ⚠️ **CC BY-NC-ND** (non commercial, pas de dérivé),
+> écartée au profit de barrettes stylisées maison.
+
+## Images — comparatifs Ray Tracing
+
+Captures officielles **© NVIDIA** et leurs studios partenaires, utilisées à des
+fins d'illustration pédagogique dans le comparateur RTX ON/OFF
+(`public/assets/images/rtx/`). Sources : pages de comparaison interactives de
+[nvidia.com/geforce](https://www.nvidia.com/en-us/geforce/) (liens archivés dans
+`docs/rtx-fps-sources.txt`).
+
+| Jeu                | Crédit                     |
+| ------------------ | -------------------------- |
+| Cyberpunk 2077     | NVIDIA × CD PROJEKT RED    |
+| Black Myth: Wukong | NVIDIA × Game Science      |
+| Half-Life 2 RTX    | NVIDIA × Valve (RTX Remix) |
+| Control            | NVIDIA × Remedy            |
+| Minecraft with RTX | NVIDIA × Mojang            |
+| Quake II RTX       | NVIDIA × id Software       |
+
+## Images — jaquettes de jeux
+
+Jaquettes officielles récupérées via le CDN Steam
+(`public/assets/images/covers/`), propriété de leurs éditeurs respectifs
+(CD PROJEKT RED, Rockstar, Capcom, Game Science, Valve, Mojang, Playground Games…).
+Usage illustratif.
+
+## Vidéos
+
+Comparatifs FPS intégrés via YouTube (lecteur `youtube-nocookie`) — propriété de
+leurs auteurs (Xeon Hacker, Testing Games, Dabney XD, Grizzly Bear…). Liens dans
+`docs/rtx-fps-sources.txt`.
+
+## Polices
+
+- **Orbitron** (titres) & **JetBrains Mono** — Google Fonts, licence SIL Open Font License.
+
+## Bibliothèques
+
+React, Vite, Tailwind CSS, React Router, React Three Fiber + drei, three.js,
+Recharts, Framer Motion, react-compare-slider — voir `package.json` (licences MIT
+pour l'essentiel).
+
+## Composants UI adaptés
+
+- `GlowCard.jsx` — d'après « Glowing Effect » d'**Aceternity**, via 21st.dev.
+- `MeshGlowBackground.jsx` — d'après « Glow Hero Section » de **dhiluxui**, via 21st.dev.
+
+Adaptés en JSX + Tailwind aux couleurs du projet.

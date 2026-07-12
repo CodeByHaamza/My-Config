@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import ThemedPage from './components/ThemedPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -12,11 +13,13 @@ import ProfilePage from './pages/ProfilePage.jsx';
 const GpuPage = lazy(() => import('./pages/components/GpuPage.jsx'));
 const CpuPage = lazy(() => import('./pages/components/CpuPage.jsx'));
 
-export default function App() {
+// AnimatePresence + Routes keyés sur le chemin : la page sortante joue sa
+// transition de sortie avant que l'entrante joue la sienne (mode "wait").
+function AnimatedRoutes() {
+  const location = useLocation();
   return (
-    <>
-      <Navbar />
-      <Routes>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
         <Route
           path="/"
           element={
@@ -95,6 +98,15 @@ export default function App() {
           }
         />
       </Routes>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <AnimatedRoutes />
     </>
   );
 }

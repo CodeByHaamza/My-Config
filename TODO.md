@@ -177,12 +177,22 @@ Page hub : le **Boîtier**, vue éclatée cliquable qui distribue vers toutes le
 
 ---
 
+## 🚀 Déploiement (à faire — priorité haute)
+
+**Le site n'est pas encore en ligne ni poussé sur le remote.** Règle d'or du brief : « déploie dès la v1 ». Étapes, dans l'ordre :
+
+1. [ ] **Pousser `develop`** sur le remote (déclenche la CI, pas le déploiement).
+2. [ ] Configurer les **secrets Vercel** sur GitHub (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) — sans eux, `deploy.yml` échoue.
+3. [ ] Créer le projet sur Vercel (relier le repo, framework Vite détecté auto).
+4. [ ] **Merger `develop → main`** → `deploy.yml` build + déploie en prod. Rappel : le déploiement ne part **que** de `main` ; `develop` est la branche d'intégration.
+5. [ ] Vérifier le site en ligne (3D, images, vidéos, transitions) sur desktop + mobile.
+6. [ ] Ajouter le lien du site au README, CV, LinkedIn.
+
 ## 🗂️ Non-code / à prévoir
 
 Des trucs à ne pas oublier qui ne sont pas des lignes de code :
 
-- [ ] **Licences 3D** : vérifier chaque modèle Sketchfab retenu avant usage (la RAM Trident Z trouvée est en CC BY-NC-ND — restrictive). Créer un `CREDITS.md` avec attribution pour tout modèle CC-BY utilisé.
-- [ ] **Secrets Vercel** à configurer sur GitHub (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) avant que le workflow `deploy.yml` fonctionne réellement.
+- [x] **Licences 3D / attribution** : `CREDITS.md` créé (modèles 3D, captures NVIDIA, jaquettes Steam, polices, composants 21st.dev). La RAM Trident Z DDR4 (CC BY-NC-ND) est écartée au profit de barrettes stylisées maison.
 - [ ] **Favicon + image OG** (partage réseaux sociaux/LinkedIn) + meta tags SEO de base (title, description par page).
 - [ ] **Nom de domaine** : sous-domaine Vercel gratuit au début, custom domain à envisager plus tard si le projet sert vraiment de vitrine pro.
 - [ ] **Accessibilité** : reprendre la checklist du brief (contraste 4.5:1, focus visible au clavier, `prefers-reduced-motion` respecté, pas d'emoji comme seule icône).
