@@ -3,7 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
-import PixelTransition from './components/PixelTransition.jsx';
+import GlitchTransition from './components/GlitchTransition.jsx';
 import ThemedPage from './components/ThemedPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
@@ -119,7 +119,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <PixelTransition />
+      <GlitchTransition />
       <Navbar />
       <AnimatedRoutes />
     </>
