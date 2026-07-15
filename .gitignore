@@ -27,3 +27,7 @@ npm-debug.log*
 
 # caches python des skills
 __pycache__/
+
+# skills Claude (disponibles globalement dans ~/.claude/skills, inutile de les
+# versionner dans le repo — 3 Mo de fichiers vendorés)
+.claude/

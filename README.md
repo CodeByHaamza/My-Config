@@ -101,8 +101,8 @@ my-config/
 │   │   └── components/       # GpuPage, CpuPage, RamPage (+ tests) + hub
 │   ├── hooks/                # useIsMobile, usePrefersReducedMotion, parallax
 │   ├── themes/               # 1 thème CSS par univers
-│   └── data/                 # specs.js, gpu.js, cpu.js, ram.js, glossaire.js,
-│                             #   components.js (ordre + icônes)
+│   └── data/                 # gpu.js, cpu.js, ram.js, glossaire.js,
+│                             #   components.js (ordre + icônes), config.json
 ├── CREDITS.md               # Attribution assets 3D / images / polices
 └── CLAUDE.md                # Contexte/conventions pour Claude Code
 ```
