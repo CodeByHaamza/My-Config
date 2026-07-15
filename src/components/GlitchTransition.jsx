@@ -10,6 +10,7 @@ const LABELS = [
   [/^\/composants\/gpu/, 'GPU'],
   [/^\/composants\/cpu/, 'CPU'],
   [/^\/composants\/ram/, 'RAM'],
+  [/^\/composants\/watercooling/, 'WATERCOOLING'],
   [/^\/composants/, 'COMPOSANTS'],
   [/^\/peripheriques/, 'PÉRIPHÉRIQUES'],
   [/^\/jeux/, 'JEUX'],

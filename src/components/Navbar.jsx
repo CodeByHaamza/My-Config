@@ -13,7 +13,7 @@ const LINKS = [
       { to: '/composants/gpu', acronym: 'GPU', label: 'Carte graphique · RTX 5080' },
       { to: '/composants/cpu', acronym: 'CPU', label: 'Processeur · Ryzen 9 9950X3D' },
       { to: '/composants/ram', acronym: 'RAM', label: 'Mémoire · Trident Z5 32 Go' },
-      { label: 'Watercooling · ROG Ryuo IV' },
+      { to: '/composants/watercooling', acronym: 'AIO', label: 'Watercooling · ROG Ryuo IV' },
       { label: 'Stockage · SSD & HDD' },
       { label: 'Carte mère · B850 AORUS' },
       { label: 'Alimentation · ROG Strix 1000P' },

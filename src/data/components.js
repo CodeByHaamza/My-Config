@@ -27,6 +27,14 @@ export const BUILT_COMPONENTS = [
     iconPath:
       'M3 8h18v8H3zM6 16v2M10 16v2M14 16v2M18 16v2M6 8V6M12 8V6M18 8V6M6 11h2v3H6zM11 11h2v3h-2zM16 11h2v3h-2z',
   },
+  {
+    id: 'watercooling',
+    route: '/composants/watercooling',
+    name: 'Watercooling',
+    acronym: 'AIO',
+    iconPath:
+      'M12 3c-3 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-6.5-6-11ZM9.5 14a2.5 2.5 0 0 0 2.5 2.5',
+  },
 ];
 
 // Voisins d'un composant dans la séquence. `prev`/`next` valent null aux

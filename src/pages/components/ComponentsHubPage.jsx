@@ -40,6 +40,7 @@ const COMPONENTS = [
     model: 'ROG Ryuo IV SLC 360 mm',
     spec: 'Écran AMOLED 6,67" 2K',
     price: '380 €',
+    to: '/composants/watercooling',
     icon: (
       <path d="M12 3c-3 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-6.5-6-11ZM9.5 14a2.5 2.5 0 0 0 2.5 2.5" />
     ),

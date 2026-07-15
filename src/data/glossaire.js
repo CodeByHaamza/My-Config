@@ -136,4 +136,24 @@ export const GLOSSAIRE = {
     label: 'RAM',
     tip: "RAM (Random Access Memory) = la mémoire vive. L'espace de travail temporaire et ultra-rapide où le PC garde tout ce qu'il utilise en ce moment.",
   },
+  aio: {
+    label: 'AIO',
+    tip: 'AIO (All-In-One) = un watercooling « tout-en-un » livré scellé et prêt à poser : pompe, tubes et radiateur déjà remplis de liquide. Aucun montage compliqué, contrairement au watercooling custom.',
+  },
+  pompe: {
+    label: 'Pompe',
+    tip: 'Elle fait circuler le liquide en boucle sans arrêt : elle aspire le liquide réchauffé sur le processeur et le pousse vers le radiateur, où il refroidit avant de revenir.',
+  },
+  radiateur: {
+    label: 'Radiateur',
+    tip: "Une grille de fines lamelles métalliques traversée par le liquide chaud ; les ventilateurs soufflent à travers pour évacuer la chaleur hors du boîtier — exactement comme le radiateur d'une voiture.",
+  },
+  argb: {
+    label: 'ARGB',
+    tip: 'Addressable RGB : chaque LED se pilote individuellement, pour des effets lumineux fluides (vague, arc-en-ciel…) synchronisables avec tout le reste du PC.',
+  },
+  ecranAmoled: {
+    label: 'Écran AMOLED',
+    tip: 'Un petit écran couleur intégré au bloc-pompe. Il affiche en direct la température du CPU, des animations ou des infos système — la signature du Ryuo IV.',
+  },
 };
