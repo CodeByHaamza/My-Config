@@ -18,7 +18,7 @@
 
 Chaque pièce de mon PC (Ryzen 9 9950X3D · RTX 5080 · 32 Go DDR5), chaque périphérique et chaque jeu favori a sa propre page avec une mise en scène 3D/CSS **signature**. Voir la config complète dans [`docs/config.md`](docs/config.md).
 
-> Statut : **v0 en cours** — squelette React/Vite/Tailwind posé, routing des 5 pages, CI/CD, tests. La 3D (React Three Fiber) arrive en v1.
+> Statut : **v2 en cours** — 3 pages composant complètes et interactives (GPU, CPU, RAM) avec modèles 3D, data-viz, comparateurs et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
 
 ## Sommaire
 
@@ -54,7 +54,7 @@ npm run dev       # http://localhost:5173
 
 ## Concept
 
-3 univers navigables, chacun avec sa propre identité visuelle, reliés par une structure de page commune (hero → specs → navigation) :
+4 univers navigables, chacun avec sa propre identité visuelle, reliés par une structure de page commune (hero → specs → navigation), plus une page Profil :
 
 - **⚙️ Composants internes** — CPU, GPU, RAM, watercooling, stockage, carte mère, alim, boîtier
 - **🖱️ Périphériques** — écran, clavier, souris, manette, tapis
@@ -65,39 +65,49 @@ Chaque page a une **idée signature** (l'effet "waouh" principal) + des affichag
 
 ## Stack technique
 
-| Techno                          | Rôle                                      |
-| ------------------------------- | ----------------------------------------- |
-| React 19 + Vite                 | Structure, routing, composants            |
-| React Router                    | Navigation entre univers/pages            |
-| Tailwind CSS 4                  | Styling, effets RGB, parallaxe            |
-| React Three Fiber + drei _(v1)_ | Three.js en React (modèles 3D, scènes)    |
-| Framer Motion _(v4)_            | Animations & transitions entre univers    |
-| Recharts _(v1+)_                | Graphiques (FPS, vitesses de stockage...) |
-| Vitest + Testing Library        | Tests unitaires/composants                |
-| ESLint + Prettier               | Qualité et cohérence du code              |
-| GitHub Actions                  | CI (lint/test/build) + CD (Vercel)        |
-| Vercel                          | Déploiement                               |
+| Techno                   | Rôle                                          |
+| ------------------------ | --------------------------------------------- |
+| React 19 + Vite          | Structure, routing, composants                |
+| React Router 7           | Navigation entre univers/pages                |
+| Tailwind CSS 4           | Styling, effets RGB, parallaxe                |
+| React Three Fiber + drei | Three.js en React (modèles 3D `.glb`, scènes) |
+| Framer Motion            | Fondu entre routes (`AnimatePresence`)        |
+| Recharts                 | Graphiques (FPS, benchmarks CPU)              |
+| react-compare-slider     | Comparateur RTX ON/OFF (avant/après)          |
+| Vitest + Testing Library | Tests unitaires/composants                    |
+| ESLint + Prettier        | Qualité et cohérence du code                  |
+| GitHub Actions           | CI (lint/test/build) + CD (Vercel)            |
+| Vercel                   | Déploiement (à configurer)                    |
+
+Toutes les dépendances sont installées. Effets maison notables : transition
+« glitch » entre pages ([`GlitchTransition`](src/components/GlitchTransition.jsx)),
+tooltips de vulgarisation ([`TermTip`](src/components/TermTip.jsx) +
+[`glossaire.js`](src/data/glossaire.js)), nav de sections collante, prix animé
+« guichet », parallaxe souris.
 
 ## Structure du projet
 
 ```
 my-config/
-├── .github/workflows/    # CI (ci.yml) + déploiement (deploy.yml)
-├── data/config.json       # Ma config PC réelle (source unique des specs)
-├── docs/
-│   ├── config.md           # Config ↔ modèles 3D, composant par composant
-│   ├── 3d-models.md         # Recherche détaillée de modèles 3D (Sketchfab)
-│   └── brief-rig-showcase.html
+├── .github/workflows/       # CI (ci.yml) + déploiement (deploy.yml, main only)
+├── data/config.json          # Ma config PC réelle (source unique des specs)
+├── docs/                     # config.md, 3d-models.md, brief, sources RTX/FPS
+├── public/assets/            # models/*.glb, images/rtx + covers (jaquettes)
 ├── src/
-│   ├── components/        # Navbar, etc. (PascalCase)
-│   ├── pages/              # Une page par univers
-│   ├── hooks/               # useIsMobile()...
+│   ├── components/           # Réutilisables : Navbar, GlowCard, SpecCard,
+│   │                         #   GameSelect, TermTip, PageNav, SectionNav,
+│   │                         #   *Model3D, GlitchTransition, PriceRoll…
+│   ├── pages/
+│   │   └── components/       # GpuPage, CpuPage, RamPage (+ tests) + hub
+│   ├── hooks/                # useIsMobile, usePrefersReducedMotion, parallax
 │   ├── themes/               # 1 thème CSS par univers
-│   └── data/specs.js          # Lit data/config.json
-└── CLAUDE.md               # Contexte/conventions pour Claude Code
+│   └── data/                 # specs.js, gpu.js, cpu.js, ram.js, glossaire.js,
+│                             #   components.js (ordre + icônes)
+├── CREDITS.md               # Attribution assets 3D / images / polices
+└── CLAUDE.md                # Contexte/conventions pour Claude Code
 ```
 
-Convention : composants React en **PascalCase** (`GpuPage.jsx`), assets/médias en **snake_case** (`gpu_rtx5080.glb`). Desktop charge la 3D complète, mobile bascule sur CSS léger via `useIsMobile()`.
+Convention : composants React en **PascalCase** (`GpuPage.jsx`), assets/médias en **snake_case** (`gpu_rtx3090.glb`). Desktop charge la 3D complète (lazy), mobile bascule sur CSS léger via `useIsMobile()`.
 
 ## Direction artistique
 
@@ -113,16 +123,17 @@ Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur l
 ## Roadmap
 
 - [x] **v0** — Setup React + Vite + Tailwind, Navbar, routing, `useIsMobile()`, pages vides, CI/CD, tests
-- [ ] **v1** — Page GPU complète (thème RGB Gamer) : specs + modèle 3D rotatif + slider RTX On/Off
-- [ ] **v2** — CPU _(fait : visualiseur 16 cœurs)_, RAM, Stockage en réutilisant les composants de la page GPU
+- [x] **v1** — Page GPU complète (RGB Gamer) : modèle 3D, comparateur RTX ON/OFF (captures NVIDIA), chart FPS (Recharts), vidéos, vulgarisation
+- [~] **v2** — CPU ✅ (16 cœurs, course de rendu, benchmark, 3D V-Cache) · RAM ✅ (modèle Trident Z, customiseur RGB, jauge 32 Go, comparateur de vitesse) · **Stockage à faire**
 - [ ] **v3** — Périphériques + 3 premiers jeux (Cyberpunk 2077, Red Dead 2, RE Village)
 - [ ] **v3.5** — Jeux restants (DMC5, DOOM, Witcher 3) + section Logiciels
-- [ ] **v4** — Transitions stylisées, version mobile allégée, optimisation perf
+- [x] **transverse** — Transitions glitch entre pages, nav de sections, parallaxe, page Profil (déjà en place, en avance sur la v4)
+- [ ] **v4** — Version mobile allégée finalisée, optimisation perf, **déploiement Vercel**
 
 ## Qualité & CI/CD
 
-- **CI** (`.github/workflows/ci.yml`) — sur chaque push/PR : install, lint, format check, tests, build.
-- **CD** (`.github/workflows/deploy.yml`) — sur push `main` : build + déploiement Vercel. Nécessite les secrets repo `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+- **CI** (`.github/workflows/ci.yml`) — sur push `main`/`develop` et toute PR : install, lint, format check, tests, build.
+- **CD** (`.github/workflows/deploy.yml`) — sur push `main` **uniquement** : build + déploiement Vercel. Nécessite les secrets repo `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 - **Tests** — Vitest + Testing Library (`src/**/*.test.{js,jsx}`).
 
 ## Documentation
@@ -131,6 +142,7 @@ Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur l
 - [`docs/config.md`](docs/config.md) — ma config réelle, composant par composant, croisée avec les modèles 3D trouvés
 - [`docs/3d-models.md`](docs/3d-models.md) — recherche détaillée de modèles 3D (Sketchfab, licences, stratégie)
 - [`docs/brief-rig-showcase.html`](docs/brief-rig-showcase.html) — dossier complet du projet (architecture, idées par composant, directions artistiques)
+- [`CREDITS.md`](CREDITS.md) — attribution des assets tiers (modèles 3D, captures NVIDIA, jaquettes, polices)
 - [`CLAUDE.md`](CLAUDE.md) — conventions et contexte pour Claude Code
 - Skill Claude Code **[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** installé (`.claude/skills/`)
 
