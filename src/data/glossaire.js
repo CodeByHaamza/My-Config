@@ -156,4 +156,28 @@ export const GLOSSAIRE = {
     label: 'Écran AMOLED',
     tip: 'Un petit écran couleur intégré au bloc-pompe. Il affiche en direct la température du CPU, des animations ou des infos système — la signature du Ryuo IV.',
   },
+  ssd: {
+    label: 'SSD',
+    tip: "Solid State Drive : du stockage sans aucune pièce mobile, sur puces mémoire. Ultra-rapide, silencieux et résistant aux chocs — c'est lui qui fait démarrer Windows en quelques secondes.",
+  },
+  hdd: {
+    label: 'HDD',
+    tip: "Hard Disk Drive : le disque dur mécanique — des plateaux magnétiques qui tournent avec une tête de lecture, comme un tourne-disque. Bien plus lent qu'un SSD, mais imbattable en prix au To : parfait pour archiver.",
+  },
+  nvme: {
+    label: 'NVMe',
+    tip: "Le protocole des SSD modernes : la puce parle directement au processeur par les lignes PCIe, sans passer par l'ancienne interface SATA. Résultat : 10 à 13× plus rapide qu'un SSD SATA.",
+  },
+  tbw: {
+    label: 'TBW',
+    tip: "TeraBytes Written : la quantité totale de données qu'on peut écrire avant l'usure des puces. 1200 TBW ≈ écrire 650 Go par jour pendant 5 ans — autant dire qu'on ne l'atteindra jamais.",
+  },
+  rpm: {
+    label: 'Tours/min',
+    tip: 'La vitesse de rotation des plateaux du disque dur. 7200 tr/min est la vitesse « performance » des disques 3,5" — plus ça tourne vite, plus la tête accède rapidement aux données.',
+  },
+  strategieStockage: {
+    label: 'Stratégie SSD + HDD',
+    tip: 'Le duo classique : le SSD (rapide, cher au To) accueille Windows, les jeux et les projets en cours ; le HDD (lent, économique) stocke films, photos et archives. Le meilleur des deux mondes.',
+  },
 };

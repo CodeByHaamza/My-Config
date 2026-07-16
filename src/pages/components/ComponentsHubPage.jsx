@@ -50,6 +50,7 @@ const COMPONENTS = [
     model: 'Samsung 990 EVO Plus',
     spec: '2 × 2 To NVMe',
     price: '640 €',
+    to: '/composants/stockage',
     icon: <path d="M3 10h18v4H3zM6 10v4M17 10V7h2M17 14v3h2M8 12h6" />,
   },
   {
@@ -57,6 +58,7 @@ const COMPONENTS = [
     model: 'Seagate IronWolf',
     spec: '8 To · 7200 tpm',
     price: '330 €',
+    to: '/composants/stockage',
     icon: (
       <path d="M4 4h16v16H4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm3.5 4.5L17 17" />
     ),

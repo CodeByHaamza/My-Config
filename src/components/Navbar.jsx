@@ -14,7 +14,7 @@ const LINKS = [
       { to: '/composants/cpu', acronym: 'CPU', label: 'Processeur · Ryzen 9 9950X3D' },
       { to: '/composants/ram', acronym: 'RAM', label: 'Mémoire · Trident Z5 32 Go' },
       { to: '/composants/watercooling', acronym: 'AIO', label: 'Watercooling · ROG Ryuo IV' },
-      { label: 'Stockage · SSD & HDD' },
+      { to: '/composants/stockage', acronym: 'SSD', label: 'Stockage · SSD & HDD' },
       { label: 'Carte mère · B850 AORUS' },
       { label: 'Alimentation · ROG Strix 1000P' },
       { label: 'Boîtier · Shadow Base 800' },
