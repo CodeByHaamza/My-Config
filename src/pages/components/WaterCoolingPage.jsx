@@ -4,6 +4,7 @@ import { useIsMobile } from '../../hooks/useIsMobile.js';
 import SpecCard from '../../components/SpecCard.jsx';
 import CoolingLoop from '../../components/CoolingLoop.jsx';
 import CoolingCompare from '../../components/CoolingCompare.jsx';
+import PumpScreenSim from '../../components/PumpScreenSim.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
@@ -16,6 +17,7 @@ const WaterCoolingModel3D = lazy(() => import('../../components/WaterCoolingMode
 
 const SECTIONS = [
   { id: 'loop', label: 'Circuit de refroidissement' },
+  { id: 'screen', label: 'Écran de la pompe' },
   { id: 'compare', label: 'Face au ventirad' },
   { id: 'specs', label: 'Caractéristiques' },
 ];
@@ -180,12 +182,37 @@ export default function WaterCoolingPage() {
           </Reveal>
         </section>
 
+        {/* ── Écran de la pompe : personnalisation ── */}
+        <section id="screen" className="mt-20 scroll-mt-24" aria-labelledby="wc-screen-title">
+          <Reveal>
+            <SectionHeading
+              id="wc-screen-title"
+              kicker="02 · À toi de jouer"
+              title="Personnalise l'écran"
+            />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              La pompe embarque un vrai <TermTip term="ecranAmoled">écran AMOLED</TermTip> — on y
+              affiche ce qu&apos;on veut.
+              <br />
+              Essaie avec ton propre GIF : voilà ce que ça donnerait sur le bloc-pompe.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <PumpScreenSim />
+            </div>
+          </Reveal>
+        </section>
+
         {/* ── Face au ventirad ── */}
         <section id="compare" className="mt-20 scroll-mt-24" aria-labelledby="wc-compare-title">
           <Reveal>
             <SectionHeading
               id="wc-compare-title"
-              kicker="02 · Comparatif"
+              kicker="03 · Comparatif"
               title="Pourquoi pas un ventirad ?"
             />
             <p
@@ -225,7 +252,7 @@ export default function WaterCoolingPage() {
           <Reveal>
             <SectionHeading
               id="wc-specs-title"
-              kicker="03 · Fiche technique"
+              kicker="04 · Fiche technique"
               title="Caractéristiques"
             />
           </Reveal>
