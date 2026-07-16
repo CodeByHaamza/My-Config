@@ -130,10 +130,73 @@ function Dropdown({ items, open, onNavigate }) {
   );
 }
 
+// Panneau plein écran du menu mobile : univers + sous-pages construites + Profil.
+function MobileMenu({ onClose }) {
+  return (
+    <div className="fixed inset-x-0 top-[57px] bottom-0 z-40 overflow-y-auto border-t border-white/10 bg-[#0a0c12]/97 backdrop-blur-lg md:hidden">
+      <nav className="mx-auto max-w-lg px-6 py-6" aria-label="Menu principal">
+        {LINKS.map(({ to, label, items }) => (
+          <div key={to} className="mb-5">
+            <Link
+              to={to}
+              onClick={onClose}
+              className="font-display block text-lg font-bold tracking-wider text-white uppercase"
+            >
+              {label}
+            </Link>
+            {items && (
+              <ul className="mt-2 flex list-none flex-col gap-1 border-l border-white/10 pl-4">
+                {items
+                  .filter((item) => item.to)
+                  .map(({ to: itemTo, label: itemLabel, acronym }) => (
+                    <li key={itemTo}>
+                      <Link
+                        to={itemTo}
+                        onClick={onClose}
+                        className="flex items-center gap-2 py-1.5 text-sm font-semibold text-slate-300"
+                      >
+                        {acronym && (
+                          <span className="w-10 shrink-0 rounded bg-white/5 px-1.5 py-0.5 text-center font-mono text-[10px] font-bold text-pink-300">
+                            {acronym}
+                          </span>
+                        )}
+                        {itemLabel}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            )}
+          </div>
+        ))}
+        <Link
+          to="/profil"
+          onClick={onClose}
+          className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-semibold text-slate-200"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5" />
+          </svg>
+          Profil
+        </Link>
+      </nav>
+    </div>
+  );
+}
+
 export default function Navbar() {
   // Déroulant ouvert (par `to`). Fermé au clic sur un lien, à la sortie de la
   // souris et à la perte de focus — donc aussi lors d'une navigation.
   const [openMenu, setOpenMenu] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0c12]/80 backdrop-blur-md">
@@ -144,7 +207,7 @@ export default function Navbar() {
             My Config
           </span>
         </NavLink>
-        <div className="flex items-center gap-1">
+        <div className="hidden items-center gap-1 md:flex">
           {LINKS.map(({ to, label, end, items }) => (
             <div
               key={to}
@@ -191,7 +254,7 @@ export default function Navbar() {
         <NavLink
           to="/profil"
           className={({ isActive }) =>
-            `flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 ${
+            `hidden items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors duration-200 md:flex ${
               isActive
                 ? 'border-pink-500/60 bg-pink-500/15 text-pink-200'
                 : 'border-white/15 bg-white/5 text-slate-200 hover:border-pink-500/50 hover:text-white'
@@ -212,7 +275,30 @@ export default function Navbar() {
           </svg>
           Profil
         </NavLink>
+
+        {/* Bouton burger (mobile) */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((wasOpen) => !wasOpen)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 md:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="h-5 w-5"
+            aria-hidden="true"
+          >
+            {mobileOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
+
+      {mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} />}
     </nav>
   );
 }
