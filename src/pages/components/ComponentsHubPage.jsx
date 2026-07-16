@@ -68,6 +68,7 @@ const COMPONENTS = [
     model: 'B850 AORUS ELITE',
     spec: 'AM5 · WiFi 7 · PCIe 5.0',
     price: '240 €',
+    to: '/composants/carte-mere',
     icon: (
       <path d="M4 3h16v18H4zM7 6h5v5H7zM15 6h3v2h-3zM7 14h3v4H7zM13 13h5v2h-5zM13 17h5v1h-5z" />
     ),

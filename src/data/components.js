@@ -42,6 +42,13 @@ export const BUILT_COMPONENTS = [
     acronym: 'SSD',
     iconPath: 'M3 10h18v4H3zM6 10v4M17 10V7h2M17 14v3h2M8 12h6',
   },
+  {
+    id: 'mobo',
+    route: '/composants/carte-mere',
+    name: 'Carte mère',
+    acronym: 'MOBO',
+    iconPath: 'M4 3h16v18H4zM7 6h5v5H7zM15 6h3v2h-3zM7 14h3v4H7zM13 13h5v2h-5zM13 17h5v1h-5z',
+  },
 ];
 
 // Garde-fou : getNeighbors sur un id absent renverrait des voisins faux

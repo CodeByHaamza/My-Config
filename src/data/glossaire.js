@@ -180,4 +180,24 @@ export const GLOSSAIRE = {
     label: 'Stratégie SSD + HDD',
     tip: 'Le duo classique : le SSD (rapide, cher au To) accueille Windows, les jeux et les projets en cours ; le HDD (lent, économique) stocke films, photos et archives. Le meilleur des deux mondes.',
   },
+  moboAcronym: {
+    label: 'MOBO',
+    tip: 'MOBO (motherboard) = la carte mère. Le grand circuit imprimé sur lequel tout se branche : CPU, RAM, GPU, SSD… Elle relie et alimente tout le monde.',
+  },
+  chipset: {
+    label: 'Chipset',
+    tip: "La puce « chef de gare » de la carte mère : elle gère les communications entre le processeur et le reste (USB, SSD, réseau…). B850 = la gamme équilibrée d'AM5.",
+  },
+  pcie5: {
+    label: 'PCIe 5.0',
+    tip: 'Le connecteur ultra-rapide des cartes graphiques et SSD. Chaque génération double le débit : la 5.0 offre une autoroute assez large pour les GPU et NVMe les plus rapides.',
+  },
+  wifi7: {
+    label: 'WiFi 7',
+    tip: "La dernière génération de WiFi : débits multi-gigabits et latence réduite — utile quand la tour n'est pas à côté de la box.",
+  },
+  atx: {
+    label: 'Format ATX',
+    tip: 'Le format « standard » des cartes mères : assez grand pour tout accueillir confortablement, compatible avec la majorité des boîtiers (dont notre Shadow Base 800).',
+  },
 };

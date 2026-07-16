@@ -17,6 +17,7 @@ const CpuPage = lazy(() => import('./pages/components/CpuPage.jsx'));
 const RamPage = lazy(() => import('./pages/components/RamPage.jsx'));
 const WaterCoolingPage = lazy(() => import('./pages/components/WaterCoolingPage.jsx'));
 const StoragePage = lazy(() => import('./pages/components/StoragePage.jsx'));
+const MoboPage = lazy(() => import('./pages/components/MoboPage.jsx'));
 
 // AnimatePresence + Routes keyés sur le chemin : la page sortante joue sa
 // transition de sortie avant que l'entrante joue la sienne (mode "wait").
@@ -87,6 +88,16 @@ function AnimatedRoutes() {
             <ThemedPage theme="rgb-gamer">
               <Suspense fallback={null}>
                 <StoragePage />
+              </Suspense>
+            </ThemedPage>
+          }
+        />
+        <Route
+          path="/composants/carte-mere"
+          element={
+            <ThemedPage theme="rgb-gamer">
+              <Suspense fallback={null}>
+                <MoboPage />
               </Suspense>
             </ThemedPage>
           }

@@ -15,7 +15,7 @@ const LINKS = [
       { to: '/composants/ram', acronym: 'RAM', label: 'Mémoire · Trident Z5 32 Go' },
       { to: '/composants/watercooling', acronym: 'AIO', label: 'Watercooling · ROG Ryuo IV' },
       { to: '/composants/stockage', acronym: 'SSD', label: 'Stockage · SSD & HDD' },
-      { label: 'Carte mère · B850 AORUS' },
+      { to: '/composants/carte-mere', acronym: 'MOBO', label: 'Carte mère · B850 AORUS' },
       { label: 'Alimentation · ROG Strix 1000P' },
       { label: 'Boîtier · Shadow Base 800' },
     ],
