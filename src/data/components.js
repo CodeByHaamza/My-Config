@@ -35,12 +35,25 @@ export const BUILT_COMPONENTS = [
     iconPath:
       'M12 3c-3 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-6.5-6-11ZM9.5 14a2.5 2.5 0 0 0 2.5 2.5',
   },
+  {
+    id: 'stockage',
+    route: '/composants/stockage',
+    name: 'Stockage',
+    acronym: 'SSD',
+    iconPath: 'M3 10h18v4H3zM6 10v4M17 10V7h2M17 14v3h2M8 12h6',
+  },
 ];
+
+// Garde-fou : getNeighbors sur un id absent renverrait des voisins faux
+// (findIndex = -1 → next = premier élément). On préfère planter tôt en dev.
 
 // Voisins d'un composant dans la séquence. `prev`/`next` valent null aux
 // extrémités (la nav renvoie alors vers le hub).
 export function getNeighbors(id) {
   const index = BUILT_COMPONENTS.findIndex((c) => c.id === id);
+  if (index === -1) {
+    throw new Error(`getNeighbors: composant inconnu « ${id} » — à ajouter dans BUILT_COMPONENTS`);
+  }
   return {
     prev: index > 0 ? BUILT_COMPONENTS[index - 1] : null,
     next: index < BUILT_COMPONENTS.length - 1 ? BUILT_COMPONENTS[index + 1] : null,

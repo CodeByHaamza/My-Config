@@ -17,18 +17,30 @@ function renderPage() {
 }
 
 describe('StoragePage', () => {
-  it('affiche le hero avec le duo SSD + HDD et sa punchline', () => {
+  it('affiche le hero avec le duo SSD + HDD et la punchline du SSD', () => {
     renderPage();
     expect(screen.getByRole('heading', { name: 'SSD + HDD' })).toBeInTheDocument();
-    expect(screen.getByText(/mémoire à long terme/i)).toBeInTheDocument();
+    // Par défaut le SSD est affiché → punchline SSD
+    expect(screen.getByText(/étagère à portée de main/i)).toBeInTheDocument();
   });
 
-  it('bascule le modèle 3D entre SSD et disque dur', async () => {
+  it('bascule le modèle 3D ET la punchline entre SSD et disque dur', async () => {
     const user = userEvent.setup();
     renderPage();
     expect(await screen.findByTestId('storage-model-3d')).toHaveAttribute('data-device', 'ssd');
     await user.click(screen.getByRole('button', { name: 'Disque dur' }));
     expect(screen.getByTestId('storage-model-3d')).toHaveAttribute('data-device', 'hdd');
+    // La phrase d'intro suit l'appareil affiché
+    expect(screen.getByText(/grande armoire du fond/i)).toBeInTheDocument();
+  });
+
+  it('compare SSD et HDD critère par critère', () => {
+    renderPage();
+    const duel = screen.getByRole('region', { name: 'SSD vs HDD' });
+    expect(within(duel).getByText(/le sprinteur/)).toBeInTheDocument();
+    expect(within(duel).getByText(/le déménageur/)).toBeInTheDocument();
+    expect(within(duel).getByText(/Films, séries, animes/)).toBeInTheDocument();
+    expect(within(duel).getByText(/aucun ne remplace l'autre/i)).toBeInTheDocument();
   });
 
   it('lance la course de chargement', async () => {

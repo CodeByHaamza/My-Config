@@ -4,6 +4,7 @@ import { useIsMobile } from '../../hooks/useIsMobile.js';
 import SpecCard from '../../components/SpecCard.jsx';
 import LoadRace from '../../components/LoadRace.jsx';
 import CapacityConverter from '../../components/CapacityConverter.jsx';
+import SsdVsHdd from '../../components/SsdVsHdd.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
@@ -16,6 +17,7 @@ const StorageModel3D = lazy(() => import('../../components/StorageModel3D.jsx'))
 
 const SECTIONS = [
   { id: 'race', label: 'Course de chargement' },
+  { id: 'duel', label: 'SSD vs HDD' },
   { id: 'capacity', label: 'Que faire de 12 To ?' },
   { id: 'specs', label: 'Caractéristiques' },
 ];
@@ -119,8 +121,9 @@ export default function StoragePage() {
           <p
             className="hero-in mx-auto mt-5 max-w-xl rounded-full border border-teal-400/25 bg-teal-400/5 px-5 py-2.5 text-sm leading-relaxed text-teal-200"
             style={{ animationDelay: '380ms' }}
+            aria-live="polite"
           >
-            {storageHero.punchline}
+            {device.punchline}
           </p>
 
           {/* Bascule SSD / HDD */}
@@ -208,10 +211,30 @@ export default function StoragePage() {
           </Reveal>
         </section>
 
+        {/* ── Duel SSD vs HDD ── */}
+        <section id="duel" className="mt-20 scroll-mt-24" aria-labelledby="st-duel-title">
+          <Reveal>
+            <SectionHeading id="st-duel-title" kicker="02 · Le duel" title="SSD vs HDD" />
+            <p
+              className="mt-3 max-w-2xl leading-relaxed"
+              style={{ color: 'var(--theme-text-muted)' }}
+            >
+              Pourquoi avoir les deux, si le SSD est tellement plus rapide ?
+              <br />
+              Parce qu'ils ne jouent pas au même poste — critère par critère.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mt-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+              <SsdVsHdd />
+            </div>
+          </Reveal>
+        </section>
+
         {/* ── Convertisseur 12 To ── */}
         <section id="capacity" className="mt-20 scroll-mt-24" aria-labelledby="st-cap-title">
           <Reveal>
-            <SectionHeading id="st-cap-title" kicker="02 · Capacité" title="Que faire de 12 To ?" />
+            <SectionHeading id="st-cap-title" kicker="03 · Capacité" title="Que faire de 12 To ?" />
             <p
               className="mt-3 max-w-2xl leading-relaxed"
               style={{ color: 'var(--theme-text-muted)' }}
@@ -233,7 +256,7 @@ export default function StoragePage() {
           <Reveal>
             <SectionHeading
               id="st-specs-title"
-              kicker="03 · Fiche technique"
+              kicker="04 · Fiche technique"
               title="Caractéristiques"
             />
           </Reveal>

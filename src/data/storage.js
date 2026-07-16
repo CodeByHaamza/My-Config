@@ -12,7 +12,8 @@ export const storageHero = {
     "En clair : c'est la mémoire à long terme du PC — le SSD est l'étagère à portée de main, le disque dur la grande armoire du fond.",
 };
 
-// Les deux appareils affichables dans le hero (toggle).
+// Les deux appareils affichables dans le hero (toggle). La punchline du hero
+// suit l'appareil affiché.
 export const storageDevices = [
   {
     id: 'ssd',
@@ -20,6 +21,8 @@ export const storageDevices = [
     model: '/assets/models/ssd_samsung_990.glb',
     caption: 'Samsung 990 — modèle réel (variante Pro 1 To de notre EVO Plus 2 To)',
     targetSize: 4.2,
+    punchline:
+      "En clair : le SSD, c'est l'étagère à portée de main — plus cher et plus petit, mais tout y démarre instantanément : Windows, jeux, logiciels.",
   },
   {
     id: 'hdd',
@@ -27,6 +30,42 @@ export const storageDevices = [
     model: '/assets/models/hdd_35.glb',
     caption: 'Disque 3,5" (illustratif — le nôtre est un Seagate IronWolf 8 To)',
     targetSize: 3.8,
+    punchline:
+      "En clair : le disque dur, c'est la grande armoire du fond — lent, mais énorme et économique : films, séries, photos, musique, archives.",
+  },
+];
+
+// Duel SSD vs HDD : les critères qui comptent, et qui gagne.
+export const ssdVsHdd = [
+  {
+    critere: 'Vitesse',
+    ssd: '7250 Mo/s — le jeu se lance en secondes',
+    hdd: '230 Mo/s — ~30× plus lent',
+    winner: 'ssd',
+  },
+  {
+    critere: 'Prix au To',
+    ssd: '≈ 160 €/To — la rapidité se paie',
+    hdd: '≈ 40 €/To — imbattable pour archiver',
+    winner: 'hdd',
+  },
+  {
+    critere: 'Capacité',
+    ssd: '1 à 4 To en général',
+    hdd: '4 à 20 To et plus',
+    winner: 'hdd',
+  },
+  {
+    critere: 'Silence & solidité',
+    ssd: 'Aucune pièce mobile : silencieux, résiste aux chocs',
+    hdd: 'Mécanique : vibre, craint les chocs',
+    winner: 'ssd',
+  },
+  {
+    critere: 'On y met…',
+    ssd: 'Windows, jeux, logiciels, projets en cours',
+    hdd: 'Films, séries, animes, mangas, photos, vidéos, musique, sauvegardes',
+    winner: null,
   },
 ];
 
