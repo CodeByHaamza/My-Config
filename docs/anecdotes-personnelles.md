@@ -4,9 +4,19 @@ Le "pourquoi" derrière chaque choix de composant, dans mes mots. Retravaillé p
 
 ---
 
+### 🧒 La genèse — un PC depuis le collège
+
+Je veux un PC depuis que je suis au collège. Le build a pas mal évolué : au début je cherchais des PC d'entrée de gamme, toujours des fixes — parfois des tours pré-assemblées — à quelques centaines d'euros, pas plus. Étant donné que j'ai toujours aimé les jeux vidéo et l'informatique, il était impensable pour moi de ne pas en avoir un. Mais comme je n'avais pas les moyens, je cherchais des configs qui coûtaient moins cher que mon CPU actuel 😄. Ça m'a permis de beaucoup apprendre sur l'informatique : l'utilité des pièces, comment on construit un PC, et comment faire des recherches en fonction de ses besoins.
+
+_(À afficher sur la page Profil quand on la personnalisera.)_
+
 ### 🎮 Carte graphique — RTX 5080
 
 Pour le GPU, c'est simple : je voulais quelque chose d'énorme. Je voulais l'équivalent d'un tank dans ma machine. C'est pour ça que j'ai choisi un GPU très puissant et très lourd, même s'il coûte très cher — surtout que je me suis pris la crise des composants en pleine face. Un de mes points de focus, c'était d'avoir un GPU qui permette le ray tracing. C'est pour ça que j'ai choisi celui-là. Et en plus, il est très joli.
+
+### 🧠 Processeur — Ryzen 9 9950X3D
+
+J'ai toujours voulu un AMD. En ayant étudié leur dualité avec Intel, j'ai trouvé que les avancées d'Intel ralentissaient alors que celles d'AMD non — et surtout, la réputation d'Intel de faire des CPU de bureautique m'a coupé l'envie d'en avoir un. J'ai choisi celui-là aussi parce que c'est un bon compromis : pour le gaming, le dev, et les tâches lourdes (rendu vidéo, modélisation 3D).
 
 ### ❄️ Watercooling — ROG Ryuo IV
 

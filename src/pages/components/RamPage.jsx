@@ -7,6 +7,7 @@ import MemoryFillGauge from '../../components/MemoryFillGauge.jsx';
 import RamSpeedCompare from '../../components/RamSpeedCompare.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import WhyThisPart from '../../components/WhyThisPart.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
 import SectionNav from '../../components/SectionNav.jsx';
 import PageNav from '../../components/PageNav.jsx';
@@ -266,6 +267,14 @@ export default function RamPage() {
             ))}
           </div>
         </section>
+
+        <Reveal className="mt-10">
+          <WhyThisPart>
+            À la base, c&apos;était censé être deux barrettes de 32 Go. Mais l&apos;IA est passée
+            par là — la demande a explosé et le prix de la RAM avec. Résultat : je suis parti sur 2
+            × 16 Go.
+          </WhyThisPart>
+        </Reveal>
 
         {/* ── Navigation entre composants ── */}
         <PageNav current="ram" />

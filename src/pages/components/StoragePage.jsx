@@ -7,6 +7,7 @@ import CapacityConverter from '../../components/CapacityConverter.jsx';
 import SsdVsHdd from '../../components/SsdVsHdd.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import WhyThisPart from '../../components/WhyThisPart.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
 import SectionNav from '../../components/SectionNav.jsx';
 import PageNav from '../../components/PageNav.jsx';
@@ -221,7 +222,7 @@ export default function StoragePage() {
             >
               Pourquoi avoir les deux, si le SSD est tellement plus rapide ?
               <br />
-              Parce qu'ils ne jouent pas au même poste — critère par critère.
+              Parce qu&apos;ils ne jouent pas au même poste — critère par critère.
             </p>
           </Reveal>
           <Reveal delay={120} className="mt-6">
@@ -268,6 +269,14 @@ export default function StoragePage() {
             ))}
           </div>
         </section>
+
+        <Reveal className="mt-10">
+          <WhyThisPart>
+            Je veux pouvoir tout stocker — même des animés qui ont duré 20 ans de diffusion.
+            D&apos;où le HDD de 8 To. Et deux SSD de 2 To chacun pour les logiciels et les jeux : je
+            suis large.
+          </WhyThisPart>
+        </Reveal>
 
         {/* ── Navigation entre composants ── */}
         <PageNav current="stockage" />

@@ -7,6 +7,7 @@ import CoolingCompare from '../../components/CoolingCompare.jsx';
 import PumpScreenSim from '../../components/PumpScreenSim.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import WhyThisPart from '../../components/WhyThisPart.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
 import SectionNav from '../../components/SectionNav.jsx';
 import PageNav from '../../components/PageNav.jsx';
@@ -264,6 +265,14 @@ export default function WaterCoolingPage() {
             ))}
           </div>
         </section>
+
+        <Reveal className="mt-10">
+          <WhyThisPart>
+            Mon idée dès le départ : un watercooling avec un écran et du RGB, parce que c&apos;est
+            juste beau. Tu peux mettre les animations que tu veux dessus, c&apos;est magnifique dans
+            une config.
+          </WhyThisPart>
+        </Reveal>
 
         {/* ── Navigation entre composants ── */}
         <PageNav current="watercooling" />

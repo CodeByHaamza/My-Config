@@ -7,6 +7,7 @@ import RtxCompareSlider from '../../components/RtxCompareSlider.jsx';
 import FpsVideos from '../../components/FpsVideos.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import WhyThisPart from '../../components/WhyThisPart.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
 import SectionNav from '../../components/SectionNav.jsx';
 import PageNav from '../../components/PageNav.jsx';
@@ -269,6 +270,15 @@ export default function GpuPage() {
             </div>
           </Reveal>
         </section>
+
+        <Reveal className="mt-10">
+          <WhyThisPart>
+            Pour le GPU, c&apos;est simple : je voulais quelque chose d&apos;énorme —
+            l&apos;équivalent d&apos;un tank dans ma machine. Très puissant, très lourd, même
+            s&apos;il coûte très cher (je me suis pris la crise des composants en pleine face). Mon
+            point de focus : le ray tracing. Et en plus, elle est très jolie.
+          </WhyThisPart>
+        </Reveal>
 
         {/* ── Navigation entre composants ── */}
         <PageNav current="gpu" />

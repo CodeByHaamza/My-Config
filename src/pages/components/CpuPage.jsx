@@ -8,6 +8,7 @@ import CpuBenchChart from '../../components/CpuBenchChart.jsx';
 import CpuVCacheDiagram from '../../components/CpuVCacheDiagram.jsx';
 import TermTip from '../../components/TermTip.jsx';
 import Reveal from '../../components/Reveal.jsx';
+import WhyThisPart from '../../components/WhyThisPart.jsx';
 import HeroTags from '../../components/HeroTags.jsx';
 import SectionNav from '../../components/SectionNav.jsx';
 import PageNav from '../../components/PageNav.jsx';
@@ -298,6 +299,14 @@ export default function CpuPage() {
             ))}
           </div>
         </section>
+
+        <Reveal className="mt-10">
+          <WhyThisPart>
+            J&apos;ai toujours voulu un AMD : en étudiant leur dualité avec Intel, j&apos;ai vu les
+            avancées d&apos;Intel ralentir alors que celles d&apos;AMD non. Et celui-là est le bon
+            compromis : gaming, dev, et tâches lourdes — rendu vidéo, modélisation 3D.
+          </WhyThisPart>
+        </Reveal>
 
         {/* ── Navigation entre composants ── */}
         <PageNav current="cpu" />
