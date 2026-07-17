@@ -18,7 +18,7 @@
 
 Chaque pièce de mon PC (Ryzen 9 9950X3D · RTX 5080 · 32 Go DDR5), chaque périphérique et chaque jeu favori a sa propre page avec une mise en scène 3D/CSS **signature**. Voir la config complète dans [`docs/config.md`](docs/config.md).
 
-> Statut : **v2 terminée** — 7 pages composant complètes et interactives (GPU, CPU, RAM, watercooling, stockage, carte mère, alimentation) avec modèles 3D, data-viz, animations signature et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
+> Statut : **v2 terminée** — les 8 pages composant sont complètes et interactives (GPU, CPU, RAM, watercooling, stockage, carte mère, alimentation, boîtier) avec modèles 3D, data-viz, animations signature et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
 
 ## Sommaire
 
@@ -124,7 +124,7 @@ Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur l
 
 - [x] **v0** — Setup React + Vite + Tailwind, Navbar, routing, `useIsMobile()`, pages vides, CI/CD, tests
 - [x] **v1** — Page GPU complète (RGB Gamer) : modèle 3D, comparateur RTX ON/OFF (captures NVIDIA), chart FPS (Recharts), vidéos, vulgarisation
-- [x] **v2** — CPU ✅ · RAM ✅ · Watercooling ✅ (simu d'eau, écran de pompe, AIO vs ventirad) · Stockage ✅ (SSD & HDD, duel, punchline liée au modèle) · Carte mère ✅ (assemblage 2D animé + communication) · Alimentation ✅ (distribution électrique interactive, jauge de réserve)
+- [x] **v2** — CPU ✅ · RAM ✅ · Watercooling ✅ (simu d'eau, écran de pompe, AIO vs ventirad) · Stockage ✅ (SSD & HDD, duel, punchline liée au modèle) · Carte mère ✅ (assemblage 2D animé + communication) · Alimentation ✅ (distribution électrique interactive, jauge de réserve) · Boîtier ✅ (vitrine cliquable du build, simulateur de flux d'air, dégagements, ARGB)
 - [ ] **v3** — Périphériques + 3 premiers jeux (Cyberpunk 2077, Red Dead 2, RE Village)
 - [ ] **v3.5** — Jeux restants (DMC5, DOOM, Witcher 3) + section Logiciels
 - [x] **transverse** — Transitions glitch entre pages, nav de sections, parallaxe, page Profil (déjà en place, en avance sur la v4)

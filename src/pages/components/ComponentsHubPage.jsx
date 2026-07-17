@@ -86,6 +86,7 @@ const COMPONENTS = [
     model: 'Shadow Base 800 FX',
     spec: 'be quiet! · E-ATX · ARGB',
     price: '220 €',
+    to: '/composants/boitier',
     icon: <path d="M6 2h12v20H6zM9 5h6M9 8h6M12 13a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" />,
   },
 ];

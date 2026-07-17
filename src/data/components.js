@@ -56,6 +56,13 @@ export const BUILT_COMPONENTS = [
     acronym: 'PSU',
     iconPath: 'M13 2 4 13h6l-1 9 9-12h-6l1-8Z',
   },
+  {
+    id: 'boitier',
+    route: '/composants/boitier',
+    name: 'Boîtier',
+    acronym: 'E-ATX',
+    iconPath: 'M6 2h12v20H6zM9 5h6M9 8h6M12 13a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
+  },
 ];
 
 // Garde-fou : getNeighbors sur un id absent renverrait des voisins faux

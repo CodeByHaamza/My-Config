@@ -17,7 +17,7 @@ const LINKS = [
       { to: '/composants/stockage', acronym: 'SSD', label: 'Stockage · SSD & HDD' },
       { to: '/composants/carte-mere', acronym: 'MOBO', label: 'Carte mère · B850 AORUS' },
       { to: '/composants/alimentation', acronym: 'PSU', label: 'Alimentation · ROG Strix 1000P' },
-      { label: 'Boîtier · Shadow Base 800' },
+      { to: '/composants/boitier', acronym: 'E-ATX', label: 'Boîtier · Shadow Base 800 FX' },
     ],
   },
   {

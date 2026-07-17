@@ -14,6 +14,7 @@ const LABELS = [
   [/^\/composants\/stockage/, 'STOCKAGE'],
   [/^\/composants\/carte-mere/, 'CARTE MÈRE'],
   [/^\/composants\/alimentation/, 'ALIMENTATION'],
+  [/^\/composants\/boitier/, 'BOÎTIER'],
   [/^\/composants/, 'COMPOSANTS'],
   [/^\/peripheriques/, 'PÉRIPHÉRIQUES'],
   [/^\/jeux/, 'JEUX'],

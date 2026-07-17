@@ -298,6 +298,23 @@ body {
   }
 }
 
+/* Rotation des ventilateurs du boîtier (CaseShowcase / AirflowSim) */
+@keyframes case-fan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Remplissage des barres de dégagement (ClearanceChecker) */
+@keyframes clearance-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--target-w);
+  }
+}
+
 /* Au chargement (heros) — à échelonner via animation-delay */
 @keyframes hero-in {
   from {

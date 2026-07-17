@@ -228,4 +228,24 @@ export const GLOSSAIRE = {
     label: 'Mode 0 dB',
     tip: 'Sous charge légère, le ventilateur de l’alimentation s’arrête complètement : zéro bruit. Il ne se remet à tourner que quand la puissance demandée chauffe le bloc.',
   },
+  eatx: {
+    label: 'E-ATX',
+    tip: 'Un format de carte mère plus large que l’ATX standard. Un boîtier qui accepte l’E-ATX peut donc loger n’importe quelle carte plus petite : c’est le gage qu’on ne sera jamais à l’étroit.',
+  },
+  airflowMesh: {
+    label: 'Façade mesh',
+    tip: 'Une façade en maille métallique perforée : elle laisse entrer beaucoup plus d’air frais qu’une façade pleine, pour mieux refroidir les composants (au prix d’un peu plus de bruit filtré).',
+  },
+  usbc: {
+    label: 'USB-C',
+    tip: 'Le connecteur réversible moderne (on ne se trompe plus de sens). En façade, il permet de brancher rapidement un téléphone ou un SSD externe à haut débit sans aller derrière la tour.',
+  },
+  pressionPositive: {
+    label: 'Pression positive',
+    tip: 'Quand les ventilateurs qui aspirent l’air (façade) sont plus puissants que ceux qui l’expulsent, l’intérieur est en légère surpression : l’air ne rentre que par les filtres, donc beaucoup moins de poussière.',
+  },
+  decibel: {
+    label: 'Décibel (dB)',
+    tip: 'L’unité du niveau sonore. Repères : ~15 dB un chuchotement, ~30 dB une chambre calme, ~40 dB un frigo. L’échelle est logarithmique : +10 dB, c’est perçu « deux fois plus fort ».',
+  },
 };
