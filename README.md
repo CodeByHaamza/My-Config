@@ -18,7 +18,7 @@
 
 Chaque pièce de mon PC (Ryzen 9 9950X3D · RTX 5080 · 32 Go DDR5), chaque périphérique et chaque jeu favori a sa propre page avec une mise en scène 3D/CSS **signature**. Voir la config complète dans [`docs/config.md`](docs/config.md).
 
-> Statut : **v2 en cours** — 3 pages composant complètes et interactives (GPU, CPU, RAM) avec modèles 3D, data-viz, comparateurs et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
+> Statut : **v2 terminée** — 7 pages composant complètes et interactives (GPU, CPU, RAM, watercooling, stockage, carte mère, alimentation) avec modèles 3D, data-viz, animations signature et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
 
 ## Sommaire
 
@@ -124,7 +124,7 @@ Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur l
 
 - [x] **v0** — Setup React + Vite + Tailwind, Navbar, routing, `useIsMobile()`, pages vides, CI/CD, tests
 - [x] **v1** — Page GPU complète (RGB Gamer) : modèle 3D, comparateur RTX ON/OFF (captures NVIDIA), chart FPS (Recharts), vidéos, vulgarisation
-- [~] **v2** — CPU ✅ (16 cœurs, course de rendu, benchmark, 3D V-Cache) · RAM ✅ (modèle Trident Z, customiseur RGB, jauge 32 Go, comparateur de vitesse) · **Stockage à faire**
+- [x] **v2** — CPU ✅ · RAM ✅ · Watercooling ✅ (simu d'eau, écran de pompe, AIO vs ventirad) · Stockage ✅ (SSD & HDD, duel, punchline liée au modèle) · Carte mère ✅ (assemblage 2D animé + communication) · Alimentation ✅ (distribution électrique interactive, jauge de réserve)
 - [ ] **v3** — Périphériques + 3 premiers jeux (Cyberpunk 2077, Red Dead 2, RE Village)
 - [ ] **v3.5** — Jeux restants (DMC5, DOOM, Witcher 3) + section Logiciels
 - [x] **transverse** — Transitions glitch entre pages, nav de sections, parallaxe, page Profil (déjà en place, en avance sur la v4)

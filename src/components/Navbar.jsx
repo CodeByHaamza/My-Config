@@ -16,6 +16,7 @@ const LINKS = [
       { to: '/composants/watercooling', acronym: 'AIO', label: 'Watercooling · ROG Ryuo IV' },
       { to: '/composants/stockage', acronym: 'SSD', label: 'Stockage · SSD & HDD' },
       { to: '/composants/carte-mere', acronym: 'MOBO', label: 'Carte mère · B850 AORUS' },
+      { to: '/composants/alimentation', acronym: 'PSU', label: 'Alimentation · ROG Strix 1000P' },
       { label: 'Alimentation · ROG Strix 1000P' },
       { label: 'Boîtier · Shadow Base 800' },
     ],

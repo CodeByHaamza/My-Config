@@ -49,6 +49,13 @@ export const BUILT_COMPONENTS = [
     acronym: 'MOBO',
     iconPath: 'M4 3h16v18H4zM7 6h5v5H7zM15 6h3v2h-3zM7 14h3v4H7zM13 13h5v2h-5zM13 17h5v1h-5z',
   },
+  {
+    id: 'alim',
+    route: '/composants/alimentation',
+    name: 'Alimentation',
+    acronym: 'PSU',
+    iconPath: 'M4 6h16v12H4zM13 8l-3.5 4H12l-1 4 3.5-4H12l1-4ZM17 9a3 3 0 1 0 0 6',
+  },
 ];
 
 // Garde-fou : getNeighbors sur un id absent renverrait des voisins faux

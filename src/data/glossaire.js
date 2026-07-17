@@ -200,4 +200,32 @@ export const GLOSSAIRE = {
     label: 'Format ATX',
     tip: 'Le format « standard » des cartes mères : assez grand pour tout accueillir confortablement, compatible avec la majorité des boîtiers (dont notre Shadow Base 800).',
   },
+  psuAcronym: {
+    label: 'PSU',
+    tip: "PSU (power supply unit) = le bloc d'alimentation. Il transforme le 230 V de la prise murale en tensions basses et stables (12 V, 5 V, 3,3 V) que les composants savent utiliser.",
+  },
+  wattage: {
+    label: 'Watt (W)',
+    tip: 'La quantité de puissance électrique. Chaque composant en consomme ; on additionne tout, et l’alimentation doit pouvoir fournir davantage — avec de la marge pour les pics.',
+  },
+  rendement80plus: {
+    label: '80+ Platinum',
+    tip: 'Une note de rendement : Platinum ≈ 92 % du courant tiré de la prise arrive vraiment aux composants. Les 8 % restants partent en chaleur. Plus la note est haute, moins ça chauffe et gaspille.',
+  },
+  atx31: {
+    label: 'ATX 3.1',
+    tip: 'La norme récente des alimentations : elle encaisse les brefs pics de consommation des cartes graphiques modernes (jusqu’à 2× la puissance pendant une fraction de seconde) sans broncher.',
+  },
+  connecteur12vhpwr: {
+    label: '12V-2×6',
+    tip: 'Le connecteur unique qui alimente les cartes graphiques récentes : un seul câble délivre jusqu’à 600 W, au lieu de trois ou quatre anciens connecteurs PCIe.',
+  },
+  modulaire: {
+    label: 'Modulaire',
+    tip: 'Les câbles se branchent/débranchent de l’alimentation à volonté : on ne monte que ceux dont on a besoin. Résultat : un boîtier rangé, mieux ventilé et plus joli.',
+  },
+  mode0db: {
+    label: 'Mode 0 dB',
+    tip: 'Sous charge légère, le ventilateur de l’alimentation s’arrête complètement : zéro bruit. Il ne se remet à tourner que quand la puissance demandée chauffe le bloc.',
+  },
 };

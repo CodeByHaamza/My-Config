@@ -78,6 +78,7 @@ const COMPONENTS = [
     model: 'ROG Strix 1000P',
     spec: '1000 W · 80+ Platinum',
     price: '250 €',
+    to: '/composants/alimentation',
     icon: <path d="M4 6h16v12H4zM13 8l-3.5 4H12l-1 4 3.5-4H12l1-4ZM17 9a3 3 0 1 0 0 6" />,
   },
   {

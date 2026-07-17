@@ -13,6 +13,7 @@ const LABELS = [
   [/^\/composants\/watercooling/, 'WATERCOOLING'],
   [/^\/composants\/stockage/, 'STOCKAGE'],
   [/^\/composants\/carte-mere/, 'CARTE MÈRE'],
+  [/^\/composants\/alimentation/, 'ALIMENTATION'],
   [/^\/composants/, 'COMPOSANTS'],
   [/^\/peripheriques/, 'PÉRIPHÉRIQUES'],
   [/^\/jeux/, 'JEUX'],
