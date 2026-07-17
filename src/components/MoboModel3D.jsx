@@ -8,10 +8,10 @@ export default function MoboModel3D() {
   return (
     <ModelViewer3D
       url={MODEL_URL}
-      targetSize={4.2}
-      tilt={[0.55, 0, 0]}
-      cameraPosition={[0, 1.3, 6.6]}
-      spinSpeed={0.35}
+      targetSize={3.8}
+      tilt={[0.28, 0, 0]}
+      cameraPosition={[0, 0.4, 7.4]}
+      spinSpeed={0.3}
       testId="mobo-model-3d"
       ariaLabel="Modèle 3D d'une carte mère ATX, vue rotative"
     />

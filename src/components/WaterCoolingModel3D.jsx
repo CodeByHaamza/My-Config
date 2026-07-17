@@ -7,9 +7,9 @@ export default function WaterCoolingModel3D() {
   return (
     <ModelViewer3D
       url={MODEL_URL}
-      targetSize={4.2}
+      targetSize={4}
       tilt={[0.1, -0.3, 0]}
-      cameraPosition={[0, 0.6, 6]}
+      cameraPosition={[0, 0.6, 7.4]}
       spinSpeed={0.4}
       testId="wc-model-3d"
       ariaLabel="Modèle 3D du watercooling AIO 360 mm à triple ventilateur RGB, rotatif"

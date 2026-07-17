@@ -86,6 +86,7 @@ export default function ModelViewer3D({
   spinSpeed = 0.5,
   tilt = [0.15, -0.4, 0],
   cameraPosition = [0, 0.7, 5.2],
+  lightBoost = 1,
   testId = 'model-3d',
   ariaLabel = 'Modèle 3D rotatif',
 }) {
@@ -94,10 +95,11 @@ export default function ModelViewer3D({
   return (
     <div data-testid={testId} className="h-full w-full" role="img" aria-label={ariaLabel}>
       <Canvas camera={{ position: cameraPosition, fov: 45 }} dpr={[1, 2]}>
-        <ambientLight intensity={1.6} />
-        <hemisphereLight intensity={1} color="#ffffff" groundColor="#334155" />
-        <directionalLight position={[3, 6, 5]} intensity={2.4} />
-        <directionalLight position={[-4, 2, -2]} intensity={1.1} />
+        <ambientLight intensity={1.6 * lightBoost} />
+        <hemisphereLight intensity={1 * lightBoost} color="#ffffff" groundColor="#334155" />
+        <directionalLight position={[3, 6, 5]} intensity={2.4 * lightBoost} />
+        <directionalLight position={[-4, 2, -2]} intensity={1.1 * lightBoost} />
+        <directionalLight position={[0, -3, 4]} intensity={0.6 * lightBoost} />
         <pointLight position={[-4, 2, 4]} intensity={45} color="#ff0080" />
         <pointLight position={[4, 1, 4]} intensity={45} color="#40e0d0" />
         <FittedModel
@@ -108,7 +110,7 @@ export default function ModelViewer3D({
           tilt={tilt}
           reducedMotion={reducedMotion}
         />
-        <OrbitControls makeDefault enableZoom={false} enablePan={false} />
+        <OrbitControls makeDefault enableZoom={false} enablePan={false} target={[0, 0, 0]} />
       </Canvas>
     </div>
   );

@@ -16,47 +16,103 @@ export default function CaseGlassArgb() {
 
   return (
     <div className="grid gap-6 md:grid-cols-2 md:items-center">
-      {/* Aperçu : intérieur du boîtier vu à travers la vitre */}
+      {/* Aperçu : intérieur du boîtier vu à travers la vitre teintée */}
       <div
-        className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-950/70 sm:h-72"
+        className="relative flex h-64 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#070a10] p-4 sm:h-72"
         role="img"
         aria-label="Aperçu de l'éclairage ARGB du boîtier à travers la vitre"
       >
+        {/* Wash de couleur ambiant (l'éclairage qui baigne l'intérieur) */}
         <div
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.06]"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: isDynamic
+              ? 'linear-gradient(120deg, #ff008033, #22d3ee33, #a855f733, #22c55e33)'
+              : `radial-gradient(circle at 30% 40%, ${color}40, transparent 70%)`,
+            animation:
+              reducedMotion || effect !== 'breathing'
+                ? undefined
+                : 'ram-breathe 2.4s ease-in-out infinite',
+          }}
           aria-hidden="true"
         />
-        <div className="flex gap-3">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="flex h-40 w-10 items-center justify-center rounded-full border border-white/10 sm:h-48 sm:w-12"
-              style={{
-                background: `radial-gradient(circle, ${fanColor(i)}55, transparent 70%)`,
-                boxShadow: `0 0 26px ${fanColor(i)}`,
-                animation:
-                  reducedMotion || effect !== 'breathing'
-                    ? undefined
-                    : 'ram-breathe 2s ease-in-out infinite',
-              }}
-            >
+
+        {/* Silhouette de boîtier : colonne de 3 ventilos + bandeau LED */}
+        <div className="relative flex h-full w-full items-stretch gap-4 rounded-lg border border-white/10 bg-black/30 p-4">
+          {/* Colonne de ventilos (façade) */}
+          <div className="flex flex-col justify-around">
+            {[0, 1, 2].map((i) => (
               <div
-                className="h-[68%] w-[68%] rounded-full border-2"
+                key={i}
+                className="relative flex items-center justify-center rounded-full"
                 style={{
-                  borderColor: fanColor(i),
-                  animation: reducedMotion
-                    ? undefined
-                    : `case-fan-spin ${2.4 + i * 0.3}s linear infinite`,
+                  height: '30%',
+                  aspectRatio: '1 / 1',
+                  boxShadow: `0 0 22px ${fanColor(i)}aa`,
+                  animation:
+                    reducedMotion || effect !== 'breathing'
+                      ? undefined
+                      : 'ram-breathe 2.4s ease-in-out infinite',
                 }}
               >
                 <div
-                  className="mx-auto mt-[8%] h-[42%] w-[10%] rounded-full"
-                  style={{ background: fanColor(i) }}
-                />
+                  className="h-full w-full rounded-full border-2"
+                  style={{ borderColor: fanColor(i) }}
+                >
+                  <div
+                    className="grid h-full w-full place-items-center"
+                    style={{
+                      animation: reducedMotion
+                        ? undefined
+                        : `case-fan-spin ${2.6 + i * 0.3}s linear infinite`,
+                    }}
+                  >
+                    {[0, 60, 120].map((deg) => (
+                      <span
+                        key={deg}
+                        className="col-start-1 row-start-1 h-[42%] w-[7%] rounded-full opacity-70"
+                        style={{ background: fanColor(i), transform: `rotate(${deg}deg)` }}
+                      />
+                    ))}
+                    <span
+                      className="col-start-1 row-start-1 h-[18%] w-[18%] rounded-full"
+                      style={{ background: fanColor(i) }}
+                    />
+                  </div>
+                </div>
               </div>
+            ))}
+          </div>
+
+          {/* Intérieur suggéré + bandeau LED vertical sur le bord */}
+          <div className="relative flex-1 rounded-md border border-white/5 bg-white/[0.02]">
+            <div className="absolute inset-4 space-y-2">
+              <div className="h-1/3 rounded border border-white/5 bg-white/[0.02]" />
+              <div className="h-4 rounded border border-white/5 bg-white/[0.02]" />
+              <div className="h-8 rounded border border-white/5 bg-white/[0.02]" />
             </div>
-          ))}
+            <div
+              className="absolute inset-y-3 right-2 w-1.5 rounded-full"
+              style={{
+                background: isDynamic
+                  ? 'linear-gradient(#ff0080, #22d3ee, #a855f7, #22c55e)'
+                  : color,
+                boxShadow: `0 0 14px ${isDynamic ? '#a855f7' : color}`,
+                animation:
+                  reducedMotion || effect !== 'breathing'
+                    ? undefined
+                    : 'ram-breathe 2.4s ease-in-out infinite',
+              }}
+              aria-hidden="true"
+            />
+          </div>
         </div>
+
+        {/* Reflet du verre */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.06]"
+          aria-hidden="true"
+        />
       </div>
 
       {/* Contrôles */}

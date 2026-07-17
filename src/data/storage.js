@@ -29,7 +29,7 @@ export const storageDevices = [
     label: 'Disque dur',
     model: '/assets/models/hdd_35.glb',
     caption: 'Disque 3,5" (illustratif — le nôtre est un Seagate IronWolf 8 To)',
-    targetSize: 3.8,
+    targetSize: 3,
     punchline:
       "En clair : le disque dur, c'est la grande armoire du fond — lent, mais énorme et économique : films, séries, photos, musique, archives.",
   },

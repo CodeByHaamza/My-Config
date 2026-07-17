@@ -74,6 +74,10 @@ export default function PumpScreenSim() {
   const [mode, setMode] = useState('temp');
   const [customUrl, setCustomUrl] = useState(null);
   const [fileName, setFileName] = useState(null);
+  // Recadrage du GIF/image perso dans l'écran rond : zoom + décalage X/Y.
+  const [zoom, setZoom] = useState(1);
+  const [posX, setPosX] = useState(0);
+  const [posY, setPosY] = useState(0);
   const inputRef = useRef(null);
 
   // Libère l'URL locale quand on en charge une nouvelle / au démontage.
@@ -83,12 +87,19 @@ export default function PumpScreenSim() {
     };
   }, [customUrl]);
 
+  const resetCrop = () => {
+    setZoom(1);
+    setPosX(0);
+    setPosY(0);
+  };
+
   const handleFile = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
     if (customUrl) URL.revokeObjectURL(customUrl);
     setCustomUrl(URL.createObjectURL(file));
     setFileName(file.name);
+    resetCrop();
     setMode('custom');
   };
 
@@ -118,6 +129,10 @@ export default function PumpScreenSim() {
                     src={customUrl}
                     alt={`Aperçu de ${fileName} sur l'écran de la pompe`}
                     className="h-full w-full object-cover"
+                    style={{
+                      transform: `translate(${posX}%, ${posY}%) scale(${zoom})`,
+                      transformOrigin: 'center',
+                    }}
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-slate-500">
@@ -178,6 +193,61 @@ export default function PumpScreenSim() {
           <p className="mt-2 text-xs text-slate-400">
             Affiché : <strong className="text-slate-200">{fileName}</strong>
           </p>
+        )}
+
+        {/* Recadrage : l'écran est rond, on aide à bien cadrer le GIF */}
+        {customUrl && (
+          <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-3">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold tracking-[0.2em] text-pink-400 uppercase">Recadrer</p>
+              <button
+                type="button"
+                onClick={resetCrop}
+                className="cursor-pointer text-xs font-semibold text-slate-400 hover:text-slate-200"
+              >
+                Réinitialiser
+              </button>
+            </div>
+            <label className="mt-3 block text-xs text-slate-400">
+              Zoom
+              <input
+                type="range"
+                min="1"
+                max="3"
+                step="0.05"
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+                className="mt-1 block w-full accent-pink-500"
+                aria-label="Zoom du recadrage"
+              />
+            </label>
+            <label className="mt-2 block text-xs text-slate-400">
+              Horizontal
+              <input
+                type="range"
+                min="-50"
+                max="50"
+                step="1"
+                value={posX}
+                onChange={(e) => setPosX(Number(e.target.value))}
+                className="mt-1 block w-full accent-pink-500"
+                aria-label="Position horizontale du recadrage"
+              />
+            </label>
+            <label className="mt-2 block text-xs text-slate-400">
+              Vertical
+              <input
+                type="range"
+                min="-50"
+                max="50"
+                step="1"
+                value={posY}
+                onChange={(e) => setPosY(Number(e.target.value))}
+                className="mt-1 block w-full accent-pink-500"
+                aria-label="Position verticale du recadrage"
+              />
+            </label>
+          </div>
         )}
 
         <p className="mt-4 text-sm leading-relaxed" style={{ color: 'var(--theme-text-muted)' }}>

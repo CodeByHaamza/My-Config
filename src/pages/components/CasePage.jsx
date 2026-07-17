@@ -127,7 +127,7 @@ export default function CasePage() {
           </p>
 
           <div
-            className="hero-in relative mt-8 h-[24rem] sm:h-[30rem]"
+            className="hero-in relative mt-8 h-[30rem] sm:h-[40rem]"
             style={{ animationDelay: '400ms' }}
           >
             <div
