@@ -1,12 +1,12 @@
-# ⚙️ Ma config
+# Ma config
 
-Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ **modèles 3D disponibles** pour chaque pièce sur le site. Source de vérité pour `data/config.json` et, à terme, `src/data/specs.js`.
+Mon matériel, pièce par pièce, tel qu'acheté : références, prix, caractéristiques. C'est la source des chiffres affichés sur le site (`src/shared/siteMap.js` et `src/features/hardware/data/`).
 
 **Total du build : 6 116,82 €** · Dernière mise à jour : 15/07/2026
 
 ---
 
-### 🧠 Processeur
+### Processeur
 
 |                  |                               |
 | ---------------- | ----------------------------- |
@@ -32,7 +32,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🔌 Carte mère
+### Carte mère
 
 |                  |                                 |
 | ---------------- | ------------------------------- |
@@ -51,7 +51,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🎮 Carte graphique
+### Carte graphique
 
 |                  |                                     |
 | ---------------- | ----------------------------------- |
@@ -74,26 +74,26 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 💡 Mémoire (RAM)
+### Mémoire (RAM)
 
 |                  |                                                                        |
 | ---------------- | ---------------------------------------------------------------------- |
-| **Ma référence** | DDR5 G.Skill Trident Z5 Neo Noir RGB — 32 Go (2×16 Go) 6000 MHz CAS 28 |
+| **Ma référence** | DDR5 G.Skill Trident Z5 Neo Noir RGB — 32 Go (2×16 Go) 6000 MHz CAS 36 |
 | **Prix**         | 599,99 € · Qté 1                                                       |
 
 **Fiche technique**
 
 | Spec         | Valeur                              |
 | ------------ | ----------------------------------- |
-| Réf. G.Skill | F5-6000J2836G16GX2-TZ5NR            |
+| Réf. G.Skill | F5-6000J3636F16GX2-TZ5NR            |
 | Type         | DDR5 · 2 × 16 Go (32 Go) · PC-48000 |
-| Fréquence    | 6000 MHz · CAS 28-36-36-96 · 1.4 V  |
+| Fréquence    | 6000 MHz · CAS 36-36-36-96 · 1.4 V  |
 | Optimisation | AMD EXPO · RGB · Noir               |
 | Garantie     | À vie                               |
 
 ---
 
-### ❄️ Watercooling
+### Watercooling
 
 |                  |                                         |
 | ---------------- | --------------------------------------- |
@@ -115,7 +115,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 💾 SSD M.2
+### SSD M.2
 
 |                  |                                  |
 | ---------------- | -------------------------------- |
@@ -138,7 +138,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 📦 Boîtier
+### Boîtier
 
 |                  |                                     |
 | ---------------- | ----------------------------------- |
@@ -161,7 +161,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### ⚡ Alimentation
+### Alimentation
 
 |                  |                                   |
 | ---------------- | --------------------------------- |
@@ -182,7 +182,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 💿 Système d'exploitation
+### Système d'exploitation
 
 |                  |                                                  |
 | ---------------- | ------------------------------------------------ |
@@ -191,7 +191,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🗄️ Disque dur
+### Disque dur
 
 |                  |                       |
 | ---------------- | --------------------- |
@@ -212,7 +212,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🖥️ Écran
+### Écran
 
 |                  |                                         |
 | ---------------- | --------------------------------------- |
@@ -235,7 +235,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### ⌨️ Clavier
+### Clavier
 
 |                  |                               |
 | ---------------- | ----------------------------- |
@@ -256,7 +256,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🖱️ Souris
+### Souris
 
 |                  |                           |
 | ---------------- | ------------------------- |
@@ -277,7 +277,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🧵 Tapis de souris
+### Tapis de souris
 
 |                  |                  |
 | ---------------- | ---------------- |
@@ -295,7 +295,7 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🎮 Manette
+### Manette
 
 |                  |                                              |
 | ---------------- | -------------------------------------------- |
@@ -304,44 +304,9 @@ Référence croisée : **mon matériel réellement acheté** (specs, prix) ↔ *
 
 ---
 
-### 🔌 Accessoire
+### Accessoire
 
 |                  |                              |
 | ---------------- | ---------------------------- |
 | **Ma référence** | Belkin multiprise parafoudre |
 | **Prix**         | 29,99 € · Qté 1              |
-
----
-
-## Légende match 3D
-
-- ✅ **Match exact/quasi exact** — même marque et référence trouvée sur Sketchfab
-- 🔶 **Approximatif** — même famille de produit, à adapter (texture, logo, génération)
-- ❌ **À chercher** — pas encore de recherche ciblée effectuée, ou rien de pertinent trouvé
-
-## Modèles 3D — état
-
-Sources brutes dans `3D/` (**hors dépôt**, `.gitignore`) → retenus/optimisés dans `public/assets/models/` (versionnés). Recherche détaillée (pistes, licences) : [`docs/3d-models.md`](3d-models.md).
-
-| Composant       | Fichier source `3D/`                                  | En prod `public/assets/models/` | Statut                              |
-| --------------- | ----------------------------------------------------- | ------------------------------- | ----------------------------------- |
-| Carte graphique | `nvidia_geforce_rtx_3090.glb`                         | `gpu_rtx3090.glb`               | ✅ en prod (approx. RTX 5080)       |
-| Processeur      | (extrait du zip)                                      | `cpu_ryzen9_9950x3d.glb`        | ✅ en prod (match exact)            |
-| Mémoire         | (converti FBX→GLB)                                    | `ram_trident_z.glb`             | ✅ en prod (Trident Z DDR4)         |
-| Watercooling    | `Meshy_AI_RGB_Triple_Fan_Liquid_…texture.glb`         | `watercooling_rog_ryuo.glb`     | ✅ copié — page en cours            |
-| SSD M.2         | `m.2_nvme_ssd_samsung_990_pro_1tb_3d_model.glb`       | —                               | ⬇️ à optimiser                      |
-| Disque dur      | `wd_green_1tb_hard_disk_hdd.glb`                      | —                               | ⬇️ approx. WD Green                 |
-| Carte mère      | `asus_strix_b-550-f_gaming_motherboard_realistic.glb` | —                               | ⚠️ **111 Mo** — à décimer fortement |
-| Alimentation    | `psu_power_supply_unit.glb`                           | —                               | ⬇️ générique                        |
-| Boîtier         | `custom_gaming_pc_fbx_file.glb` (PC complet, 70 Mo)   | —                               | ⬇️ pour la vue éclatée (hub)        |
-| Écran           | `acer_monitor.glb`                                    | —                               | ⬇️ approx. Acer plat                |
-| Clavier         | `gaming_keyboard.glb`                                 | —                               | ⬇️ générique                        |
-| Souris          | `my_mouse.glb`                                        | —                               | ⬇️ générique                        |
-| Manette         | `xbox_controller.glb`                                 | —                               | ⬇️ Xbox                             |
-
-## Notes
-
-- **2 écrans Iiyama Red Eagle** → confirme l'idée "setup dual-monitor côte à côte" du brief pour la page Écran.
-- **2× SSD Samsung 990 EVO Plus 2 To** = 4 To de stockage rapide NVMe, en plus des 8 To du HDD Seagate → bon argument pour l'idée "convertisseur Go/To fun" de la page Stockage.
-- Pas de casque-micro ni de carte d'extension dans cette config — sections à laisser vides/masquées sur le site plutôt que d'inventer du contenu.
-- Recherche 3D détaillée (stratégie, pistes non retenues, todo) : [`docs/3d-models.md`](3d-models.md). Ce fichier-ci (`config.md`) est la référence croisée config ↔ modèles à jour.

@@ -21,13 +21,17 @@ npm-debug.log*
 # OS
 .DS_Store
 
-# sources 3D brutes (zips Sketchfab ~45 Mo, re-téléchargeables — les .glb
-# retenus sont versionnés dans public/assets/models/)
+# sources 3D et captures brutes, jamais publiées
 3D/
+img/
 
-# caches python des skills
+# caches python
 __pycache__/
 
-# skills Claude (disponibles globalement dans ~/.claude/skills, inutile de les
-# versionner dans le repo — 3 Mo de fichiers vendorés)
+# outils locaux
 .claude/
+CLAUDE.md
+
+# tests navigateur
+test-results
+playwright-report

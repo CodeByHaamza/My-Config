@@ -2,11 +2,13 @@ dist
 node_modules
 package-lock.json
 
-# vendored skill + verbatim source doc — not ours to reformat
+# documents d origine, gardes tels quels
 .claude/
-docs/brief-rig-showcase.html
+docs/archives/
 
 # assets bruts téléchargés (pages NVIDIA sauvegardées, modèles 3D, images)
 img/
 3D/
 public/assets/
+public/draco/
+public/og/
