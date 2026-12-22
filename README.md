@@ -151,7 +151,7 @@ flowchart LR
 
 - **Les modèles sont du code.** Un script par pièce, aux dimensions réelles. Tout est
   à la même échelle, donc la carte graphique rentre vraiment dans le boîtier.
-- **Léger malgré la 3D.** 106 Ko de JavaScript compressé au premier chargement, et
+- **Léger malgré la 3D.** 115 Ko de code et de styles au premier chargement, et
   282 Ko pour le plus gros modèle. Le build échoue si une page dépasse son budget.
 - **Pour tout le monde.** Au téléphone, sans WebGL ou avec les animations réduites,
   des images fixes prennent le relais. Le site se parcourt aussi au clavier.

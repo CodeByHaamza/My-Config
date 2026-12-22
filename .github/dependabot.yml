@@ -1,3 +1,4 @@
+# Une proposition groupée par mois et par famille, pas une par paquet.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -11,7 +12,14 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Node suit .nvmrc : on change de version majeure à la main.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
