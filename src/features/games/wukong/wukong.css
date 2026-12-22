@@ -1,0 +1,31 @@
+.wk {
+  --accent: #e0b354;
+  background: #0c0907;
+  color: #f0e4cd;
+  font-family: 'Cormorant SC', serif;
+  font-weight: 500;
+}
+
+.wk h2 {
+  font-size: clamp(3rem, 7vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.wk-name {
+  position: absolute;
+  top: 9vh;
+  left: 6vw;
+  font-family: 'Ma Shan Zheng', serif;
+  font-size: clamp(8rem, 25vh, 17rem);
+  line-height: 0.95;
+  color: rgb(224 179 84 / 0.2);
+  writing-mode: vertical-rl;
+}
+
+.wk-paper {
+  color: #1a120b;
+  background:
+    radial-gradient(60% 50% at 90% 10%, rgb(120 80 30 / 0.22), transparent),
+    radial-gradient(50% 60% at 0 100%, rgb(120 80 30 / 0.28), transparent), #e2d3b1;
+}

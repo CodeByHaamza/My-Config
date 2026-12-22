@@ -1,0 +1,126 @@
+.cp {
+  --accent: #fcee0a;
+  background: #fcee0a;
+  color: #0a0a0c;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.cp h2 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.cp-cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+.cp-cut-s {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+/* La ville passe du jour à la nuit par tranches décalées. */
+.cp-slice {
+  --go: clamp(0, (var(--p, 0) - var(--d)) * 3.2, 1);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc(var(--i) * 10%) 0 calc(90% - var(--i) * 10% - 0.2%) 0);
+  transform: translateX(calc((1 - var(--go)) * var(--s) * 102%));
+}
+
+.cp-scan {
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.cp-glitch {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 62% 40%;
+  mix-blend-mode: multiply;
+  animation: cp-glitch 5.5s steps(1) infinite;
+  opacity: 0;
+}
+
+.cp-glitch:nth-of-type(2) {
+  animation-delay: -5.42s;
+  animation-direction: reverse;
+}
+
+@keyframes cp-glitch {
+  0%,
+  91% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 1;
+    clip-path: inset(18% 0 61% 0);
+    transform: translateX(-4%);
+    filter: hue-rotate(140deg) saturate(3);
+  }
+  94% {
+    opacity: 1;
+    clip-path: inset(52% 0 34% 0);
+    transform: translateX(6%);
+    filter: hue-rotate(-70deg) saturate(4);
+  }
+  96% {
+    opacity: 1;
+    clip-path: inset(36% 0 58% 0);
+    transform: translateX(-8%);
+    filter: invert(1);
+  }
+  98% {
+    opacity: 1;
+    clip-path: inset(70% 0 8% 0);
+    transform: translateX(3%);
+    filter: hue-rotate(200deg) saturate(3);
+  }
+}
+
+.cp-range {
+  appearance: none;
+  height: 28px;
+  background: repeating-linear-gradient(90deg, #0a0a0c 0 2px, transparent 2px 12px);
+  cursor: ew-resize;
+}
+
+.cp-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 40px;
+  background: #ff003c;
+}
+
+.cp-range::-moz-range-thumb {
+  width: 14px;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: #ff003c;
+}
+
+.cp-caret::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: cp-blink 1s steps(2) infinite;
+}
+
+@keyframes cp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Brèche réussie : la page entière change de main. */
+.cp[data-breach='3'] {
+  background: #02d7f2;
+  transition: background 0.4s steps(3);
+}
