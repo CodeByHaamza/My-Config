@@ -67,7 +67,7 @@ export const DEVICES = {
     acts: [
       {
         at: [0.17, 0.4],
-        title: '96 touches, aucun compromis',
+        title: 'Format 96 %, aucun compromis',
         text: 'Le pavé numérique est là, les flèches aussi. Tout est juste resserré pour laisser de la place à la souris.',
       },
       {

@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+  }
+  * {
+    margin: 0;
+    box-sizing: border-box;
+  }
+  body {
+    --c: #a6ff3d;
+    width: 1200px;
+    height: 600px;
+    background: transparent;
+    color: #edf0f4;
+    font-family: Archivo;
+    font-stretch: 125%;
+  }
+  main {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #050608;
+  }
+  /* La lueur vient de la piece : elle grandit quand la piece s'ouvre. */
+  .lueur {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(46% 62% at 50% 60%, var(--c), transparent 72%);
+    opacity: calc(0.2 + var(--t, 0) * 0.2);
+  }
+  h1 {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    right: 0;
+    font-size: 156px;
+    font-weight: 850;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .piece {
+    position: absolute;
+    left: 50%;
+    top: 104px;
+    width: 750px;
+    transform: translateX(-50%);
+  }
+  .bas {
+    position: absolute;
+    left: 44px;
+    right: 44px;
+    bottom: 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .nom {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--c);
+  }
+  .genre,
+  .phrase {
+    font-size: 19px;
+    font-weight: 500;
+    font-stretch: 100%;
+    color: #c4ccd8;
+  }
+  .phrase {
+    max-width: 210px;
+    line-height: 1.35;
+    text-align: right;
+  }
+</style>
+<main>
+  <div class="lueur"></div>
+  <h1>My Config</h1>
+  <img class="piece" />
+  <div class="bas">
+    <p>
+      <span class="genre"></span><br />
+      <span class="nom"></span>
+    </p>
+    <p class="phrase">Mon PC, démontable dans le navigateur</p>
+  </div>
+</main>

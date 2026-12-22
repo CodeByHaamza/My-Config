@@ -42,3 +42,9 @@ blender -b --factory-startup -P tools/blender/rendu.py -- public/assets/models p
 La première commande construit, la seconde rend l'image d'attente (celle du
 téléphone, où la 3D ne se charge pas). Avec `0.7` à la place de `0`, elle rend la
 vue éclatée.
+
+## Refaire les animations du README
+
+`tools/blender/sequence.py` rend une pièce qui s'ouvre en trente images. Les
+scripts de `tools/readme/` en font la bannière, filment la visite et dessinent
+l'avatar. Chacun commence par la commande à lancer.

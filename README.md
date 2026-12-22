@@ -1,151 +1,191 @@
 <div align="center">
 
-# ⚡ My Config
+<a href="https://codebyhaamza.github.io/My-Config/"><img src="docs/readme/banniere.webp" width="100%" alt="My Config : la carte graphique, le processeur, le clavier, l'alimentation, la souris et la manette s'ouvrent l'un après l'autre"></a>
 
-**Portfolio interactif React + Three.js — la vitrine 3D de mon PC gaming.**
+<br>
 
-[![CI](https://github.com/HamzaKarrouchi/My-Config/actions/workflows/ci.yml/badge.svg)](https://github.com/HamzaKarrouchi/My-Config/actions/workflows/ci.yml)
-[![Deploy](https://github.com/HamzaKarrouchi/My-Config/actions/workflows/deploy.yml/badge.svg)](https://github.com/HamzaKarrouchi/My-Config/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)](package.json)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![CI](https://github.com/CodeByHaamza/My-Config/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeByHaamza/My-Config/actions/workflows/ci.yml)
+[![Site en ligne](https://img.shields.io/badge/site-en%20ligne-a6ff3d?labelColor=0b0d12)](https://codebyhaamza.github.io/My-Config/)
+[![React 19](https://img.shields.io/badge/React-19-0b0d12?logo=react)](https://react.dev)
+[![Three.js](https://img.shields.io/badge/Three.js-0b0d12?logo=threedotjs)](https://threejs.org)
+[![Blender](https://img.shields.io/badge/Blender-0b0d12?logo=blender)](docs/modeles-3d.md)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-0b0d12)](LICENSE)
+
+### [Entrer dans le PC →](https://codebyhaamza.github.io/My-Config/)
 
 </div>
 
----
+Mon vrai PC, en 3D et en pièces détachées. Chaque composant a sa page : il s'ouvre
+quand tu défiles, il t'explique à quoi il sert, puis il te laisse jouer avec.
+Autour, il y a mes périphériques, neuf jeux dans leur univers et les outils que
+j'ouvre tous les jours.
 
-Chaque pièce de mon PC (Ryzen 9 9950X3D · RTX 5080 · 32 Go DDR5), chaque périphérique et chaque jeu favori a sa propre page avec une mise en scène 3D/CSS **signature**. Voir la config complète dans [`docs/config.md`](docs/config.md).
+<div align="center">
+<a href="https://codebyhaamza.github.io/My-Config/"><img src="docs/readme/visite.webp" width="100%" alt="Visite du site : le bureau, la carte graphique qui éclate en pixels, le watercooling et le clavier"></a>
+</div>
 
-> Statut : **v2 terminée** — les 8 pages composant sont complètes et interactives (GPU, CPU, RAM, watercooling, stockage, carte mère, alimentation, boîtier) avec modèles 3D, data-viz, animations signature et vulgarisation ; transitions glitch entre pages, nav de sections, parallaxe. Travail sur la branche `develop`, **pas encore déployé** (voir [`TODO.md`](TODO.md) § Déploiement).
+|       38 pages        |              15 modèles 3D              |            167 tests            |          0 traceur           |
+| :-------------------: | :-------------------------------------: | :-----------------------------: | :--------------------------: |
+| dont 32 avec une démo | construits par script, aucun téléchargé | dont 79 dans un vrai navigateur | ni cookie, ni compte à créer |
 
-## Sommaire
+## L'histoire
 
-- [Démarrage rapide](#démarrage-rapide)
-- [Scripts](#scripts)
-- [Concept](#concept)
-- [Stack technique](#stack-technique)
-- [Structure du projet](#structure-du-projet)
-- [Direction artistique](#direction-artistique)
-- [Roadmap](#roadmap)
-- [Qualité & CI/CD](#qualité--cicd)
-- [Documentation](#documentation)
+<img src="docs/readme/avatar.svg" align="left" width="150" alt="La photo de profil GitHub de Hamza, entourée d'un anneau de couleurs qui tourne">
 
-## Démarrage rapide
+Je veux un PC depuis le collège. À l'époque, je cherchais des configs entières qui
+coûtaient moins cher que mon processeur d'aujourd'hui. Je n'avais pas les moyens,
+alors j'ai appris à quoi sert chaque pièce.
 
-```bash
+Maintenant qu'il est monté, une fiche technique ne lui rendait pas justice. Ce site
+le montre comme je le vois : une pièce noire, éclairée par la machine.
+
+**Hamza** · [GitHub](https://github.com/CodeByHaamza) · [Portfolio](https://codebyhaamza.github.io) · [Ma config complète](docs/config.md)
+
+<br clear="left">
+
+## Sous la vitre
+
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/gpu/"><img src="public/og/composants-gpu.jpg" width="220" alt="Carte graphique"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/gpu/">Carte graphique</a></b><br><sub>RTX 5080. Elle se démonte, et le ray tracing se compare en glissant.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/cpu/"><img src="public/og/composants-cpu.jpg" width="220" alt="Processeur"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/cpu/">Processeur</a></b><br><sub>Ryzen 9 9950X3D. Seize cœurs contre un seul, sous tes yeux.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/ram/"><img src="public/og/composants-ram.jpg" width="220" alt="Mémoire"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/ram/">Mémoire</a></b><br><sub>32 Go de DDR5. Remplis-la jusqu'à ce que ça déborde.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/watercooling/"><img src="public/og/composants-watercooling.jpg" width="220" alt="Watercooling"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/watercooling/">Watercooling</a></b><br><sub>ROG Ryuo IV. Son écran se personnalise, le liquide circule.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/stockage/"><img src="public/og/composants-stockage.jpg" width="220" alt="Stockage"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/stockage/">Stockage</a></b><br><sub>12 To. Le SSD et le disque dur font la course.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/carte-mere/"><img src="public/og/composants-carte-mere.jpg" width="220" alt="Carte mère"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/carte-mere/">Carte mère</a></b><br><sub>B850 AORUS ELITE. Tout vient se brancher dessus.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/alimentation/"><img src="public/og/composants-alimentation.jpg" width="220" alt="Alimentation"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/alimentation/">Alimentation</a></b><br><sub>ROG Strix 1000P. Suis les watts jusqu'aux pièces.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/composants/boitier/"><img src="public/og/composants-boitier.jpg" width="220" alt="Boîtier"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/composants/boitier/">Boîtier</a></b><br><sub>Shadow Base 800 FX. L'air circule, et tout rentre pour de vrai.</sub></td>
+</tr>
+</table>
+
+## Sous les mains
+
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/peripheriques/ecrans/"><img src="public/og/peripheriques-ecrans.jpg" width="220" alt="Écrans"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/peripheriques/ecrans/">Écrans</a></b><br><sub>Deux 27 pouces 4K à 144 Hz.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/peripheriques/clavier/"><img src="public/og/peripheriques-clavier.jpg" width="220" alt="Clavier"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/peripheriques/clavier/">Clavier</a></b><br><sub>ROG Azoth 96 HE. Tape sur le tien, il suit.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/peripheriques/souris/"><img src="public/og/peripheriques-souris.jpg" width="220" alt="Souris"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/peripheriques/souris/">Souris</a></b><br><sub>G502 X Plus, et de quoi tester les DPI.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/peripheriques/manette/"><img src="public/og/peripheriques-manette.jpg" width="220" alt="Manette"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/peripheriques/manette/">Manette</a></b><br><sub>Branche la tienne : elle s'affiche à l'écran.</sub></td>
+</tr>
+</table>
+
+## À l'écran
+
+Chaque jeu garde ses vraies images, servies par Steam. Les mini-jeux, eux, sont
+inventés pour le site.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/cyberpunk-2077/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878" width="300" alt="Cyberpunk 2077"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/cyberpunk-2077/">Cyberpunk 2077</a></b><br><sub>Pirate Night City.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/persona-3-reload/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2161700/header.jpg?t=1764776430" width="300" alt="Persona 3 Reload"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/persona-3-reload/">Persona 3 Reload</a></b><br><sub>Pousse l'horloge jusqu'à minuit.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/persona-5-royal/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg?t=1783356822" width="300" alt="Persona 5 Royal"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/persona-5-royal/">Persona 5 Royal</a></b><br><sub>Envoie ta carte de visite.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/resident-evil-4/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg?t=1772502922" width="300" alt="Resident Evil 4"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/resident-evil-4/">Resident Evil 4</a></b><br><sub>Range la mallette.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/portal-2/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113" width="300" alt="Portal 2"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/portal-2/">Portal 2</a></b><br><sub>Pense avec des portails.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/black-myth-wukong/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605" width="300" alt="Black Myth: Wukong"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/black-myth-wukong/">Black Myth: Wukong</a></b><br><sub>Déploie le bâton jusqu'au ciel.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/bleach-rebirth-of-souls/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1689620/header.jpg?t=1765454766" width="300" alt="Bleach Rebirth of Souls"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/bleach-rebirth-of-souls/">Bleach Rebirth of Souls</a></b><br><sub>Tranche l'écran en deux.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/lethal-company/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1775380053" width="300" alt="Lethal Company"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/lethal-company/">Lethal Company</a></b><br><sub>Atteins le quota, si tu peux.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/megabonk/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405340/d06cb39a82a703e42541085fc61b42d80904b3f8/header.jpg?t=1797631950" width="300" alt="Megabonk"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/megabonk/">Megabonk</a></b><br><sub>Survis à la horde.</sub></td>
+</tr>
+</table>
+
+## En arrière-plan
+
+<table>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/vscode/"><img src="public/og/logiciels-vscode.jpg" width="220" alt="VS Code"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/vscode/">VS Code</a></b><br><sub>Tape n'importe quoi, le code s'écrit.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/docker/"><img src="public/og/logiciels-docker.jpg" width="220" alt="Docker"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/docker/">Docker</a></b><br><sub>Monte la pile, lance-la dans l'ordre.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/github/"><img src="public/og/logiciels-github.jpg" width="220" alt="Git et GitHub"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/github/">Git et GitHub</a></b><br><sub>Branche, commite, fusionne.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/terminal/"><img src="public/og/logiciels-terminal.jpg" width="220" alt="Terminal"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/terminal/">Terminal</a></b><br><sub>Visite le site sans souris.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/blender/"><img src="public/og/logiciels-blender.jpg" width="220" alt="Blender"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/blender/">Blender</a></b><br><sub>L'atelier où les modèles sont nés.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/obsidian/"><img src="public/og/logiciels-obsidian.jpg" width="220" alt="Obsidian"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/obsidian/">Obsidian</a></b><br><sub>Le site entier, en graphe.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/vlc/"><img src="public/og/logiciels-vlc.jpg" width="220" alt="VLC"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/vlc/">VLC</a></b><br><sub>Il lit tes propres fichiers.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/steam/"><img src="public/og/logiciels-steam.jpg" width="220" alt="Steam"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/steam/">Steam</a></b><br><sub>À quoi on joue ce soir ?</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/opera-gx/"><img src="public/og/logiciels-opera-gx.jpg" width="220" alt="Opera GX"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/opera-gx/">Opera GX</a></b><br><sub>Serre la vis aux onglets.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/discord/"><img src="public/og/logiciels-discord.jpg" width="220" alt="Discord"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/discord/">Discord</a></b><br><sub>Une table de sons pour le vocal.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/logiciels/langages/"><img src="public/og/logiciels-langages.jpg" width="220" alt="Langages"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/logiciels/langages/">Langages</a></b><br><sub>Une sonde, douze accents.</sub></td>
+<td width="25%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/profil/"><img src="public/og/profil.jpg" width="220" alt="Et moi"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/profil/">Et moi</a></b><br><sub>Pourquoi ce PC, et pourquoi ce site.</sub></td>
+</tr>
+</table>
+
+## Lancer le site chez toi
+
+```sh
+git clone https://github.com/CodeByHaamza/My-Config.git
+cd My-Config
 npm install
-npm run dev       # http://localhost:5173
+npm run dev
 ```
 
-## Scripts
+Il faut Node 22 ou plus. Avec Docker, c'est encore plus court : `docker compose up`, puis
+<http://localhost:8080>.
 
-| Commande               | Effet                                |
-| ---------------------- | ------------------------------------ |
-| `npm run dev`          | Serveur de dev Vite avec HMR         |
-| `npm run build`        | Build de production dans `dist/`     |
-| `npm run preview`      | Sert le build de production en local |
-| `npm run lint`         | ESLint sur tout le projet            |
-| `npm run format`       | Vérifie le formatage Prettier        |
-| `npm run format:write` | Applique le formatage Prettier       |
-| `npm test`             | Suite de tests Vitest                |
-| `npm run test:watch`   | Tests en mode watch                  |
+| Commande        | Ce qu'elle fait                                               |
+| --------------- | ------------------------------------------------------------- |
+| `npm run dev`   | le site, avec rechargement à chaud                            |
+| `npm test`      | 88 tests : règles des mini-jeux, données, pages               |
+| `npm run e2e`   | 79 tests dans un navigateur, sur grand écran et sur téléphone |
+| `npm run build` | le site prêt à servir, et le contrôle de son poids            |
+| `npm run og`    | refait les images de partage                                  |
 
-## Concept
+## Sous le capot
 
-4 univers navigables, chacun avec sa propre identité visuelle, reliés par une structure de page commune (hero → specs → navigation), plus une page Profil :
-
-- **⚙️ Composants internes** — CPU, GPU, RAM, watercooling, stockage, carte mère, alim, boîtier
-- **🖱️ Périphériques** — écran, clavier, souris, manette, tapis
-- **🎮 Jeux** — bibliothèque Steam, avec une ambiance dédiée par jeu (Cyberpunk 2077 = néon, Red Dead 2 = western, RE Village = horreur)
-- **💿 Logiciels** — section extensible (Windows 11, VS Code, Unity, Blender...)
-
-Chaque page a une **idée signature** (l'effet "waouh" principal) + des affichages secondaires. Détail complet : [`docs/brief-rig-showcase.html`](docs/brief-rig-showcase.html).
-
-## Stack technique
-
-| Techno                   | Rôle                                          |
-| ------------------------ | --------------------------------------------- |
-| React 19 + Vite          | Structure, routing, composants                |
-| React Router 7           | Navigation entre univers/pages                |
-| Tailwind CSS 4           | Styling, effets RGB, parallaxe                |
-| React Three Fiber + drei | Three.js en React (modèles 3D `.glb`, scènes) |
-| Framer Motion            | Fondu entre routes (`AnimatePresence`)        |
-| Recharts                 | Graphiques (FPS, benchmarks CPU)              |
-| react-compare-slider     | Comparateur RTX ON/OFF (avant/après)          |
-| Vitest + Testing Library | Tests unitaires/composants                    |
-| ESLint + Prettier        | Qualité et cohérence du code                  |
-| GitHub Actions           | CI (lint/test/build) + CD (Vercel)            |
-| Vercel                   | Déploiement (à configurer)                    |
-
-Toutes les dépendances sont installées. Effets maison notables : transition
-« glitch » entre pages ([`GlitchTransition`](src/components/GlitchTransition.jsx)),
-tooltips de vulgarisation ([`TermTip`](src/components/TermTip.jsx) +
-[`glossaire.js`](src/data/glossaire.js)), nav de sections collante, prix animé
-« guichet », parallaxe souris.
-
-## Structure du projet
-
-```
-my-config/
-├── .github/workflows/       # CI (ci.yml) + déploiement (deploy.yml, main only)
-├── data/config.json          # Ma config PC réelle (source unique des specs)
-├── docs/                     # config.md, 3d-models.md, brief, sources RTX/FPS
-├── public/assets/            # models/*.glb, images/rtx + covers (jaquettes)
-├── src/
-│   ├── components/           # Réutilisables : Navbar, GlowCard, SpecCard,
-│   │                         #   GameSelect, TermTip, PageNav, SectionNav,
-│   │                         #   *Model3D, GlitchTransition, PriceRoll…
-│   ├── pages/
-│   │   └── components/       # GpuPage, CpuPage, RamPage (+ tests) + hub
-│   ├── hooks/                # useIsMobile, usePrefersReducedMotion, parallax
-│   ├── themes/               # 1 thème CSS par univers
-│   └── data/                 # gpu.js, cpu.js, ram.js, glossaire.js,
-│                             #   components.js (ordre + icônes), config.json
-├── CREDITS.md               # Attribution assets 3D / images / polices
-└── CLAUDE.md                # Contexte/conventions pour Claude Code
+```mermaid
+flowchart LR
+  B[Scripts Python] -->|Blender| M[15 modèles .glb]
+  M --> S[React et Three.js]
+  D[Plan du site] --> S
+  S --> P[38 pages HTML prêtes]
+  P --> T{{Tests}}
+  T -->|tout est vert| G[GitHub Pages]
 ```
 
-Convention : composants React en **PascalCase** (`GpuPage.jsx`), assets/médias en **snake_case** (`gpu_rtx3090.glb`). Desktop charge la 3D complète (lazy), mobile bascule sur CSS léger via `useIsMobile()`.
+- **Les modèles sont du code.** Un script par pièce, aux dimensions réelles. Tout est
+  à la même échelle, donc la carte graphique rentre vraiment dans le boîtier.
+- **Léger malgré la 3D.** 106 Ko de JavaScript compressé au premier chargement, et
+  282 Ko pour le plus gros modèle. Le build échoue si une page dépasse son budget.
+- **Pour tout le monde.** Au téléphone, sans WebGL ou avec les animations réduites,
+  des images fixes prennent le relais. Le site se parcourt aussi au clavier.
+- **Un lien partagé montre la bonne page.** Chaque adresse a son propre fichier, son
+  titre et son image.
+- **Rien ne part sans être vérifié.** Style, tests, navigateur et image Docker passent
+  en parallèle, puis le site testé est mis en ligne tel quel.
 
-## Direction artistique
+<details>
+<summary>Où est quoi</summary>
 
-4 directions prototypées dans le brief (voir `docs/brief-rig-showcase.html`, onglet "Directions artistiques") :
+```
+src/app/        les routes, une page chargée à la fois
+src/shared/     le plan du site, la scène 3D, le menu, les petites briques
+src/features/   accueil, composants, périphériques, jeux, logiciels, profil
+tools/blender/  les scripts qui construisent les modèles
+tools/readme/   les animations de cette page
+e2e/            les tests dans un navigateur
+```
 
-- **A — Cyber Neon** : néons rose/cyan, glitch, synthwave
-- **B — Premium Dark** : minimal, sombre, accent doré, style produit haut de gamme
-- **C — RGB Gamer** : dégradés RGB animés, énergique
-- **D — Tech Blueprint** : monospace, grille blueprint, ambiance HUD
+</details>
 
-Piste retenue à trancher : socle **Premium Dark** + accents **RGB Gamer** sur les pages composants gaming.
+Pour aller plus loin : [l'architecture](docs/architecture.md),
+[les modèles 3D](docs/modeles-3d.md), [les anecdotes derrière chaque pièce](docs/anecdotes-personnelles.md)
+et [ce que j'aimerais ajouter](TODO.md).
 
-## Roadmap
+## In English
 
-- [x] **v0** — Setup React + Vite + Tailwind, Navbar, routing, `useIsMobile()`, pages vides, CI/CD, tests
-- [x] **v1** — Page GPU complète (RGB Gamer) : modèle 3D, comparateur RTX ON/OFF (captures NVIDIA), chart FPS (Recharts), vidéos, vulgarisation
-- [x] **v2** — CPU ✅ · RAM ✅ · Watercooling ✅ (simu d'eau, écran de pompe, AIO vs ventirad) · Stockage ✅ (SSD & HDD, duel, punchline liée au modèle) · Carte mère ✅ (assemblage 2D animé + communication) · Alimentation ✅ (distribution électrique interactive, jauge de réserve) · Boîtier ✅ (vitrine cliquable du build, simulateur de flux d'air, dégagements, ARGB)
-- [ ] **v3** — Périphériques + 3 premiers jeux (Cyberpunk 2077, Red Dead 2, RE Village)
-- [ ] **v3.5** — Jeux restants (DMC5, DOOM, Witcher 3) + section Logiciels
-- [x] **transverse** — Transitions glitch entre pages, nav de sections, parallaxe, page Profil (déjà en place, en avance sur la v4)
-- [ ] **v4** — Version mobile allégée finalisée, optimisation perf, **déploiement Vercel**
+My actual gaming PC, in 3D, taken apart in the browser. 38 pages: every component
+opens as you scroll, explains itself, then lets you play with it. All 15 models are
+built by Python scripts in Blender, from real dimensions. The site itself is in French.
 
-## Qualité & CI/CD
+## Crédits
 
-- **CI** (`.github/workflows/ci.yml`) — sur push `main`/`develop` et toute PR : install, lint, format check, tests, build.
-- **CD** (`.github/workflows/deploy.yml`) — sur push `main` **uniquement** : build + déploiement Vercel. Nécessite les secrets repo `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-- **Tests** — Vitest + Testing Library (`src/**/*.test.{js,jsx}`).
-
-## Documentation
-
-- [`TODO.md`](TODO.md) — suivi de tâches vivant (décisions en attente, actions à venir, détail par version)
-- [`docs/config.md`](docs/config.md) — ma config réelle, composant par composant, croisée avec les modèles 3D trouvés
-- [`docs/3d-models.md`](docs/3d-models.md) — recherche détaillée de modèles 3D (Sketchfab, licences, stratégie)
-- [`docs/brief-rig-showcase.html`](docs/brief-rig-showcase.html) — dossier complet du projet (architecture, idées par composant, directions artistiques)
-- [`CREDITS.md`](CREDITS.md) — attribution des assets tiers (modèles 3D, captures NVIDIA, jaquettes, polices)
-- [`CLAUDE.md`](CLAUDE.md) — conventions et contexte pour Claude Code
-- Skill Claude Code **[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** installé (`.claude/skills/`)
-
-## Licence
-
-[MIT](LICENSE) pour le code. Les modèles 3D listés dans `docs/3d-models.md` ont chacun leur propre licence (Sketchfab) — vérifier avant usage/téléchargement.
+Le code est sous [licence MIT](LICENSE). Les marques et les images des jeux
+appartiennent à leurs éditeurs, et aucun n'est partenaire du projet. Le détail est
+dans [CREDITS.md](CREDITS.md).
