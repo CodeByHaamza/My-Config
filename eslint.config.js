@@ -37,15 +37,20 @@ export default [
     // mutent impérativement des objets three.js dans useFrame (color, scale…),
     // ce que les règles d'immutabilité du React Compiler signalent à tort.
     files: [
-      'src/components/*Model3D.jsx',
-      'src/components/ModelViewer3D.jsx',
-      'src/components/RamSticks3D.jsx',
+      'src/**/three/**/*.{js,jsx}',
+      'src/**/scenes/**/*.{js,jsx}',
+      'src/**/{Arena,StaffScene,RamSticks3D,BuildExplorer,ModelLab}.jsx',
     ],
     rules: {
       'react/no-unknown-property': 'off',
       'react-hooks/immutability': 'off',
-      // ModelViewer3D exporte aussi preloadModel (helper, pas un composant).
+      'react-hooks/refs': 'off',
+      // Certaines scènes exportent aussi des helpers (modelUrl, positions…).
       'react-refresh/only-export-components': 'off',
     },
+  },
+  {
+    files: ['src/app/routes.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ];

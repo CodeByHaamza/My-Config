@@ -1,0 +1,369 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+/* Direction artistique : une pièce noire, éclairée seulement par la machine.
+   Chaque page allume sa propre couleur (--accent, --accent-2), posée par
+   PageShell à partir de src/shared/siteMap.js. */
+:root {
+  --ink: #050608;
+  --panel: #0b0d11;
+  --line: rgb(255 255 255 / 0.1);
+  --text: #edf0f4;
+  --muted: #a2abb8;
+  --accent: #a6ff3d;
+  --accent-2: #3de0ff;
+  --accent-soft: color-mix(in oklab, var(--accent) 62%, white);
+  --accent-2-soft: color-mix(in oklab, var(--accent-2) 62%, white);
+  --accent-glow: color-mix(in oklab, var(--accent) 38%, transparent);
+}
+
+/* Les couleurs dérivées doivent être recalculées là où --accent change. */
+.accent-scope {
+  --accent-soft: color-mix(in oklab, var(--accent) 62%, white);
+  --accent-2-soft: color-mix(in oklab, var(--accent-2) 62%, white);
+  --accent-glow: color-mix(in oklab, var(--accent) 38%, transparent);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-soft: var(--accent-2-soft);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scrollbar-color: #2a2f38 var(--ink);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Titres : Archivo poussé au maximum de sa largeur. */
+  .font-display {
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap-style: balance;
+  }
+}
+
+/* Étiquettes techniques, chiffres et compteurs. */
+.font-money,
+.font-tech {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Scène éclatée (PartHero) ───────────────────────────────────────────── */
+/* --p : avancement du défilement dans la scène, de 0 à 1. */
+.hero-floor {
+  background: radial-gradient(
+    55% 60% at 50% 58%,
+    color-mix(in oklab, var(--accent) 17%, transparent),
+    transparent 70%
+  );
+}
+
+/* ── Transition entre pages ─────────────────────────────────────────────── */
+@keyframes shutter-up {
+  0%,
+  38% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes shutter-word {
+  0% {
+    opacity: 0;
+    transform: scaleX(1.5);
+  }
+  28%,
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes shutter-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+.shutter {
+  animation: shutter-gone 0s linear 1s forwards;
+}
+
+.shutter > i {
+  flex: 1;
+  background: var(--ink);
+  transform-origin: top;
+  animation: shutter-up 0.8s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.shutter-word {
+  animation: shutter-word 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Animations d'apparition ────────────────────────────────────────────── */
+/* Au scroll (composant Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ouverture des menus déroulants (GameSelect) */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.2s ease-out both;
+}
+
+/* Respiration RGB (aperçu mobile du customiseur) */
+@keyframes ram-breathe {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Rotation des ventilateurs du boîtier (CaseShowcase / AirflowSim) */
+@keyframes case-fan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Remplissage des barres de dégagement (ClearanceChecker) */
+@keyframes clearance-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--target-w);
+  }
+}
+
+/* Au chargement (heros) — à échelonner via animation-delay */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Tooltips de vulgarisation (TermTip.jsx) ────────────────────────────── */
+.term-tip {
+  position: relative;
+  display: inline-block;
+}
+
+.term-trigger {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: help;
+  border-bottom: 1px dotted var(--accent);
+}
+
+.term-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.term-panel {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(290px, 80vw);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 15, 22, 0.97);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  transition:
+    opacity 0.15s ease-out,
+    visibility 0.15s;
+}
+
+.term-tip:hover .term-panel,
+.term-tip:focus-within .term-panel {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Au téléphone, la bulle devient un bandeau en bas de l'écran : jamais coupée. */
+@media (max-width: 47.99rem) {
+  .term-panel {
+    position: fixed;
+    inset: auto 12px 12px;
+    width: auto;
+    padding: 16px 18px;
+    font-size: 0.95rem;
+    transform: none;
+  }
+}
+
+/* Un tableau ignore la largeur de 1 px que lui donne sr-only. */
+table.sr-only {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Logiciels ──────────────────────────────────────────────────────────── */
+.code-plain {
+  color: #d8e2f2;
+}
+.code-comment {
+  color: #7d8ba1;
+}
+.code-string {
+  color: #a6e08a;
+}
+.code-number {
+  color: #ffb86b;
+}
+.code-keyword {
+  color: #ff8fb8;
+}
+.code-call {
+  color: #7cc7ff;
+}
+
+.code-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  animation: caret 1s steps(2) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.git-edge {
+  fill: none;
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  animation: git-edge 0.5s ease-out both;
+}
+
+@keyframes git-edge {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.git-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: git-dot 0.45s 0.25s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+
+@keyframes git-dot {
+  from {
+    transform: scale(0);
+  }
+}
+
+.pad-flash {
+  animation: pad-flash 0.6s ease-out forwards;
+}
+
+@keyframes pad-flash {
+  to {
+    opacity: 0;
+  }
+}

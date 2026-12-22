@@ -1,4 +1,9 @@
+import { vi } from 'vitest';
 import '@testing-library/jest-dom/vitest';
+
+// jsdom n'a pas de WebGL : on fait comme si, et chaque test remplace sa scène 3D.
+vi.mock('@/shared/three/webgl.js', () => ({ hasWebGL: () => true }));
+vi.mock('@/features/hardware/scenes/BuildStage.jsx', () => ({ default: () => null }));
 
 // jsdom n'implémente ni matchMedia (useIsMobile, usePrefersReducedMotion)
 // ni ResizeObserver (Recharts ResponsiveContainer) : stubs minimaux.
