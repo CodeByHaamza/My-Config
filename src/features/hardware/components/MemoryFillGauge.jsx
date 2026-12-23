@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { memoryItems, RAM_TOTAL_MB } from '@/features/hardware/data/ram.js';
+import { rounded } from '@/shared/lib/format.js';
 
 // « Que tient-on dans 32 Go ? » — le visiteur active des applis, la jauge de
 // 32 Go se remplit. Vulgarise la quantité de mémoire de façon ludique.
 function formatGo(mb) {
-  return (mb / 1024).toFixed(1).replace('.0', '');
+  return rounded(mb / 1024, 1);
 }
 
 export default function MemoryFillGauge() {

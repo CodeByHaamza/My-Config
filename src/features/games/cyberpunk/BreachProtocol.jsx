@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BUFFER, DAEMONS, canPick, choose, createGrid, isUploaded, start } from './breach.js';
+import { decimal } from '@/shared/lib/format.js';
 
 const TIME = 45;
 
@@ -42,7 +43,7 @@ export default function BreachProtocol({ onBreach }) {
           <div className="mb-4 flex items-center justify-between gap-6 text-lg font-bold">
             <span>Matrice de code</span>
             <span className="tabular-nums" aria-label="Temps restant">
-              {left.toFixed(1).replace('.', ',')} s
+              {decimal(left, 1)} s
             </span>
           </div>
           <div className="mb-4 h-1.5 bg-[#fcee0a]/15">

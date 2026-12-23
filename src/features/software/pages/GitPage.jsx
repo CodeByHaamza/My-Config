@@ -3,7 +3,7 @@ import SoftPage from '../SoftPage.jsx';
 import { branch, checkout, commit, isMerged, merge, newRepo } from '../logic/gitgraph.js';
 
 const COLORS = ['#f05a3c', '#59d6ff', '#a6ff3d', '#ffd84d'];
-const NAMES = ['lumieres', 'mini-jeux', 'mobile'];
+const NAMES = ['lumieres', 'jeux', 'mobile'];
 const STEP = 92;
 const LANE = 74;
 

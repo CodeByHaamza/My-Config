@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { VICES, cutLetters, threat } from './ransom.js';
+import { VICES, cutLetters } from './ransom.js';
 
 function Ransom({ text, className }) {
   const letters = useMemo(() => cutLetters(text), [text]);
@@ -33,7 +33,7 @@ function Ransom({ text, className }) {
 
 export default function CallingCard() {
   const [name, setName] = useState('Ventirad d’origine');
-  const [vice, setVice] = useState('orgueil');
+  const [vice, setVice] = useState(VICES[0]);
   const [sent, setSent] = useState(false);
   const target = name.trim() || 'Personne';
 
@@ -64,7 +64,7 @@ export default function CallingCard() {
           <div className="mt-3 flex flex-wrap gap-3">
             {VICES.map((item) => (
               <button
-                key={item}
+                key={item.name}
                 type="button"
                 aria-pressed={vice === item}
                 onClick={() => {
@@ -73,7 +73,7 @@ export default function CallingCard() {
                 }}
                 className={`p5-chip ${vice === item ? 'bg-white text-black' : 'bg-black text-white'}`}
               >
-                {item}
+                {item.name}
               </button>
             ))}
           </div>
@@ -88,8 +88,8 @@ export default function CallingCard() {
           <div className="p5-card-face p5-card-front">
             <Ransom text={target} className="block text-3xl leading-[1.35] sm:text-5xl" />
             <p className="mt-6 max-w-lg text-lg leading-snug text-white sm:text-2xl">
-              Grand pécheur par {vice}. {threat(vice)} Nous allons te faire avouer tes crimes de ta
-              propre bouche.
+              Grand pécheur par {vice.name}. {vice.threat} Nous allons te faire avouer tes crimes de
+              ta propre bouche.
             </p>
             <p className="mt-5 text-lg text-black sm:text-xl">
               Les Voleurs fantômes prendront ton cœur.

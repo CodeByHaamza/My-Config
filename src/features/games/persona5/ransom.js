@@ -37,14 +37,26 @@ export function cutLetters(text) {
   });
 }
 
-export const VICES = ['orgueil', 'avarice', 'paresse', 'colère', 'gourmandise', 'envie'];
-
-export const threat = (vice) =>
-  ({
-    orgueil: 'Tu te crois au-dessus de tout le monde, et tu as oublié ceux qui t’ont porté.',
-    avarice: 'Tu entasses ce que tu prends aux autres, et tu appelles ça du mérite.',
-    paresse: 'Tu remets tout à demain, et tu laisses les autres payer pour aujourd’hui.',
-    colère: 'Tu cries pour que personne n’entende que tu as peur.',
-    gourmandise: 'Tu dévores tout ce qui passe, sans jamais demander à qui c’était.',
-    envie: 'Tu voles chez les autres ce que tu n’as pas eu le courage de construire.',
-  })[vice];
+export const VICES = [
+  {
+    name: 'orgueil',
+    threat: 'Tu te crois au-dessus de tout le monde, et tu as oublié ceux qui t’ont porté.',
+  },
+  {
+    name: 'avarice',
+    threat: 'Tu entasses ce que tu prends aux autres, et tu appelles ça du mérite.',
+  },
+  {
+    name: 'paresse',
+    threat: 'Tu remets tout à demain, et tu laisses les autres payer pour aujourd’hui.',
+  },
+  { name: 'colère', threat: 'Tu cries pour que personne n’entende que tu as peur.' },
+  {
+    name: 'gourmandise',
+    threat: 'Tu dévores tout ce qui passe, sans jamais demander à qui c’était.',
+  },
+  {
+    name: 'envie',
+    threat: 'Tu voles chez les autres ce que tu n’as pas eu le courage de construire.',
+  },
+];

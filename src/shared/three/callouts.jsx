@@ -1,4 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import LABELS from 'virtual:etiquettes';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { damp, ramp } from './math.js';
@@ -59,7 +60,7 @@ export const CalloutLayer = forwardRef(function CalloutLayer(_, ref) {
           ref={(el) => (items.current[i] = el)}
           className="font-tech absolute top-0 left-0 max-w-56 bg-black/65 px-1.5 py-0.5 text-[13px] leading-tight text-white"
         >
-          {label}
+          {LABELS[label] ?? label}
         </span>
       ))}
     </div>

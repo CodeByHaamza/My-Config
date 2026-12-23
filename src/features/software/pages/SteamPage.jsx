@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { inSentence } from '@/shared/lib/format.js';
 import SoftPage from '../SoftPage.jsx';
 import { GAMES } from '@/shared/siteMap.js';
 
@@ -82,7 +83,7 @@ export default function SteamPage() {
             className="text-lg text-white underline underline-offset-8"
             aria-live="polite"
           >
-            {game.title} : {game.pitch.toLowerCase()}
+            {game.title} : {inSentence(game.pitch)}
           </Link>
         )}
       </div>

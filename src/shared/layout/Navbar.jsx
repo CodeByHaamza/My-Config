@@ -4,6 +4,23 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import AppIcon from '@/shared/ui/AppIcon.jsx';
 import { UNIVERSES } from '@/shared/siteMap.js';
 
+// L'autre langue vit dans son propre dossier : on y va en gardant la même page.
+function LanguageLink() {
+  const { pathname, search } = useLocation();
+  const french = document.documentElement.lang !== 'en';
+  return (
+    <a
+      href={asset(french ? `/en${pathname}` : pathname) + search}
+      hrefLang={french ? 'en' : 'fr'}
+      lang={french ? 'en' : 'fr'}
+      aria-label={french ? 'Read this page in English' : 'Lire cette page en français'}
+      className="font-tech p-2 text-sm font-bold hover:text-accent"
+    >
+      {french ? 'EN' : 'FR'}
+    </a>
+  );
+}
+
 const LINKS = UNIVERSES.filter(({ path }) => path !== '/profil');
 
 function Thumb({ item }) {
@@ -56,7 +73,10 @@ function Panel({ items, open, onNavigate }) {
 
 function MobileMenu({ onClose }) {
   return (
-    <div className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-ink px-6 py-6 md:hidden">
+    <div
+      data-testid="menu-telephone"
+      className="absolute inset-x-0 top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto bg-ink px-6 py-6 md:hidden"
+    >
       {[...LINKS, UNIVERSES.at(-1)].map(({ path, title, items }) => (
         <div key={path} className="mb-6">
           <Link to={path} onClick={onClose} className="font-display text-2xl text-white uppercase">
@@ -158,29 +178,32 @@ export default function Navbar() {
             </div>
           ))}
         </div>
-        <Link
-          to="/profil"
-          aria-label="Profil"
-          className="hidden items-center gap-2 text-sm font-semibold hover:text-accent md:flex"
-        >
-          <img
-            src={asset('/assets/images/avatar.webp')}
-            alt=""
-            width="32"
-            height="32"
-            className="h-8 w-8 rounded-full ring-2 ring-white/20"
-          />
-          Hamza
-        </Link>
-        <button
-          type="button"
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          className="font-tech px-2 py-2 text-sm md:hidden"
-        >
-          {mobileOpen ? 'Fermer' : 'Menu'}
-        </button>
+        <div className="flex items-center gap-2 md:gap-5">
+          <LanguageLink />
+          <Link
+            to="/profil"
+            aria-label="Profil"
+            className="hidden items-center gap-2 text-sm font-semibold hover:text-accent md:flex"
+          >
+            <img
+              src={asset('/assets/images/avatar.webp')}
+              alt=""
+              width="32"
+              height="32"
+              className="h-8 w-8 rounded-full ring-2 ring-white/20"
+            />
+            Hamza
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            className="font-tech px-2 py-2 text-sm md:hidden"
+          >
+            {mobileOpen ? 'Fermer' : 'Menu'}
+          </button>
+        </div>
       </div>
       {mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} />}
     </nav>

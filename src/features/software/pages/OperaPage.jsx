@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import SoftPage from '../SoftPage.jsx';
 import { TABS, limitTabs } from '../logic/tabs.js';
+import { rounded } from '@/shared/lib/format.js';
 
-const giga = (mb) => `${(mb / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Go`;
+const giga = (mb) => `${rounded(mb / 1000, 1)} Go`;
 
 export default function OperaPage() {
   const [limit, setLimit] = useState(1500);

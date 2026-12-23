@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { fromSlider, travel } from './dpi.js';
+import { rounded } from '@/shared/lib/format.js';
 
 const WIDTH = 3840;
 
@@ -13,17 +14,14 @@ export default function DpiLab() {
     <div className="bg-panel p-6 sm:p-10">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <p>
-          <span className="font-display block text-6xl text-white sm:text-7xl">
-            {dpi.toLocaleString('fr-FR')}
-          </span>
+          <span className="font-display block text-6xl text-white sm:text-7xl">{rounded(dpi)}</span>
           <span className="text-muted">points par pouce</span>
         </p>
         <p className="max-w-xs text-right text-muted">
-          1 cm de tapis ={' '}
-          <strong className="font-tech text-white">{px.toLocaleString('fr-FR')} pixels</strong>,{' '}
+          1 cm de tapis = <strong className="font-tech text-white">{rounded(px)} pixels</strong>,{' '}
           {screens < 1
             ? `${Math.round(screens * 100)} % d’un écran 4K`
-            : `${screens.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} écrans 4K`}
+            : `${rounded(screens, 1)} écrans 4K`}
         </p>
       </div>
       <input

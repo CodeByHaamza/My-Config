@@ -3,10 +3,10 @@
 // visuel, serveur de dev lancé : npm run og -- http://localhost:5173
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { PAGES, slug } from './pages.mjs';
+import { pagesOf, slug } from './pages.mjs';
 
 const origin = process.argv[2] ?? 'http://localhost:5173';
-const todo = PAGES.filter((page) => !page.hero);
+const todo = (await pagesOf('fr')).filter((page) => !page.hero);
 mkdirSync('public/og', { recursive: true });
 
 const browser = await chromium.launch({

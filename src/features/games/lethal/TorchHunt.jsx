@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { sceneOf } from '@/shared/gameMedia.js';
 import { BEAM, FIELD, grab, loot, newHunt, quotaFor, stepHunt } from './hunt.js';
+import { euros } from '@/shared/lib/format.js';
 
 const pct = (value, max) => `${(value / max) * 100}%`;
 
@@ -63,7 +64,7 @@ export default function TorchHunt() {
     if (!item) return;
     setItems([...hunt.current.items]);
     setBag(loot(hunt.current));
-    setMessage(`${item.name} : ${item.value.toLocaleString('fr-FR')} €`);
+    setMessage(`${item.name} : ${euros(item.value)}`);
   };
   const onKeyDown = (event) => {
     const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[
@@ -83,14 +84,8 @@ export default function TorchHunt() {
 
   const texts = {
     pret: ['Descendre', 'Des pièces de mon PC traînent dans le noir. Il y a aussi autre chose.'],
-    paye: [
-      'Jour suivant',
-      `Quota atteint : ${bag.toLocaleString('fr-FR')} €. On t’en demandera plus demain.`,
-    ],
-    vire: [
-      'Réessayer',
-      `Il manque ${(quota - bag).toLocaleString('fr-FR')} €. Ton contrat est terminé.`,
-    ],
+    paye: ['Jour suivant', `Quota atteint : ${euros(bag)}. On t’en demandera plus demain.`],
+    vire: ['Réessayer', `Il manque ${euros(quota - bag)}. Ton contrat est terminé.`],
     attrape: ['Réessayer', 'Elle a bougé pendant que tu regardais ailleurs. Butin perdu.'],
   };
 
@@ -99,7 +94,7 @@ export default function TorchHunt() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4 text-2xl">
         <p>Jour {day}</p>
         <p aria-live="polite">
-          Sac {bag.toLocaleString('fr-FR')} € / quota {quota.toLocaleString('fr-FR')} €
+          Sac {euros(bag)} / quota {euros(quota)}
         </p>
       </div>
       <div

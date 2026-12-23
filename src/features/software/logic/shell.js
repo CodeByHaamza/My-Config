@@ -1,4 +1,4 @@
-import { GAMES, HARDWARE, PERIPHERALS, SOFTWARE } from '@/shared/siteMap.js';
+import { UNIVERSES } from '@/shared/siteMap.js';
 
 // Un petit système de fichiers construit depuis le plan du site.
 const file = (item) =>
@@ -8,12 +8,18 @@ const folder = (items) =>
     items.map((item) => [`${item.id}.txt`, { text: file(item), path: item.path }]),
   );
 
+// « Périphériques » → « peripheriques »
+const plain = (title) =>
+  title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^a-z]/g, '');
+
 export const ROOT = {
-  composants: folder(HARDWARE),
-  peripheriques: folder(PERIPHERALS),
-  jeux: folder(GAMES),
-  logiciels: folder(SOFTWARE),
-  'lisez-moi.txt': { text: 'Tape « help ». Et essaie « open composants/gpu.txt ».', path: '/' },
+  ...Object.fromEntries(
+    UNIVERSES.filter(({ items }) => items).map(({ title, items }) => [plain(title), folder(items)]),
+  ),
+  'readme.txt': { text: 'Tape « help ». Et essaie « open composants/gpu.txt ».', path: '/' },
 };
 
 const isFile = (node) => typeof node?.text === 'string';
@@ -44,7 +50,7 @@ export const FETCH = [
   'CPU    Ryzen 9 9950X3D, 16 cœurs',
   'GPU    GeForce RTX 5080, 16 Go',
   'RAM    32 Go DDR5 à 6000 MHz',
-  'Disque 4 To NVMe et 8 To',
+  'SSD    4 To NVMe et 8 To',
   'Écrans 2 × 27 pouces 4K',
 ];
 

@@ -73,7 +73,7 @@ jobs:
       fail-fast: false
       matrix:
         projet: [bureau, mobile]
-        part: [1/3, 2/3, 3/3]
+        part: [1/4, 2/4, 3/4, 4/4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -103,6 +103,7 @@ jobs:
       - name: Une page, une page perdue, un modèle
         run: |
           curl -fsS http://localhost:8080/jeux/portal-2/ | grep -q "Portal 2, My Config"
+          curl -fsS http://localhost:8080/en/composants/gpu/ | grep -q "Graphics card, My Config"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nulle-part)" = 404
           curl -fsSI http://localhost:8080/assets/models/gpu_rtx5080.glb | grep -qi "200 OK"
 

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { capacityUnits, CAPACITY_GB } from '@/features/hardware/data/storage.js';
 import { usePrefersReducedMotion } from '@/shared/hooks/usePrefersReducedMotion.js';
+import { decimal, inSentence, rounded } from '@/shared/lib/format.js';
 
 // « Que tient-on dans 12 To ? » — on choisit une unité (jeux, films, photos,
 // musiques) et le compteur convertit, avec une grille d'icônes illustrative.
 function formatCount(n) {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace('.', ',')} M`;
-  if (n >= 10_000) return `${Math.round(n / 1000)} 000`;
-  return new Intl.NumberFormat('fr-FR').format(n);
+  if (n >= 1_000_000) return `${decimal(n / 1_000_000, 1)} M`;
+  if (n >= 10_000) return rounded(Math.round(n / 1000) * 1000);
+  return rounded(n);
 }
 
 const GRID = 48; // icônes affichées (échantillon illustratif)
@@ -62,7 +63,7 @@ export default function CapacityConverter() {
             {formatCount(reducedMotion ? total : shown)}
           </p>
           <p className="mt-1 text-sm font-semibold text-muted">
-            {unit.label.toLowerCase()} dans nos 12 To
+            {inSentence(unit.label)} dans nos 12 To
           </p>
           <p className="mt-2 text-xs text-slate-400">
             (≈ {unit.unitGb >= 1 ? `${unit.unitGb} Go` : `${unit.unitGb * 1000} Mo`} par{' '}

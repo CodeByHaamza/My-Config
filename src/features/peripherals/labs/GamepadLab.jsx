@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { deadzone, useGamepad } from '../useGamepad.js';
+import { decimal } from '@/shared/lib/format.js';
 
 const LABELS = [
   'A',
@@ -39,7 +40,7 @@ function Stick({ dot, value, label }) {
   );
 }
 
-const format = (n) => n.toFixed(2).replace('.', ',');
+const format = (n) => decimal(n, 2);
 
 export default function GamepadLab() {
   const { pad, name } = useGamepad();

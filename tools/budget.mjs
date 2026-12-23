@@ -4,15 +4,17 @@ import { gzipSync } from 'node:zlib';
 
 const kb = (bytes) => Math.round(bytes / 1024);
 const gz = (file) => gzipSync(readFileSync(file)).length;
-const html = readFileSync('dist/index.html', 'utf8');
-const first = [...html.matchAll(/(?:src|href)="[^"]*?(assets\/[^"]+\.(?:js|css))"/g)].map(
-  (m) => m[1],
-);
+// Ce que la première page télécharge, dans une langue.
+const firstLoad = (page) =>
+  [...readFileSync(page, 'utf8').matchAll(/(?:src|href)="[^"]*?(assets\/[^"]+\.(?:js|css))"/g)]
+    .map(([, file]) => gz(`dist/${file}`))
+    .reduce((sum, size) => sum + size, 0);
 const chunks = readdirSync('dist/assets').filter((f) => f.endsWith('.js'));
 const models = readdirSync('dist/assets/models');
 
 const checks = [
-  ['Premier chargement (JS et CSS)', first.reduce((sum, f) => sum + gz(`dist/${f}`), 0), 150],
+  ['Premier chargement (JS et CSS)', firstLoad('dist/index.html'), 150],
+  ['Premier chargement en anglais', firstLoad('dist/en/index.html'), 150],
   ['Plus gros morceau JS', Math.max(...chunks.map((f) => gz(`dist/assets/${f}`))), 260],
   [
     'Plus gros modèle 3D',

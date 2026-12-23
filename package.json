@@ -3,10 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mon PC en 3D, démontable pièce par pièce : 38 pages en React et Three.js.",
+  "description": "Mon PC en 3D, démontable pièce par pièce : 41 pages en React et Three.js.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node tools/prerender.mjs && node tools/budget.mjs",
+    "dev:en": "vite --mode en --open /en/",
+    "build": "node tools/build.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --check .",

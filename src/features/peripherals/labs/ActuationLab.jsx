@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { decimal } from '@/shared/lib/format.js';
 
 const TRAVEL = 3.5; // course totale, en mm
 
@@ -34,7 +35,7 @@ export default function ActuationLab() {
         cap.current.style.transform = `translateY(${(s.depth / TRAVEL) * 90}px)`;
         cap.current.style.background = s.armed ? '#23262d' : 'var(--accent)';
         cap.current.style.color = s.armed ? '#fff' : 'var(--ink)';
-        readout.current.textContent = `${s.depth.toFixed(2).replace('.', ',')} mm`;
+        readout.current.textContent = `${decimal(s.depth, 2)} mm`;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -81,7 +82,7 @@ export default function ActuationLab() {
           style={{ top: `${144 + (point / TRAVEL) * 90}px` }}
         >
           <span className="font-tech absolute -top-7 right-0 bg-ink px-1.5 text-sm text-accent">
-            {point.toFixed(1).replace('.', ',')} mm
+            {decimal(point, 1)} mm
           </span>
         </div>
       </div>
