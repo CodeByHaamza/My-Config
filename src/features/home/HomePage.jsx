@@ -27,7 +27,7 @@ const STOPS = [
   {
     at: [0.68, 0.82],
     path: '/jeux',
-    title: 'Six mondes',
+    title: 'Douze mondes',
     text: 'Pirater Night City, envoyer une carte de visite aux Voleurs Fantômes, déployer le bâton de Wukong. Chaque jeu a ses règles.',
     cta: 'Choisir un jeu',
     items: GAMES,

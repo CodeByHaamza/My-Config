@@ -247,6 +247,36 @@ export const GAMES = [
     hero: MEDIA.megabonk.hero,
     thumb: MEDIA.megabonk.thumb,
   },
+  {
+    id: 'rdr2',
+    path: '/jeux/red-dead-redemption-2',
+    title: 'Red Dead Redemption 2',
+    pitch: 'Ralentis le temps, vise juste',
+    accent: '#ff3b2f',
+    cover: MEDIA.rdr2.cover,
+    hero: MEDIA.rdr2.hero,
+    thumb: MEDIA.rdr2.thumb,
+  },
+  {
+    id: 'hollow',
+    path: '/jeux/hollow-knight',
+    title: 'Hollow Knight',
+    pitch: 'Dessine la carte dans le noir',
+    accent: '#9fd0ff',
+    cover: MEDIA.hollow.cover,
+    hero: MEDIA.hollow.hero,
+    thumb: MEDIA.hollow.thumb,
+  },
+  {
+    id: 'undertale',
+    path: '/jeux/undertale',
+    title: 'Undertale',
+    pitch: 'Épargne un ventilateur',
+    accent: '#ff5b7a',
+    cover: MEDIA.undertale.cover,
+    hero: MEDIA.undertale.hero,
+    thumb: MEDIA.undertale.thumb,
+  },
 ];
 
 export const SOFTWARE = [

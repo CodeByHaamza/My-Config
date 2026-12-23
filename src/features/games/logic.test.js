@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { area, sliceRect } from './bleach/slice.js';
 import { choose, createGrid, isUploaded, start } from './cyberpunk/breach.js';
+import * as cave from './hollow/cave.js';
 import { SCRAP, grab, loot, newHunt, quotaFor, stepHunt } from './lethal/hunt.js';
 import { run } from './lethal/terminal.js';
 import { DURATION, UPGRADES, newGame, step, upgrade } from './megabonk/horde.js';
@@ -9,6 +10,8 @@ import { SHADOWS, isHoldUp, newBattle, strike } from './persona5/battle.js';
 import { cutLetters } from './persona5/ransom.js';
 import { CHAMBERS, advance, createWorld } from './portal2/physics.js';
 import { COLS, ITEMS, ROWS, canPlace, isFull, solve, usedCells } from './re4/inventory.js';
+import { FOCUS, TOTAL, fire, mark, newRange, stepRange } from './rdr2/deadeye.js';
+import * as ut from './undertale/fight.js';
 import { scoreCircle } from './wukong/circle.js';
 
 describe('Cyberpunk : casse-code', () => {
@@ -192,6 +195,95 @@ describe('Megabonk : la horde', () => {
       const before = JSON.stringify([g.stats, g.hp]);
       upgrade(g, id);
       expect(JSON.stringify([g.stats, g.hp]), id).not.toBe(before);
+    }
+  });
+});
+
+describe('Red Dead Redemption 2 : le tir', () => {
+  const run = (aiming) => {
+    const range = newRange(5);
+    for (let i = 0; i < 20000 && !range.over; i++) aiming(range, i);
+    return range;
+  };
+
+  it('laisse tomber les bouteilles qu’on ne vise pas', () => {
+    expect(run((r) => stepRange(r, 1 / 60, false))).toMatchObject({ over: true, broken: 0 });
+  });
+
+  it('permet de tout casser en marquant puis en relâchant', () => {
+    const range = run((r) => {
+      // On attend que toute la volée soit en l'air.
+      const ready = r.bottles.every((b) => b.state === 'marque' || (b.wait <= 0 && b.y < 7));
+      if (ready) for (const b of r.bottles) mark(r, b.x, b.y);
+      if (r.marks.length === r.bottles.length) fire(r);
+      stepRange(r, 1 / 60, r.marks.length > 0);
+    });
+    expect(range.broken).toBe(TOTAL);
+  });
+
+  it('tire tout seul quand le temps ralenti est épuisé', () => {
+    const range = newRange(2);
+    while (range.bottles[0].wait > -0.4) stepRange(range, 1 / 60, false);
+    expect(mark(range, range.bottles[0].x, range.bottles[0].y)).toBeTruthy();
+    for (let t = 0; t < FOCUS + 0.3; t += 1 / 60) stepRange(range, 1 / 60, true);
+    expect(range.broken).toBe(1);
+  });
+});
+
+describe('Hollow Knight : la grotte', () => {
+  it('garde les lueurs et les bancs atteignables, tous à une place différente', () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const c = cave.newCave(seed);
+      const reach = cave.distances(c.open, c.at);
+      const spots = [...c.benches, ...c.lights];
+      expect(new Set(spots).size).toBe(cave.LIGHTS + 2);
+      for (const key of spots) expect(reach.has(key)).toBe(true);
+    }
+  });
+
+  it('ne dessine la carte que sur un banc, et finit avec toutes les lueurs', () => {
+    const c = cave.newCave(3);
+    expect(c.drawn.size).toBe(0);
+    const [x, y] = cave.cellOf(c.at);
+    const [dx, dy] = c.open.has(cave.keyOf(x + 1, y)) ? [1, 0] : [0, 1];
+    expect(cave.move(c, -1, 0)).toBe(false);
+    expect(cave.move(c, dx, dy)).toBe(true);
+    expect(cave.rest(c)).toBe(false);
+    cave.move(c, -dx, -dy);
+    expect(cave.rest(c)).toBe(true);
+    expect(c.drawn.size).toBe(c.seen.size);
+    expect(c.done).toBe(false);
+    c.taken = [...c.lights];
+    cave.rest(c);
+    expect(c.done).toBe(true);
+  });
+});
+
+describe('Undertale : le ventilateur', () => {
+  const act = (fight, ...actions) => actions.reduce((f, a) => ut.play(f, a, 1)[0], fight);
+
+  it('ne s’épargne qu’après trois gestes différents', () => {
+    const [a, b, c] = ut.ACTS.map(({ id }) => id);
+    expect(act(ut.newFight(), a, a, a, 'epargner').end).toBeNull();
+    expect(act(ut.newFight(), a, b, c, 'epargner').end).toBe('epargne');
+  });
+
+  it('se casse aussi, et le café a une fin', () => {
+    expect(act(ut.newFight(), 'attaquer', 'attaquer', 'attaquer').end).toBe('casse');
+    const hurt = { ...ut.newFight(), hp: 4 };
+    expect(act(hurt, 'cafe', 'cafe', 'cafe')).toMatchObject({ hp: ut.MAX_HP, coffee: 0 });
+  });
+
+  it('touche un cœur immobile, au plus une fois par instant de répit', () => {
+    for (let turn = 1; turn <= 3; turn++) {
+      let hits = 0;
+      for (let seed = 1; seed <= 8; seed++) {
+        const d = ut.newDodge({ turn, acts: [] }, seed);
+        while (!ut.stepDodge(d, { x: 0, y: 0 }, 1 / 60));
+        expect(d.hits).toBeLessThan(7);
+        hits += d.hits;
+      }
+      expect(hits, `attaque ${turn}`).toBeGreaterThan(0);
     }
   });
 });

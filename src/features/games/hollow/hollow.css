@@ -1,0 +1,77 @@
+.hk {
+  --accent: #9fd0ff;
+  background: #04060d;
+  color: #dfe8fb;
+  font-family: 'Cormorant SC', serif;
+  font-weight: 500;
+}
+
+.hk h2 {
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  color: #fff;
+}
+
+.hk .hk-region h2 {
+  font-size: clamp(2.6rem, 4.6vw, 4.8rem);
+}
+
+.hk-cave {
+  mask-image: radial-gradient(75% 85% at 50% 50%, #000 72%, transparent);
+}
+
+.hk-button {
+  cursor: pointer;
+  border-block: 1px solid #dfe8fb;
+  padding: 0.5rem 1.8rem;
+  font-size: 1.4rem;
+  color: #fff;
+  transition:
+    letter-spacing 0.4s,
+    opacity 0.4s;
+}
+
+.hk-button:hover:enabled {
+  letter-spacing: 0.08em;
+}
+
+.hk-button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* La descente : chaque région déteint sur le noir qui l'entoure. */
+.hk-region {
+  background: radial-gradient(70% 60% at var(--side, 50%) 50%, var(--region), transparent);
+}
+
+.hk-region img {
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.hk-mote {
+  position: absolute;
+  bottom: -2vh;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dff1ff;
+  box-shadow: 0 0 16px 4px rgb(160 215 255 / 0.8);
+  animation: hk-rise linear infinite;
+}
+
+@keyframes hk-rise {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  20%,
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5vw, -95vh) scale(0.4);
+  }
+}

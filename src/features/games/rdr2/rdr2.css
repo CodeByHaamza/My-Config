@@ -1,0 +1,84 @@
+.rd {
+  --accent: #ff3b2f;
+  background: #c4141a;
+  color: #f7ead0;
+  font-family: 'Rye', serif;
+}
+
+.rd h2 {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #0c0404;
+}
+
+.rd-note {
+  font-family: 'Special Elite', monospace;
+}
+
+/* Le noir déchiré du bas de l'affiche. */
+.rd-torn {
+  background: #0c0404;
+  clip-path: polygon(
+    0 2.2rem,
+    6% 0.8rem,
+    13% 1.9rem,
+    21% 0.4rem,
+    30% 1.6rem,
+    38% 0.6rem,
+    47% 2rem,
+    56% 0.5rem,
+    64% 1.7rem,
+    73% 0.3rem,
+    81% 1.5rem,
+    90% 0.6rem,
+    100% 2rem,
+    100% 100%,
+    0 100%
+  );
+}
+
+.rd-torn h2 {
+  color: #ff3b2f;
+}
+
+.rd-field {
+  transition: filter 0.25s;
+}
+
+.rd-field.is-slow {
+  filter: sepia(0.95) contrast(1.35) brightness(0.92);
+}
+
+.rd-button {
+  cursor: pointer;
+  background: #c4141a;
+  padding: 0.6em 1.4em 0.45em;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: #fff;
+  transition: transform 0.2s;
+}
+
+.rd-button:hover {
+  background: #fff;
+  color: #0c0404;
+  transform: rotate(-2deg) scale(1.05);
+}
+
+/* La route : des photos prises en chemin, sépia tant qu'on ne les regarde pas. */
+.rd-photo {
+  background: #efe0bf;
+  padding: 14px 14px 0;
+  color: #1d120a;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.55);
+}
+
+.rd-photo img {
+  filter: sepia(1) contrast(0.95);
+  transition: filter 1.1s;
+}
+
+.rd-photo:hover img,
+.rd-photo.is-seen img {
+  filter: none;
+}
