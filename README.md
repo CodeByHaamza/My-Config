@@ -11,22 +11,22 @@
 [![Blender](https://img.shields.io/badge/Blender-0b0d12?logo=blender)](docs/modeles-3d.md)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-0b0d12)](LICENSE)
 
-### [Entrer dans le PC →](https://codebyhaamza.github.io/My-Config/)
+### [Entrer dans le PC →](https://codebyhaamza.github.io/My-Config/) &nbsp;·&nbsp; [In English](https://codebyhaamza.github.io/My-Config/en/)
 
 </div>
 
 Mon vrai PC, en 3D et en pièces détachées. Chaque composant a sa page : il s'ouvre
 quand tu défiles, il t'explique à quoi il sert, puis il te laisse jouer avec.
-Autour, il y a mes périphériques, neuf jeux dans leur univers et les outils que
+Autour, il y a mes périphériques, douze jeux dans leur univers et les outils que
 j'ouvre tous les jours.
 
 <div align="center">
 <a href="https://codebyhaamza.github.io/My-Config/"><img src="docs/readme/visite.webp" width="100%" alt="Visite du site : le bureau, la carte graphique qui éclate en pixels, le watercooling et le clavier"></a>
 </div>
 
-|       38 pages        |              15 modèles 3D              |            167 tests            |          0 traceur           |
-| :-------------------: | :-------------------------------------: | :-----------------------------: | :--------------------------: |
-| dont 32 avec une démo | construits par script, aucun téléchargé | dont 79 dans un vrai navigateur | ni cookie, ni compte à créer |
+|       41 pages        |              15 modèles 3D              |            272 tests             |          0 traceur           |
+| :-------------------: | :-------------------------------------: | :------------------------------: | :--------------------------: |
+| dont 35 avec une démo | construits par script, aucun téléchargé | dont 169 dans un vrai navigateur | ni cookie, ni compte à créer |
 
 ## L'histoire
 
@@ -92,6 +92,11 @@ inventés pour le site.
 <td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/lethal-company/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg?t=1775380053" width="300" alt="Lethal Company"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/lethal-company/">Lethal Company</a></b><br><sub>Atteins le quota, si tu peux.</sub></td>
 <td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/megabonk/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405340/d06cb39a82a703e42541085fc61b42d80904b3f8/header.jpg?t=1797631950" width="300" alt="Megabonk"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/megabonk/">Megabonk</a></b><br><sub>Survis à la horde.</sub></td>
 </tr>
+<tr>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/red-dead-redemption-2/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961" width="300" alt="Red Dead Redemption 2"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/red-dead-redemption-2/">Red Dead Redemption 2</a></b><br><sub>Ralentis le temps, vise juste.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/hollow-knight/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg?t=1776125684" width="300" alt="Hollow Knight"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/hollow-knight/">Hollow Knight</a></b><br><sub>Dessine la carte dans le noir.</sub></td>
+<td width="33%" valign="top"><a href="https://codebyhaamza.github.io/My-Config/jeux/undertale/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/header.jpg?t=1757349115" width="300" alt="Undertale"></a><br><b><a href="https://codebyhaamza.github.io/My-Config/jeux/undertale/">Undertale</a></b><br><sub>Épargne un ventilateur.</sub></td>
+</tr>
 </table>
 
 ## En arrière-plan
@@ -129,13 +134,14 @@ npm run dev
 Il faut Node 22 ou plus. Avec Docker, c'est encore plus court : `docker compose up`, puis
 <http://localhost:8080>.
 
-| Commande        | Ce qu'elle fait                                               |
-| --------------- | ------------------------------------------------------------- |
-| `npm run dev`   | le site, avec rechargement à chaud                            |
-| `npm test`      | 88 tests : règles des mini-jeux, données, pages               |
-| `npm run e2e`   | 79 tests dans un navigateur, sur grand écran et sur téléphone |
-| `npm run build` | le site prêt à servir, et le contrôle de son poids            |
-| `npm run og`    | refait les images de partage                                  |
+| Commande         | Ce qu'elle fait                                                |
+| ---------------- | -------------------------------------------------------------- |
+| `npm run dev`    | le site, avec rechargement à chaud                             |
+| `npm run dev:en` | le même, en anglais                                            |
+| `npm test`       | 103 tests : règles des mini-jeux, données, pages, traductions  |
+| `npm run e2e`    | 169 tests dans un navigateur, sur grand écran et sur téléphone |
+| `npm run build`  | le site prêt à servir, et le contrôle de son poids             |
+| `npm run og`     | refait les images de partage                                   |
 
 ## Sous le capot
 
@@ -144,7 +150,8 @@ flowchart LR
   B[Scripts Python] -->|Blender| M[15 modèles .glb]
   M --> S[React et Three.js]
   D[Plan du site] --> S
-  S --> P[38 pages HTML prêtes]
+  E[Dictionnaire anglais] --> S
+  S --> P[41 pages HTML, en deux langues]
   P --> T{{Tests}}
   T -->|tout est vert| G[GitHub Pages]
 ```
@@ -153,6 +160,9 @@ flowchart LR
   à la même échelle, donc la carte graphique rentre vraiment dans le boîtier.
 - **Léger malgré la 3D.** 115 Ko de code et de styles au premier chargement, et
   282 Ko pour le plus gros modèle. Le build échoue si une page dépasse son budget.
+- **Deux langues, sans rien alourdir.** Les composants sont écrits en français. Pour
+  l'anglais, la compilation remplace chaque phrase par sa traduction, et un test
+  échoue si une seule manque.
 - **Pour tout le monde.** Au téléphone, sans WebGL ou avec les animations réduites,
   des images fixes prennent le relais. Le site se parcourt aussi au clavier.
 - **Un lien partagé montre la bonne page.** Chaque adresse a son propre fichier, son
@@ -168,6 +178,7 @@ src/app/        les routes, une page chargée à la fois
 src/shared/     le plan du site, la scène 3D, le menu, les petites briques
 src/features/   accueil, composants, périphériques, jeux, logiciels, profil
 tools/blender/  les scripts qui construisent les modèles
+tools/i18n/     la version anglaise
 tools/readme/   les animations de cette page
 e2e/            les tests dans un navigateur
 ```
@@ -180,9 +191,10 @@ et [ce que j'aimerais ajouter](TODO.md).
 
 ## In English
 
-My actual gaming PC, in 3D, taken apart in the browser. 38 pages: every component
+My actual gaming PC, in 3D, taken apart in the browser. 41 pages: every component
 opens as you scroll, explains itself, then lets you play with it. All 15 models are
-built by Python scripts in Blender, from real dimensions. The site itself is in French.
+built by Python scripts in Blender, from real dimensions. The whole site is
+available in English: **[take the PC apart](https://codebyhaamza.github.io/My-Config/en/)**.
 
 ## Crédits
 

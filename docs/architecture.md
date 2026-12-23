@@ -12,8 +12,9 @@ src/
     hooks/, lib/, styles/
   features/     une famille de pages par dossier
     home/  hardware/  peripherals/  games/  software/  profile/
+  i18n/         en.json, le dictionnaire du site anglais
 e2e/            tests dans un vrai navigateur
-tools/          modèles Blender, prérendu, aperçus, budget de poids
+tools/          modèles Blender, traduction, prérendu, aperçus, budget de poids
 ```
 
 Une page de `features/` peut prendre dans `shared/`, jamais dans une autre page.
@@ -23,10 +24,25 @@ Une page de `features/` peut prendre dans `shared/`, jamais dans une autre page.
 1. Une entrée dans `src/shared/siteMap.js` : chemin, titre, couleur.
 2. Son composant, et sa ligne dans `src/app/routes.jsx`.
 3. `npm run og` pour son aperçu de partage.
+4. Ses phrases en anglais : `node tools/i18n/liste.mjs` dit lesquelles manquent.
 
 Le menu, la transition, les flèches précédent et suivant, le graphe d'Obsidian,
 le terminal, le plan de site et les tests suivent tout seuls. Un test échoue si
 le plan et les routes ne disent pas la même chose.
+
+## Les deux langues
+
+Le français est écrit directement dans les composants. Pour l'anglais,
+`tools/i18n` lit le code à la compilation, trouve chaque texte et pose à la place
+sa traduction, prise dans `src/i18n/en.json`. Le navigateur ne reçoit donc que sa
+langue. `tools/build.mjs` compile les deux en même temps ; l'anglais arrive sous
+`/en/`, avec les mêmes adresses, et partage les images, les modèles et les
+bibliothèques.
+
+Dans `en.json`, la section `*` vaut partout, celle d'un fichier passe avant. Un
+trou s'écrit `{0}`. Un `⌫` au début colle la traduction au mot précédent (`PC :`
+devient `PC:`). Un mot seul en minuscules est pris pour un identifiant : pour le
+traduire, il faut l'écrire dans la section de son fichier.
 
 ## Choix
 

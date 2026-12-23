@@ -18,12 +18,11 @@ du plus utile au plus fou.
 
 ## Nouvelles pages
 
-- [ ] Red Dead Redemption 2, Hollow Knight, Undertale, Resident Evil Village.
+- [ ] Resident Evil Village, Stardew Valley.
 - [ ] Bomb Rush Cyberfunk : le curseur laisse une traînée de bombe de peinture.
 - [ ] Unity, Figma, Photoshop.
 
 ## Pour les visiteurs
 
 - [ ] Un configurateur : change une pièce, vois le prix, la puissance et si ça rentre.
-- [ ] Le site en anglais.
 - [ ] Un livre d'or où chacun dépose sa config.

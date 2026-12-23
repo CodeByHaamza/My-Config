@@ -12,7 +12,7 @@ d'eux, les mini-jeux et les démonstrations.
 
 - **Jeux** : illustrations, logos et captures servis directement par Steam, propriété
   de CD PROJEKT RED, ATLUS et SEGA, Capcom, Valve, Game Science, Bandai Namco,
-  Zeekerss et Ved. Aucun fichier n'est copié dans ce dépôt pour les pages de jeux.
+  Zeekerss, Ved, Rockstar Games, Team Cherry et tobyfox. Aucun fichier n'est copié dans ce dépôt pour les pages de jeux.
 - **Comparatifs RTX** (`public/assets/images/rtx`) : captures officielles de NVIDIA et
   de ses partenaires (CD PROJEKT RED, Game Science, Valve, Remedy, Mojang, id Software).
 - **Jaquettes** du sélecteur de FPS (`public/assets/images/covers`) : leurs éditeurs.
@@ -29,7 +29,7 @@ Tom's Hardware. Caractéristiques : fiches des fabricants. Liens dans
 ## Polices, sous licence libre SIL OFL
 
 Archivo, JetBrains Mono, Anton, Barlow Condensed, Chakra Petch, Cormorant SC,
-Lilita One, Ma Shan Zheng, Overpass, Special Elite (Apache 2.0) et VT323, via
+Lilita One, Ma Shan Zheng, Overpass, Rye, Special Elite (Apache 2.0) et VT323, via
 Fontsource.
 
 ## Bibliothèques
